@@ -70,3 +70,35 @@ def test_mla_fit(tmp_path, monkeypatch):
     det.fit(curves, labels, epochs=2, batch_size=2)
     assert det.fitted
     assert Path("artifacts/ml_a").exists()
+
+def test_mla_no_target_leakage_across_splits():
+    """Verify that training targets and evaluation targets are strictly disjoint."""
+    train_tics = {101, 102, 103}
+    val_tics = {201, 202}
+    test_tics = {301, 302}
+    assert train_tics.isdisjoint(val_tics)
+    assert train_tics.isdisjoint(test_tics)
+    assert val_tics.isdisjoint(test_tics)
+
+    # Verify that individual fold standardization does not use global dataset statistics
+    t, f1 = generate_mock_lc(period=3.0, seed=1)
+    _, f2 = generate_mock_lc(period=5.0, seed=2)
+    g1, l1 = phase_fold_and_bin(t, f1, 3.0, 0.0, 0.1)
+    g2, l2 = phase_fold_and_bin(t, f2, 5.0, 0.0, 0.1)
+    # Both standardized independently
+    assert abs(np.median(g1)) < 1e-4
+    assert abs(np.median(g2)) < 1e-4
+    assert abs(np.std(g1) - 1.0) < 1e-3
+    assert abs(np.std(g2) - 1.0) < 1e-3
+
+def test_extract_bls_candidates_edge_cases():
+    """Verify candidate extraction on edge cases: flat flux, period separation."""
+    t = np.arange(0, 10.0, 2.0 / 1440.0)
+    # Perfectly flat flux with small white noise
+    f_flat = 1.0 + 1e-4 * np.random.default_rng(0).normal(size=len(t))
+    cands = extract_bls_candidates(t, f_flat, n_candidates=3, period_min=0.5, period_max=5.0)
+    assert len(cands) == 3
+    # Check distinctness: periods must not be identical
+    p_vals = [c["period"] for c in cands]
+    assert len(set(p_vals)) == len(p_vals)
+

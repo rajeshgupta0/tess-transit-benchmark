@@ -115,3 +115,25 @@ def test_fix_d_camera_ccd_summary():
     assert missing_cam["n_passed"] == 0
     assert missing_cam["exclusion_reasons"] == {"tmag_out_of_range": 1}
 
+def test_detrending_methods_finite_and_retention():
+    """Verify finite outputs, preserved timestamps, and dip retention for supported detrending methods."""
+    from tb import preprocess
+    t = np.linspace(0, 10, 2000)
+    # Background trend + noise + dip
+    trend_true = 1.0 + 0.01 * np.sin(2 * np.pi * t / 5.0)
+    f = trend_true + 0.0005 * np.random.default_rng(42).normal(size=len(t))
+    # Add a box dip of depth 0.005 at t=5.0 with duration 0.1
+    dip_mask = (t >= 4.95) & (t <= 5.05)
+    f[dip_mask] -= 0.005
+
+    for m in ["biweight", "median", "savgol", "spline", "none"]:
+        cfg = {"detrend": {"method": m, "window_days": 0.5}}
+        td, fd, tr = preprocess.detrend(t, f, cfg)
+        assert len(td) == len(t)
+        assert len(fd) == len(t)
+        assert len(tr) == len(t)
+        assert np.isfinite(fd).all()
+        # Verify dip remains negative
+        assert np.min(fd) < 1.0 - 0.002
+
+

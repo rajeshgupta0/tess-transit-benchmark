@@ -35,8 +35,24 @@ def detrend(time, flux, cfg, transit_mask=None, duration_days=None):
     edge_cutoff = d.get("edge_cutoff_days", 0.0)
 
     from wotan import flatten                                  # lazy import
-    kw = dict(method=method, window_length=window_len, break_tolerance=break_tol,
+    kw = dict(method=method, break_tolerance=break_tol,
               edge_cutoff=edge_cutoff, return_trend=True)
+
+    # Handle method-specific Wotan parameter conventions
+    if method == "savgol":
+        # savgol expects window_length in integer cadences (odd number)
+        dt = float(np.median(np.diff(time))) if len(time) > 1 else (2.0 / 1440.0)
+        cads = int(round(window_len / dt))
+        if cads % 2 == 0: cads += 1
+        kw["window_length"] = max(cads, 5)
+    elif method == "gp":
+        kw["kernel_size"] = d.get("kernel_size", window_len)
+    elif method == "spline":
+        kw["method"] = d.get("spline_method", "hspline")
+        kw["window_length"] = window_len
+    else:
+        kw["window_length"] = window_len
+
     if transit_mask is None:
         flat, trend = flatten(time, flux, **kw)
     else:
@@ -46,3 +62,4 @@ def detrend(time, flux, cfg, transit_mask=None, duration_days=None):
         trend = np.interp(time, time[m][ok], tr[ok]); flat = flux / trend
     good = np.isfinite(flat)
     return time[good], flat[good], trend[good]
+
