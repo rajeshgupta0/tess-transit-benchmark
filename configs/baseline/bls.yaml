@@ -1,0 +1,7 @@
+detector: bls
+period_grid: {min_d: 0.5, max_d: 13.0}      # same grid for all detectors
+duration_range_d: null                      # Phase 0: fix
+oversample: null                            # Phase 0: fix
+detrend: {method: biweight, window_in_durations: 3.0, mask_transits: false}
+far_targets: [0.001, 0.01, 0.05]
+seed: 1

@@ -1,0 +1,7 @@
+data/raw/*
+data/interim/*
+data/processed/*
+artifacts/*
+results/runs/*
+!**/.gitkeep
+__pycache__/

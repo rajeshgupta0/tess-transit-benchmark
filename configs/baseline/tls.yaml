@@ -1,0 +1,6 @@
+detector: tls
+period_grid: {min_d: 0.5, max_d: 13.0}
+use_tic_stellar_params: null                # Phase 0: decide and document
+detrend: {method: biweight, window_in_durations: 3.0, mask_transits: false}
+far_targets: [0.001, 0.01, 0.05]
+seed: 1

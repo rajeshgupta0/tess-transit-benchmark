@@ -1,0 +1,7 @@
+# Factors of the proposed evaluation protocol (H1-H5). Detectors come from configs/baseline.
+detrenders: [biweight, median, savgol, spline, gp, none]   # 6 variants, final list fixed in Phase 0
+mask: [oracle, unmasked]
+noise_bins: {snr: [3, 6, 10, 20], sigma_r_tertiles: 3, tmag: [8, 10, 11.5, 13]}
+recovery: {strict_tol: 0.01, lenient_aliases: [0.5, 2.0, 0.3333, 3.0, 1.5, 0.6667]}
+stats: {bootstrap: star_level, ci: clopper_pearson, multiple_comparisons: holm}
+split: {train: 4000, val: 1500, test: 2500, by: tic_id}

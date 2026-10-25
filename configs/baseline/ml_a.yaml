@@ -1,0 +1,7 @@
+detector: ml_a
+candidates: {source: bls_top_n, n: 5}       # Phase 0: confirm N
+views: {global_bins: 201, local_bins: 61}
+train: {optimizer: adam, loss: bce, ensemble_size: 10, early_stopping_patience: 20, tuning_trials: null}
+detrend: {method: biweight, window_in_durations: 3.0, mask_transits: false}
+far_targets: [0.001, 0.01, 0.05]
+seed: 1

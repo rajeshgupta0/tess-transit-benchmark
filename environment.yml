@@ -1,0 +1,20 @@
+name: transit-benchmark
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - pyyaml
+  - pytest
+  - tabulate
+  - astroquery
+  - astropy
+  - pip
+  - pip:
+      - lightkurve
+      - transitleastsquares
+      - wotan
+      - batman-package
+      # ML-A: add torch or tensorflow here once the framework is chosen
