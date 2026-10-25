@@ -9,13 +9,34 @@ def clean(time, flux, upper_clip_sigma=5.0):
     keep = f < 1 + upper_clip_sigma * s
     return t[keep], f[keep]
 
-def detrend(time, flux, cfg, transit_mask=None):
-    """Wotan detrending. transit_mask (bool, True in transit) is the ORACLE option: the trend is fit
+def detrend(time, flux, cfg, transit_mask=None, duration_days=None):
+    """Wotan detrending supporting protocol methods: biweight, median, savgol, spline, gp, none.
+    transit_mask (bool, True in transit) is the ORACLE option: the trend is fit
     without those points and interpolated across them. Nulls are always detrended with transit_mask=None."""
+    d = cfg.get("detrend", {})
+    method = d.get("method", "biweight")
+
+    if method == "none":
+        t = np.asarray(time, float)
+        f = np.asarray(flux, float)
+        med = float(np.median(f)) if len(f) > 0 else 1.0
+        trend = np.full_like(f, med)
+        flat = f / trend
+        good = np.isfinite(flat)
+        return t[good], flat[good], trend[good]
+
+    window_len = d.get("window_days")
+    if window_len is None and "window_in_durations" in d and duration_days:
+        window_len = float(d["window_in_durations"] * duration_days)
+    if window_len is None:
+        window_len = 1.0
+
+    break_tol = d.get("break_tolerance_days", 0.5)
+    edge_cutoff = d.get("edge_cutoff_days", 0.0)
+
     from wotan import flatten                                  # lazy import
-    d = cfg["detrend"]
-    kw = dict(method=d["method"], window_length=d["window_days"], break_tolerance=d["break_tolerance_days"],
-              edge_cutoff=d["edge_cutoff_days"], return_trend=True)
+    kw = dict(method=method, window_length=window_len, break_tolerance=break_tol,
+              edge_cutoff=edge_cutoff, return_trend=True)
     if transit_mask is None:
         flat, trend = flatten(time, flux, **kw)
     else:

@@ -5,3 +5,6 @@ artifacts/*
 results/runs/*
 !**/.gitkeep
 __pycache__/
+pilot_out/
+*.egg-info/
+

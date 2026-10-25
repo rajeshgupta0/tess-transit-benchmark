@@ -40,9 +40,25 @@ def test_draw_params_consistent():
 def test_qc_rules():
     t = np.arange(0, 27, 2 / 1440); f = np.ones_like(t)
     ok, m, why = qc.qc_star(t, f, 10.0, CFG); assert ok, why
+    assert abs(m["valid_fraction"] - 1.0) < 1e-6, f"Expected 1.0, got {m['valid_fraction']}"
     ok, _, why = qc.qc_star(t, f, 10.0, CFG, in_toi=True); assert not ok and "known_toi" in why
     ok, _, why = qc.qc_star(t, f, 15.0, CFG); assert "tmag_out_of_range" in why
     g = f.copy(); g[: len(g) // 2] = np.nan; ok, _, why = qc.qc_star(t, g, 10.0, CFG); assert "low_valid_fraction" in why
+
+def test_valid_fraction_regression():
+    # Regression: ensure valid_fraction cannot exceed 1.0 and fencepost is exact
+    t = np.array([0.0, 2.0 / 1440, 4.0 / 1440])
+    f = np.array([1.0, 1.0, 1.0])
+    _, m, _ = qc.qc_star(t, f, 10.0, CFG, cadence_d=2.0 / 1440)
+    assert m["valid_fraction"] == 1.0
+
+def test_qc_flux_err_validation():
+    t = np.arange(0, 27, 2 / 1440); f = np.ones_like(t)
+    err = np.ones_like(t) * 1e-3
+    err[10:20] = np.nan
+    err[25] = -0.5
+    ok, m, why = qc.qc_star(t, f, 10.0, CFG, flux_err=err)
+    assert m["n_valid"] == len(t) - 11
 
 def test_clean_keeps_dips_and_clips_spikes():
     t = np.arange(1000.0); f = 1 + 1e-3 * np.random.default_rng(0).normal(size=1000)

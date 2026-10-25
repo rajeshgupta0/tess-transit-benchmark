@@ -1,0 +1,3 @@
+{"exp_id": "20261026-004855-4baf2eaea0dd-2205", "config_hash": "4baf2eaea0dd", "git": "402a2e5", "tag": "", "started": 1792955935.8538468, "detector": "bls", "split": "val", "finished": 1792955935.887295, "metrics_file": "results\\runs\\20261026-004855-4baf2eaea0dd-2205\\metrics.json"}
+{"exp_id": "20261026-005000-825896c7fc7b-4433", "config_hash": "825896c7fc7b", "git": "402a2e5", "tag": "", "started": 1792956000.6082976, "detector": "ml_a", "split": "val", "finished": 1792956000.6608677, "metrics_file": "results\\runs\\20261026-005000-825896c7fc7b-4433\\metrics.json"}
+{"stage": "pilot_report", "run": "R1", "config_hash": "a08cc91ed464", "n_stars": 21, "finished": 1792959998.567022}
