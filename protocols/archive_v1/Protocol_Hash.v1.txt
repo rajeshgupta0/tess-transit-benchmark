@@ -1,0 +1,38 @@
+# EXOAI-TESS — Phase R4 Confirmatory Protocol Cryptographic Freeze Ledger
+
+**Document Target:** Cryptographic Seal & Provenance Ledger for Phase R4 Confirmatory Protocol Suite  
+**Governance Standard:** PRE-SPECIFIED, HASHED PROTOCOL (SEALED PRE-EXECUTION)  
+**Protocol Version:** 2.0.0 (Confirmatory Freeze)  
+**Freeze Date:** 2026-11-12T17:45:00+05:30  
+**Sealing Auditor:** Senior Scientific Software Engineer, Astronomical Data Scientist, and Independent Research Protocol Auditor  
+**Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark  
+**Seal Status:** PASS — R4 PROTOCOL FROZEN (CRYPTOGRAPHICALLY VERIFIED)  
+
+---
+
+## 1. Authoritative Protocol Document Checksums (SHA-256)
+
+| Document Name | File Path | SHA-256 Cryptographic Checksum | Verification Status |
+| :--- | :--- | :---: | :---: |
+| **R4 Master Protocol** | `protocols/R4_Protocol.md` | `f94e1c36ccfe2d5e48b33c25b3e81554a67347a3bd8b401d5b9bfa2093b6b13f` | **VERIFIED & SEALED** |
+| **Metrics Definitions** | `protocols/Metrics_Definitions.md` | `7262c684a0b8dc846dcad4f381ce4a6c4eedc61eac12c65f1e2e2005f8720b75` | **VERIFIED & SEALED** |
+| **Statistical Analysis Plan** | `protocols/Statistical_Analysis_Plan.md` | `b55cc6b7b628ee876771c7f2bf97ba16e6e1558607bb938b421fb4620153e1b7` | **VERIFIED & SEALED** |
+
+---
+
+## 2. Frozen Neural Network Checkpoints (SHA-256)
+
+| Model Role | Artifact Path | SHA-256 Cryptographic Checksum | Governance Status |
+| :--- | :--- | :---: | :---: |
+| **Confirmatory ML-A v2 Checkpoint** | `artifacts/ml_a/weights-v2-selected/artifact.bin` | `2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2` | **FROZEN (CFG-12 Selected)** |
+| **Historical ML-A v1 Checkpoint** | `artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin` | `efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c` | **PRESERVED PRISTINE (Read-Only)** |
+
+---
+
+## 3. Protocol Scope & Governance Invariants
+
+1. **Terminology Standard:** Sole authoritative designation is **"pre-specified, hashed protocol"**.
+2. **Sole Confirmatory Cohort:** Phase R4 (\ge 160 independent host stars) is the sole confirmatory dataset. Sector 14 exploratory, Sector 15 exploratory, and Phase B1 detrending are classified as exploratory.
+3. **Quarantine Invariant:** R3 test partition ($N = 80$ stars, 239 injection trials) remains strictly quarantined and un-evaluated.
+4. **Data Acquisition Boundary:** Zero R4 astronomical data (light curves, candidate lists, or injection tables) were acquired, downloaded, or inspected prior to this seal.
+5. **Git Staging Invariant:** Git staging area confirmed empty (`git diff --cached` = 0 bytes).

@@ -1,0 +1,50 @@
+# EXOAI-TESS — Phase R4 Confirmatory Protocol Cryptographic Freeze Ledger
+
+**Document Target:** Cryptographic Seal & Provenance Ledger for Phase R4 Confirmatory Protocol Suite  
+**Governance Standard:** PRE-SPECIFIED, HASHED PROTOCOL (SEALED PRE-EXECUTION)  
+**Protocol Version:** 2.2.0 (Statistical Inference & Primary Hypothesis Testing Upgrade)  
+**Freeze Date:** 2026-11-12T18:30:00+05:30  
+**Sealing Auditor:** Senior Scientific Software Engineer, Astronomical Data Scientist, and Independent Research Protocol Auditor  
+**Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark  
+**Seal Status:** PASS — R4 PROTOCOL FROZEN (CRYPTOGRAPHICALLY VERIFIED)  
+
+---
+
+## 1. Authoritative Protocol Document Checksums (SHA-256)
+
+| Document Name | File Path | SHA-256 Cryptographic Checksum | Verification Status |
+| :--- | :--- | :---: | :---: |
+| **R4 Master Protocol** | `protocols/R4_Protocol.md` | `851bbae79a1743b84eec5d68b324f2ac5f124d3f46ccf9e6a92f330c090d9037` | **VERIFIED & SEALED** |
+| **Metrics Definitions** | `protocols/Metrics_Definitions.md` | `fb54b3e4fa11ca152e08afa2dbe1a545ae04129061d0f83e9306958c460bb3ee` | **VERIFIED & SEALED** |
+| **Statistical Analysis Plan** | `protocols/Statistical_Analysis_Plan.md` | `2476abea521a0f6e79b2dd0bf7cc3f8af64f69804aef99c1249ad0f9e4c0acf5` | **VERIFIED & SEALED** |
+
+---
+
+## 2. Frozen Neural Network Checkpoints (SHA-256)
+
+| Model Role | Artifact Path | SHA-256 Cryptographic Checksum | Governance Status |
+| :--- | :--- | :---: | :---: |
+| **Confirmatory ML-A v2 Checkpoint** | `artifacts/ml_a/weights-v2-selected/artifact.bin` | `2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2` | **FROZEN (CFG-12 Selected)** |
+| **Historical ML-A v1 Checkpoint** | `artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin` | `efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c` | **PRESERVED PRISTINE (Read-Only)** |
+
+---
+
+## 3. Protocol Scope & Governance Invariants
+
+1. **Terminology Standard:** Sole authoritative designation is **"pre-specified, hashed protocol"**.
+2. **Sole Confirmatory Cohort:** Phase R4 (\ge 160 independent host stars) is the sole confirmatory dataset. Sector 14 exploratory, Sector 15 exploratory, and Phase B1 detrending are classified as exploratory.
+3. **Primary Inferential Test:** Primary confirmatory superiority hypotheses (F-H1: ML-A v2 vs BLS; F-H2: ML-A v2 vs TLS) are tested via the Host-Clustered Paired Permutation Test ($P = 10,000$, seed 20261108, unit `tic`).
+4. **Primary Uncertainty Estimation:** Host-clustered ratio-of-sums bootstrap ($B = 2,000$, seed 20261108, unit `tic`) provides 95% confidence intervals and standard errors. Confirmatory superiority requires both permutation $p \le \alpha_{\text{Holm}}$ AND bootstrap $\Delta_{(50)} > 0$.
+5. **Multiplicity Control:** Holm-Bonferroni step-down applied strictly within each hypothesis family (Family 1: $m=2, \alpha=0.05$).
+6. **Zero In-Domain R4 Tuning:** No R4 controls shall be used to calibrate, adjust, or tune recovery thresholds.
+7. **Absolute Quarantine:** Historical R3 test partition ($80$ stars, $239$ trials) remains strictly quarantined. Zero R4 data acquired prior to protocol freeze.
+
+---
+
+## 4. Archival Hash History & Provenance Ledger
+
+| Version | Description | Date | Document Hashes (R4 / Metrics / SAP) |
+| :--- | :--- | :--- | :--- |
+| **2.0.0** | Initial Confirmatory Freeze | 2026-11-12 | `f94e1c36ccfe2d5e...` / `7262c684a0b8dc84...` / `b55cc6b7b628ee87...` |
+| **2.1.0** | Consistency Correction Freeze | 2026-11-12 | `08d52e75d6845bb1...` / `1434727fd71e3102...` / `4e76fbc4603d522f...` |
+| **2.2.0** | Statistical Inference Upgrade | 2026-11-12 | `851bbae79a1743b8...` / `fb54b3e4fa11ca15...` / `2476abea521a0f6e...` |

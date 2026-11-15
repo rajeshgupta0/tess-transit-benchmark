@@ -1,0 +1,18 @@
+{
+  "version": "m3_candidate_aligned_v1",
+  "model_type": "TransitCNN",
+  "parameters": 37409,
+  "best_epoch": 12,
+  "best_val_strict_top1_rate": 0.4579831932773109,
+  "val_metrics": {
+    "val_injections_total": 238,
+    "val_strict_ranked_top1": 109,
+    "val_strict_top1_rate": 0.4579831932773109,
+    "val_alias_ranked_top1": 35,
+    "val_alias_top1_rate": 0.14705882352941177,
+    "val_competing_ranked_top1": 94,
+    "val_candidate_accuracy": 0.8025210084033614
+  },
+  "training_time_seconds": 116.53459572792053,
+  "created_utc": "2026-11-05T14:32:31.536518+00:00"
+}

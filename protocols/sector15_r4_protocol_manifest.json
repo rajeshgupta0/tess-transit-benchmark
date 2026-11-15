@@ -1,0 +1,205 @@
+{
+  "protocol_metadata": {
+    "document_title": "EXOAI-TESS Protocol & Governance Manifest",
+    "version": "1.0.0",
+    "frozen_date": "2026-11-08",
+    "locked_research_title": "Noise- and Detrending-Dependent Sensitivity of AI Transit Detectors: A Controlled Injection-Recovery Comparison with TLS and BLS on TESS Light Curves",
+    "governance_status": "FROZEN",
+    "author": "Senior Astronomical Research Scientist, ML Experimental Design Engineer & Scientific Reproducibility Auditor"
+  },
+  "locked_contributions": [
+    "1. Blind-search recovery comparison between classical BLS, TLS, and deep learning detectors across realistic TESS noise conditions.",
+    "2. Controlled detrending analysis: quantifying the impact of oracle-masked versus unmasked moving biweight filters and duration-adaptive filtering on transit depth distortion and detection sensitivity.",
+    "3. Shared real-noise presumed-negative null methodology: establishing rigorous empirical false-alarm rates using identical un-injected quiet stars.",
+    "4. Noise-conditional sensitivity: characterizing detector performance across white noise (sigma_w), red noise (sigma_r), and noise-to-signal regimes (S_r).",
+    "5. Practical detector-selection guidance: providing an evidence-based roadmap detailing when AI search complements or is superseded by classical matched filtering."
+  ],
+  "cohort_governance": {
+    "development_cohort_r3": {
+      "sector": 14,
+      "total_stars": 400,
+      "train_partition": 240,
+      "val_partition": 80,
+      "test_partition": 80,
+      "test_quarantine_status": "STRICTLY_QUARANTINED_FROM_TRAINING_AND_TUNING",
+      "source_split_file": "targets_r3_split.csv",
+      "source_split_sha256": "e73d384e4f0a3a85ef7bdb43dcf7b4e8a93fa94ef30466349f61720bd985b980"
+    },
+    "exploratory_cohort_sector15": {
+      "sector": 15,
+      "total_stars": 160,
+      "control_stars": 80,
+      "injection_hosts": 80,
+      "accepted_injections": 236,
+      "rejected_attempts": 4,
+      "rejection_reason": "UNPHYSICAL_ORBIT",
+      "scientific_status": "POST_HOC_EXPLORATORY_GENERALIZATION_BENCHMARK",
+      "untouched_confirmatory_claim_permitted": false,
+      "source_manifest": "reports/ml_a_phase_p3_sector15_final_cohort_manifest.json",
+      "source_manifest_sha256": "6e1159857d19de11cbd66f17f995c45c30cfaa1fca5a43cf1341d3d87c3de5eb"
+    },
+    "confirmatory_cohort_r4": {
+      "target_sector": "Sector 16 or later (Northern CVZ)",
+      "planned_stars": 240,
+      "calibration_controls": 80,
+      "evaluation_controls": 80,
+      "injection_hosts": 80,
+      "planned_injections": 240,
+      "scientific_status": "UNTOUCHED_CONFIRMATORY_EVALUATION_COHORT",
+      "preregistration_required": true,
+      "star_level_disjointness_required": true
+    }
+  },
+  "frozen_thresholds": {
+    "bls": {
+      "far_0.01": {
+        "threshold": 6.727117,
+        "validation_far": 0.0125,
+        "calibration_stars": 80
+      },
+      "far_0.05": {
+        "threshold": 6.300237,
+        "validation_far": 0.05,
+        "calibration_stars": 80
+      },
+      "far_0.10": {
+        "threshold": 5.632707,
+        "validation_far": 0.1,
+        "calibration_stars": 80
+      }
+    },
+    "tls": {
+      "far_0.01": {
+        "threshold": 11.073808,
+        "validation_far": 0.0125,
+        "calibration_stars": 80
+      },
+      "far_0.05": {
+        "threshold": 8.063254,
+        "validation_far": 0.05,
+        "calibration_stars": 80
+      },
+      "far_0.10": {
+        "threshold": 7.35965,
+        "validation_far": 0.1,
+        "calibration_stars": 80
+      }
+    },
+    "ml_a": {
+      "far_0.001": {
+        "threshold": 0.844281,
+        "validation_far": 0.0,
+        "calibration_stars": 80,
+        "note": "Maps to max-pool order statistic"
+      },
+      "far_0.01": {
+        "threshold": 0.844281,
+        "validation_far": 0.0,
+        "calibration_stars": 80,
+        "note": "Discrete sample limit 1/80=0.0125"
+      },
+      "far_0.05": {
+        "threshold": 0.755072,
+        "validation_far": 0.0375,
+        "calibration_stars": 80,
+        "note": "Primary operating threshold (3/80)"
+      },
+      "far_0.10": {
+        "threshold": 0.690467,
+        "validation_far": 0.1,
+        "calibration_stars": 80,
+        "note": "8/80 validation stars"
+      }
+    }
+  },
+  "authoritative_hashes": {
+    "checkpoint_baseline_weights": "77eaf1831c1f391a4c5dc422bd5b708eb4c855484233081063662534a91da9ed",
+    "checkpoint_m3_candidate_aligned_v1": "efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c",
+    "config_pilot_r2": "2866d80788ade8423fb0fa1d49920eec85979b33e253f2c568683e2a2fcda051",
+    "targets_r3_selected_csv": "b36ab89f2c74c74476ed181178f77de4d2087435c367a1ac7d05a85a2c4d0dde",
+    "targets_r3_split_csv": "e73d384e4f0a3a85ef7bdb43dcf7b4e8a93fa94ef30466349f61720bd985b980",
+    "r3_acquisition_manifest_json": "0005c660246092066898ef7f2b7d076bf6cd1ee1529e650ced3b60de3dab6474",
+    "r3_injection_grid_csv": "c718c8a23dc0d5d9c81ce8bf8ebe079b0141c03546febdf642aad414c6d9b603",
+    "calibration_manifest_json": "7d863b6252ec41ad59108d71aad447afee5535bc99f72c8fada6cf076fa661a7",
+    "ml_a_thresholds_json": "5ec7324907bdb87b75265cd0be12da63f3ffc5979ed9a83d07de619e4c226ae6",
+    "m3_candidates_train_csv": "4474491ef93a08867fcc043a2d31dae1088f3b5199e631ac31ae238bc6c09851",
+    "m3_candidates_val_csv": "3b71a4b54cce33c67341d2a75e744abbd5e4e9f1d44efbf3409043750055a9c7",
+    "m3_views_train_npz": "770a32094aa91c512f22e86b9208562da562dc67ad766af50b46d9d6e706e84d",
+    "m3_views_val_npz": "0249134c7b638cc1f57112de23b4113f47d72108f89f4ef633555107bacc75b8",
+    "s15_acquisition_manifest_csv": "63b879a4480b58659d647117dbb4df0ca6b9ab803af118ddf954c52e5340632b",
+    "s15_qc_results_csv": "4b4d65c0bdb2f8962a38a4161d0bb6fd192ee62f035a72585b00a26fad7f17d7",
+    "s15_final_cohort_manifest_json": "6e1159857d19de11cbd66f17f995c45c30cfaa1fca5a43cf1341d3d87c3de5eb",
+    "s15_injection_log_csv": "b808e7de69f68d3f3de8bbe4854ebd606ec1409a3660e7e0de3df579b7659442",
+    "s15_ml_a_metrics_json": "96b0c9f64d72868c6c9d0eb1cef413cad8ef51bb56c01bbe12182a672890751b"
+  },
+  "experimental_specifications": {
+    "b1_detrending": {
+      "filter_types": [
+        "biweight_0.5d",
+        "biweight_1.0d",
+        "biweight_2.0d",
+        "duration_adaptive_3xT14"
+      ],
+      "masking_conditions": [
+        "oracle_masked",
+        "unmasked"
+      ],
+      "evaluation_detectors": [
+        "BLS",
+        "TLS",
+        "ML-A"
+      ],
+      "depth_distortion_metric": "delta_depth = depth_detrended - depth_true"
+    },
+    "b2_presumed_negative": {
+      "minimum_stars": 1000,
+      "data_policy": "SPOC 2-min PDCSAP, Tmag [8, 13], valid cadences >= 10,000, valid fraction >= 0.80, max gap <= 6.0d, mask 17087",
+      "planet_exclusion": "Cross-match with NASA Exoplanet Archive and TESS TOI releases",
+      "star_level_partitions": {
+        "calibration": 500,
+        "evaluation": 500
+      }
+    },
+    "b3_b6_learning_curves": {
+      "data_fractions": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "seeds": [
+        20261101,
+        20261102,
+        20261103
+      ],
+      "cross_validation": "3-fold cross validation strictly within R3 development cohort (240 train / 80 val)"
+    },
+    "ml_a_improvement_round": {
+      "max_rounds": 1,
+      "max_configurations": 12,
+      "allowed_data": "R3 training (4,765 views) and validation (1,190 views) only",
+      "forbidden_data": [
+        "R3 test partition",
+        "Sector 15 data",
+        "Future R4 data"
+      ],
+      "loss_function": "Combined weighted binary cross-entropy + pairwise candidate ranking loss",
+      "selection_criterion": "Validation strict Top-1 candidate ranking rate (epoch 12 equivalent)"
+    },
+    "r4_confirmatory_evaluation": {
+      "cohort": "Fresh independent TESS sector",
+      "primary_threshold_policy": "R3-frozen threshold transfer (tests domain shift robustness)",
+      "secondary_threshold_policy": "R4 in-domain calibration on R4 calibration controls",
+      "primary_endpoint": "Strict Top-1 recovery (|delta P|/P < 0.01) at nominal FAR 0.05",
+      "secondary_endpoints": [
+        "C.4 lenient recovery (0.5x, 1x, 2x)",
+        "Phase B 7-alias recovery",
+        "Strict recovery @ FAR 0.01"
+      ],
+      "statistical_inferences": [
+        "2,000-replicate star-clustered bootstrap",
+        "Exact two-sided McNemar test with Holm correction",
+        "95% Clopper-Pearson FAR CIs"
+      ]
+    }
+  }
+}
