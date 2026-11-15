@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this benchmark software or empirical evaluation data, please cite it as below."
+title: "EXOAI-TESS: A Controlled Benchmark for Planetary Transit Detection on TESS Light Curves"
+version: 2.3.0
+date-released: 2026-11-15
+url: "https://github.com/rajeshgupta0/tess-transit-benchmark"
+authors:
+  - family-names: "Gupta"
+    given-names: "Rajesh"
+    affiliation: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
+  - family-names: "Patel"
+    given-names: "Dheeraj"
+    affiliation: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
+  - family-names: "Mishra"
+    given-names: "Ashish Kumar"
+    title: "Dr."
+    affiliation: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Gupta"
+      given-names: "Rajesh"
+    - family-names: "Patel"
+      given-names: "Dheeraj"
+    - family-names: "Mishra"
+      given-names: "Ashish Kumar"
+  title: "Controlled Injection-Recovery Comparison of Deep Learning and Classical Transit Detectors on TESS Light Curves: Statistical Sensitivity and Detector Overlap"
+  journal: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
+  year: 2026

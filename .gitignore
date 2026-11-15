@@ -1,10 +1,32 @@
-data/raw/*
-data/interim/*
-data/processed/*
-artifacts/*
-results/runs/*
-!**/.gitkeep
+# Python bytecode and caches
 __pycache__/
-pilot_out/
+*.py[cod]
+*$py.class
+.pytest_cache/
 *.egg-info/
 
+# Scratch & temporary scripts
+scratch/
+scratch_*.txt
+.gitignore_test
+
+# Bulky raw data, archives, caches
+*.zip
+*.fits
+*.npz
+*.pkl
+data/
+pilot_out/
+artifacts/*.zip
+results/runs/*
+
+# Exclude files > 5MB
+reports/ml_a_phase_p3_sector15_raw_metadata.csv
+
+# Preserve directory structures
+!**/.gitkeep
+
+# Explicitly track machine learning weights and metadata
+!artifacts/ml_a/**/artifact.bin
+!artifacts/ml_a/**/meta.json
+!artifacts/ml_a/**/training_history.json

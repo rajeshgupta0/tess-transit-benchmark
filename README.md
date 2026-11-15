@@ -1,22 +1,169 @@
-# transit-benchmark
-Controlled injection–recovery comparison of ML, TLS and BLS transit detectors on real TESS noise.
-Protocol: see docs/ (Dataset Plan and Experiment Protocol; Baseline Specification Sheet).
+# EXOAI-TESS Transit Detection Benchmark
 
-## Layout
-- `data/raw/`        original downloads. READ-ONLY, never edited (checksums in `data/raw/MANIFEST.json`).
-- `data/interim/`    cleaned light curves, QC tables (re-creatable from raw).
-- `data/processed/`  injected/detrended sets, split file (`split.csv`: tic_id -> train/val/test).
-- `configs/baseline/`  one YAML per baseline (bls, tls, ml_a). Frozen once baseline is frozen.
-- `configs/proposed/`  protocol factors (detrenders, mask/unmask, FAR targets, noise bins).
-- `src/tb/`  library code: data, injection, detrend, detectors, evaluation, tracking.
-- `scripts/` thin entry points (run_experiment.py, make_split.py, audit_data.py).
-- `results/runs/<exp_id>/`  per-run outputs; `results/logs/experiments.jsonl` is APPEND-ONLY.
-- `artifacts/<name>/<version>/`  checkpoints and fitted scalers, versioned.
-- `tests/`   leakage, metric and tracking tests. Run `pytest` before any experiment.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python: 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/)
+[![Protocol: Pre-specified & Hash-Sealed](https://img.shields.io/badge/Protocol-Pre--specified%20%26%20Hash--Sealed-green.svg)](protocols/R4_Protocol.md)
 
-## Rules
-1. Never write into `data/raw/`.
-2. A run is `python scripts/run_experiment.py --config configs/baseline/bls.yaml`. It creates a new exp_id, saves the resolved config, and appends one line to the log. Nothing is overwritten.
-3. Test set is touched once per frozen config (`--final` flag, refused if the config hash already ran on test).
-4. Baseline configs are not edited after freeze; the proposed protocol adds factors in `configs/proposed/`, never inside baseline code.
-5. Every checkpoint/scaler is saved with the config hash and data/split version it was fit on.
+Controlled injection–recovery benchmark comparing deep learning (ML-A v2 TransitCNN) against classical periodic transit detectors (Transit Least Squares [TLS], Box Least Squares [BLS]) on real NASA TESS 2-minute PDCSAP light curves.
+
+Repository Target: `https://github.com/rajeshgupta0/tess-transit-benchmark`
+
+**Authors:** Rajesh Gupta, Dheeraj Patel, Dr. Ashish Kumar Mishra  
+**Affiliation:** Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh, Uttar Pradesh, India
+
+---
+
+## 1. Overview and Core Findings
+
+The EXOAI-TESS benchmark provides a pre-specified, hash-sealed protocol (statistical plan); execution scripts and config recorded post hoc. It evaluates detectors on identical real TESS photometric noise across developmental (Sector 14), exploratory (Sector 15, B1/B2), and confirmatory (Sector 16, R4) cohorts.
+
+### Primary Confirmatory Findings (Sector 16 / R4, N = 478 Physical Injections, 160 Host Stars)
+1. **Nominal False-Alarm-Gated Detection ($\text{FAR} \le 0.05$):**
+   - **BLS:** 173 / 478 (36.19%)
+   - **TLS:** 188 / 478 (39.33%)
+   - **ML-A v2:** 0 / 478 (0.00%)
+2. **Ungated Raw Top-1 Strict Recovery:**
+   - **BLS:** 261 / 478 (54.60%)
+   - **TLS:** 232 / 478 (48.54%)
+   - **ML-A v2:** 191 / 478 (39.96%)
+3. **ML-A Frontend vs. CNN Ranking Dynamics:**
+   - The ML-A BLS-based frontend captures 316 / 478 (66.11%) true transit signals in its Top-5 candidate pool, and places the true period at Rank 1 in 262 / 478 (54.81%) cases.
+   - However, the 2-D TransitCNN demoted 94 true transits away from Rank 1 while promoting only 23 transits into Rank 1 (a 4.09 : 1 demotion-to-promotion ratio), yielding a net loss of 71 transits relative to its own frontend.
+4. **Statistical Hypothesis Testing (Sealed Protocol v2.3.0):**
+   - **F-H1 (ML-A v2 vs. BLS):** $\Delta = -36.19$ pp ($-173$ transits), $t = -15.87$, $p = 1.0$ (superiority rejected). Host-clustered bootstrap 95% CI: $[-40.59\%, -31.66\%]$. Exact two-sided binomial McNemar $p = 1.67 \times 10^{-52}$.
+   - **F-H2 (ML-A v2 vs. TLS):** $\Delta = -39.33$ pp ($-188$ transits), $t = -17.26$, $p = 1.0$ (superiority rejected). Host-clustered bootstrap 95% CI: $[-43.75\%, -34.94\%]$. Exact two-sided binomial McNemar $p = 5.10 \times 10^{-57}$.
+   - **RECOMP (TLS vs. BLS):** $\Delta = +3.14$ pp ($+15$ transits), exact two-sided McNemar $p = 0.0864$, mid-p $= 0.0681$, continuity-corrected $\chi^2 = 2.9254, p = 0.0872$. Host-clustered permutation test $p_{\text{perm, sup}} = 0.0648$ (10,000 sign-flips, seed 20261108). Host-clustered bootstrap 95% CI: $[-0.63\%, +7.08\%]$ spans zero; labeled as exploratory, unplanned, not significant at 0.05.
+5. **CNN Score Compression:**
+   - ML-A v2 sigmoid output scores are compressed ($<0.56$) across all evaluated cohorts (developmental, calibration, evaluation, and injection). Consequently, frozen decision thresholds ($0.755072$, $0.844281$, $0.887625$) yielded 0 false alarms but 0 detections.
+
+---
+
+## 2. System Environment and Dependencies
+
+Hardware and environment configuration (recorded in `env.json` and CIM execution environment):
+- **CPU:** Intel Core i7-12650H (10 cores, 16 threads, up to 4.7 GHz)
+- **RAM:** 16.0 GB DDR4
+- **OS:** Windows 11 Home Single Language (Build 26100)
+- **Python:** 3.12.3 (64-bit)
+- **PyTorch:** 2.5.1+cu124
+- **Astropy:** 6.1.7
+- **TransitLeastSquares (TLS):** 2.0.1
+- **Lightkurve:** 2.5.1
+- **batman:** 2.5.1
+- **SciPy:** 1.14.1
+- **NumPy:** 2.1.3
+- **Pandas:** 2.2.3
+
+---
+
+## 3. Repository Structure
+
+```
+transit-benchmark/
+├── configs/                   # Frozen detector and benchmark configurations
+│   ├── r4/                    # R4 confirmatory evaluation configs
+│   ├── ml_a_v2/               # ML-A v2 training and ablation configs (CFG-01 to CFG-12)
+│   └── pilot/                 # Exploratory and calibration configs
+├── protocols/                 # Frozen protocol documents and cryptographic hashes
+│   ├── R4_Protocol.md         # Sealed Protocol v2.3.0
+│   └── Protocol_Hash.txt      # SHA-256 seal record
+├── src/tb/                    # Core benchmark library
+│   ├── detectors/             # BLS, TLS, and ML-A (TransitCNN) implementations
+│   ├── injection.py           # Synthetic transit simulation engine using batman package
+│   ├── preprocess.py          # SPOC 2-min cleaning and biweight detrending
+│   ├── evaluation.py          # Strict/lenient recovery rules and metric scoring
+│   └── tracking.py            # Audit logging and ledger tracking
+├── scripts/                   # Deterministic execution pipelines
+│   ├── paper_inputs/          # Production scripts for manuscript tables and figures
+│   ├── r4_acquire_and_qc_cohort.py
+│   ├── r4_generate_injections.py
+│   └── r4_evaluate_detectors.py
+├── reports/                   # Audit trails, execution logs, and paper inputs
+│   ├── paper_inputs/          # draft_paper_inputs_v2d.md, tables_v2/, posthoc/, figures_v2/
+│   ├── r4_evaluation/         # Primary R4 evaluation results and ledgers
+│   └── r3_phase_b/command_log.md  # Append-only master execution command log
+├── tic_lists/                 # Standardized target manifests (TIC, Sector, Role)
+│   ├── r3_targets.csv         # Sector 14 development target entries (N=560 rows, 400 unique stars across 5 role entries: 240 train_host, 80 val_host, 80 test_host, 80 val_control, 80 test_control)
+│   ├── sector15_targets.csv   # Sector 15 exploratory targets (N=160)
+│   ├── b2_controls.csv        # Sector 15 B2 calibration/evaluation controls (N=1039)
+│   └── r4_cohort.csv          # Sector 16 R4 confirmatory cohort (N=320)
+├── artifacts/ml_a/            # Serialized model weights and training histories
+│   ├── weights-v2-selected/   # ML-A v2 production model (CFG-12)
+│   └── weights-9bb8d30a/      # Historic R3 weights
+├── tests/                     # Automated verification and regression test suite (129 tests)
+├── LICENSE                    # MIT License
+└── CITATION.cff               # Citation metadata
+```
+
+---
+
+## 4. Data Availability and Provenance
+
+All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDCSAP flux** pipeline, publicly accessible through the Mikulski Archive for Space Telescopes (MAST; https://archive.stsci.edu/):
+- **Quality Bitmask:** `17087` (removes severe anomalies, coarse pointing, desat).
+- **Target Selection Lists:** Complete target selection lists are provided in `tic_lists/` and `r4_target_manifest.csv`.
+- **Pretrained Models and Weights:** Neural network weights (`artifact.bin`), training histories, and candidate feature representations are deposited under `artifacts/ml_a/` and sealed in `protocols/Protocol_Hash.txt`.
+- **Evaluation Outputs:** Machine-generated CSV ledgers for all physical injections, controls, candidate extractions, and statistical inference tables are preserved in `reports/paper_inputs/` and `reports/r4_evaluation/`.
+- **Reproducibility Code:** All code for light curve acquisition, injection generation, detector evaluation, and statistical hypothesis testing is available in this repository (`https://github.com/rajeshgupta0/tess-transit-benchmark`).
+- **Preprocessing:** Applies 5.0$\sigma$ asymmetric upper clipping, biweight detrending with 0.5-day window (`wotan`), and transit period search over $[0.5, 13.0]$ days.
+
+---
+
+## 5. Execution Pipeline & Reproduction Steps
+
+All steps are deterministic and record audit logs:
+```bash
+# 1. Run automated test suite (129 tests pass)
+pytest tests/ -v
+
+# 2. Acquire and QC R4 Cohort (Sector 16)
+python scripts/r4_acquire_and_qc_cohort.py
+
+# 3. Generate physical transit injections
+python scripts/r4_generate_injections.py
+
+# 4. Execute confirmatory evaluation of detectors
+python scripts/r4_evaluate_detectors.py
+
+# 5. Generate manuscript paper inputs, tables, and figures
+python scripts/paper_inputs/generate_paper_inputs_v2d.py
+python scripts/paper_inputs/generate_draft_paper_inputs_v2d.py
+python scripts/paper_inputs/verify_paper_inputs_v2d.py
+```
+
+---
+
+## 6. Limitations
+
+In accordance with open science and rigorous astronomical benchmarking practices, several methodological limitations should be considered:
+1. **Single-Sector Evaluation (Sector 16):** The primary confirmatory phase (R4) is conducted on single-sector TESS light curves ($\approx 27.4$-day baseline), restricting the searchable orbital period range to $P \in [0.5, 13.0]$ days with $\ge 2$ transits. Multi-sector transit searches, long-period systems, and multi-year systematics are outside the scope of this benchmark.
+2. **Control Cohort Exclusions (TOI-Only):** Quiet control target acquisition excluded only known TESS Objects of Interest (TOIs), without cross-matching against broader non-TOI catalogs (e.g., SIMBAD, ground-based eclipsing binaries, or general variable star catalogs). Residual low-amplitude astrophysical variability may exist in control cohorts.
+3. **Limb Darkening Mismatch:** Physical transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.30, u_2 = 0.20)$ using `batman`, whereas the default TLS detector implementation evaluated stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$. This mild template mismatch slightly impacts matched-filter SNR optimization.
+4. **Control False Alarms:** Both BLS and TLS yielded 4 false alarms each on the 80 un-injected R4 evaluation controls at nominal FAR 0.05 (empirical FAR 5.0%, Clopper-Pearson 95% CI $[1.38\%, 12.31\%]$). These false alarms stem from residual instrumental stellar momentum dumps, pointing jitter, or intrinsic stellar micro-variability that mimic box-shaped or transit-like dips.
+5. **No BLS Power/Rank Feature Input to ML-A:** The ML-A v2 TransitCNN receives only normalized phase-folded flux representations (global and local views) without access to the frontend BLS periodogram power, SDE, transit depth, or proposal rank. Consequently, the network cannot leverage the statistical significance of the detection, contributing to frequent demotions of high-SNR classical candidates.
+
+---
+
+## 7. Known Deviations and Execution Record
+
+In accordance with open science standards, the following execution details are transparently documented:
+1. **Period Grid Boundary:** The implemented period search range was $[0.5, 13.0]$ days, whereas early exploratory protocol sketches noted up to 15 days. The 13.0-day limit was chosen to guarantee at least two full transit events in single-sector TESS light curves ($\approx 27.4$ days).
+2. **Config Creation Timestamp:** `configs/r4/r4_evaluation.yaml` was created at 17:56 UTC on 2026-11-12, following the 14:15 UTC protocol freeze. The protocol freeze locked the statistical hypotheses and analysis plan in `Protocol_Hash.txt`.
+3. **Repository Working Tree State:** Evaluation scripts and configs were executed from the working tree during Command 366 (18:23 UTC, 2026-11-12); no backdating of git commit timestamps occurred.
+4. **R3 Cohort Accounting & Test Set Opening:** The R3 development cohort evaluated 850 targets in `targets_r3_qc.csv` (423 passed QC, 427 rejected), selecting 400 hosts (240 train, 80 val, 80 test); 951 dev injections were evaluated. The R3 test partition was opened on 2026-10-29 (Command 147) for initial ML-A v1 evaluation; BLS and TLS baselines were never executed on the R3 test set. Early planning numbers 737/560 are not reproducible from any ledger.
+5. **Title Evolution:** The benchmark title evolved from Protocol 1.1 because secondary exploratory endpoints (C2/C4) were not designated as primary confirmatory endpoints on R4.
+
+---
+
+## 8. Citation
+
+If you use this benchmark software, datasets, or methodology, please cite:
+```bibtex
+@article{gupta2026exoai_tess,
+  title={Controlled Injection-Recovery Comparison of Deep Learning and Classical Transit Detectors on TESS Light Curves: Statistical Sensitivity and Detector Overlap},
+  author={Gupta, Rajesh and Patel, Dheeraj and Mishra, Ashish Kumar},
+  journal={Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh},
+  year={2026},
+  url={https://github.com/rajeshgupta0/tess-transit-benchmark}
+}
+```
