@@ -26,6 +26,8 @@ pilot_out/**
 !pilot_out/**/
 !pilot_out/R4/r4_mla_candidates.csv
 !pilot_out/R4/r4_unified_injection_eval.csv
+!pilot_out/R4/r4_tls_candidates.csv
+!pilot_out/b1_detrending/b1_trial_checkpoint.csv
 !pilot_out/R3/m3_candidate_data/m3_candidates_val.csv
 
 # Exclude files > 5MB
