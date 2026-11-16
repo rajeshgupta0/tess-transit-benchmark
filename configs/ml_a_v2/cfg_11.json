@@ -1,0 +1,14 @@
+{
+  "config_id": "CFG-11",
+  "description": "High Learning Rate (LR=2e-3, Cosine Decay)",
+  "loss_mode": "combined",
+  "ranking_weight": 0.5,
+  "margin": 1.0,
+  "lr": 0.002,
+  "dropout": 0.2,
+  "weight_decay": 0.0001,
+  "view_mode": "dual",
+  "epochs": 25,
+  "batch_size": 64,
+  "seed": 42
+}

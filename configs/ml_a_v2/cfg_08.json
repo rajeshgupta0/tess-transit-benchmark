@@ -1,0 +1,14 @@
+{
+  "config_id": "CFG-08",
+  "description": "High Regularization (Dropout=0.4, Weight Decay=5e-4)",
+  "loss_mode": "combined",
+  "ranking_weight": 0.5,
+  "margin": 1.0,
+  "lr": 0.001,
+  "dropout": 0.4,
+  "weight_decay": 0.0005,
+  "view_mode": "dual",
+  "epochs": 25,
+  "batch_size": 64,
+  "seed": 42
+}

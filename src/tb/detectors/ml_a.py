@@ -17,8 +17,16 @@ from .. import tracking
 class TransitCNN(nn.Module):
     """Dual-branch 1D CNN processing global (201-bin) and local (61-bin) transit views."""
 
-    def __init__(self, global_bins: int = 201, local_bins: int = 61):
+    def __init__(
+        self,
+        global_bins: int = 201,
+        local_bins: int = 61,
+        dropout: float = 0.2,
+        view_mode: str = "dual",
+    ):
         super().__init__()
+        self.view_mode = view_mode
+        self.dropout_rate = dropout
         # Global view feature extractor (full orbital phase [-0.5, 0.5])
         self.global_branch = nn.Sequential(
             nn.Conv1d(1, 16, kernel_size=5, padding=2),
@@ -49,21 +57,47 @@ class TransitCNN(nn.Module):
         self.head = nn.Sequential(
             nn.Linear(512, 64),
             nn.ReLU(),
-            nn.Dropout(0.2),
+            nn.Dropout(dropout),
             nn.Linear(64, 1),
             nn.Sigmoid(),
         )
 
-    def forward(self, x_global: torch.Tensor, x_local: torch.Tensor) -> torch.Tensor:
+    def extract_features(self, x_global: torch.Tensor, x_local: torch.Tensor) -> torch.Tensor:
+        """Extract concatenated 512-dim dual-branch feature representations."""
         if x_global.dim() == 2:
             x_global = x_global.unsqueeze(1)
         if x_local.dim() == 2:
             x_local = x_local.unsqueeze(1)
 
-        f_g = self.global_branch(x_global).view(x_global.size(0), -1)
-        f_l = self.local_branch(x_local).view(x_local.size(0), -1)
-        feat = torch.cat([f_g, f_l], dim=1)
-        return self.head(feat).squeeze(-1)
+        if self.view_mode == "local_only":
+            f_g = torch.zeros(x_global.size(0), 256, device=x_global.device, dtype=x_global.dtype)
+            f_l = self.local_branch(x_local).view(x_local.size(0), -1)
+        elif self.view_mode == "global_only":
+            f_g = self.global_branch(x_global).view(x_global.size(0), -1)
+            f_l = torch.zeros(x_local.size(0), 256, device=x_local.device, dtype=x_local.dtype)
+        else:
+            f_g = self.global_branch(x_global).view(x_global.size(0), -1)
+            f_l = self.local_branch(x_local).view(x_local.size(0), -1)
+        return torch.cat([f_g, f_l], dim=1)
+
+    def get_logits(self, x_global: torch.Tensor, x_local: torch.Tensor) -> torch.Tensor:
+        """Compute pre-sigmoid logits without fragile manual layer indexing."""
+        feat = self.extract_features(x_global, x_local)
+        x = feat
+        for layer in self.head[:-1]:
+            x = layer(x)
+        return x.squeeze(-1)
+
+    def forward(
+        self,
+        x_global: torch.Tensor,
+        x_local: torch.Tensor,
+        return_logits: bool = False,
+    ) -> torch.Tensor:
+        logits = self.get_logits(x_global, x_local)
+        if return_logits:
+            return logits
+        return self.head[-1](logits)
 
 
 def bin_series(phase: np.ndarray, flux: np.ndarray, bin_edges: np.ndarray) -> np.ndarray:
@@ -166,6 +200,11 @@ def extract_bls_candidates(
         maximum_period=period_max,
         frequency_factor=1.0,
     )
+    # Enforce strict period bounds on the search grid (eliminates Astropy frequency-rounding overshoot)
+    periods = periods[(periods >= period_min) & (periods <= period_max)]
+    if len(periods) == 0:
+        return []
+
     res = bls.power(periods, durations, objective="snr")
 
     power = np.asarray(res.power)
@@ -178,6 +217,10 @@ def extract_bls_candidates(
 
     for idx in sorted_indices:
         p = float(per_arr[idx])
+        # Enforce strict bounds during candidate ranking
+        if not (period_min <= p <= period_max):
+            continue
+
         # Enforce distinct period peaks (at least 2% period separation)
         if any(abs(p - c["period"]) / c["period"] < 0.02 for c in candidates):
             continue
@@ -193,16 +236,20 @@ def extract_bls_candidates(
         if len(candidates) >= n_candidates:
             break
 
-    # If fewer candidates found, pad with highest remaining
+    # If fewer candidates found, pad with highest remaining that satisfies period bounds
     if not candidates:
-        candidates.append(
-            {
-                "period": float(per_arr[sorted_indices[0]]),
-                "t0": float(t0_arr[sorted_indices[0]]),
-                "duration": float(dur_arr[sorted_indices[0]]),
-                "power": float(power[sorted_indices[0]]),
-            }
-        )
+        for idx in sorted_indices:
+            p = float(per_arr[idx])
+            if period_min <= p <= period_max:
+                candidates.append(
+                    {
+                        "period": p,
+                        "t0": float(t0_arr[idx]),
+                        "duration": float(dur_arr[idx]),
+                        "power": float(power[idx]),
+                    }
+                )
+                break
 
     return candidates
 
@@ -228,6 +275,7 @@ class MLA(Detector):
 
         self.model = TransitCNN(global_bins=self.global_bins, local_bins=self.local_bins)
         self.fitted = False
+        self.checkpoint_meta: dict = {}
 
         seed = cfg.get("seed", 1)
         torch.manual_seed(seed)
@@ -322,11 +370,23 @@ class MLA(Detector):
         return self
 
     def load_artifact(self, artifact_path: str | Path) -> "MLA":
-        """Load fitted weights from artifact directory or file."""
+        """Load fitted weights from artifact directory or file.
+        Supports both legacy raw state_dict checkpoints and packaged checkpoints.
+        """
         p = Path(artifact_path)
         if p.is_dir():
             p = p / "artifact.bin"
-        state_dict = torch.load(p, map_location="cpu", weights_only=True)
+        if not p.exists():
+            raise FileNotFoundError(f"Checkpoint file not found: {p}")
+
+        data = torch.load(p, map_location="cpu", weights_only=True)
+        if isinstance(data, dict) and "model_state_dict" in data:
+            state_dict = data["model_state_dict"]
+            self.checkpoint_meta = {k: v for k, v in data.items() if k != "model_state_dict"}
+        else:
+            state_dict = data
+            self.checkpoint_meta = {}
+
         self.model.load_state_dict(state_dict)
         self.model.eval()
         self.fitted = True

@@ -1,0 +1,43 @@
+experiment:
+  name: "r4_confirmatory_injections"
+  phase: "R4"
+  sector: 16
+  random_seed: 20261108
+  n_hosts: 160
+  per_star: 3
+  total_planned_trials: 480
+
+mission:
+  author: "SPOC"
+  exptime_s: 120
+  flux_column: "pdcsap_flux"
+  quality_bitmask: 17087
+
+clean:
+  upper_clip_sigma: 5.0
+
+detrend:
+  method: "biweight"
+  window_days: 0.5
+  break_tolerance_days: 0.5
+  edge_cutoff_days: 0.0
+
+rednoise:
+  timescales_hours: [0.5, 1.0, 2.0]
+
+injection:
+  per_star: 3
+  snr_range: [3.0, 20.0]
+  period_range_d: [0.5, 13.0]
+  impact_max: 0.8
+  limb_dark: [0.40, 0.25]
+  max_k: 0.3
+  depth_tolerance: 0.05
+  supersample_factor: 3
+
+validation:
+  require_finite: true
+  require_positive_flux: true
+  require_monotonic_time: true
+  max_depth_discrepancy: 0.05
+

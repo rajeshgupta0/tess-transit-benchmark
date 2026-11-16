@@ -1,3 +1,7 @@
 {"exp_id": "20261026-004855-4baf2eaea0dd-2205", "config_hash": "4baf2eaea0dd", "git": "402a2e5", "tag": "", "started": 1792955935.8538468, "detector": "bls", "split": "val", "finished": 1792955935.887295, "metrics_file": "results\\runs\\20261026-004855-4baf2eaea0dd-2205\\metrics.json"}
 {"exp_id": "20261026-005000-825896c7fc7b-4433", "config_hash": "825896c7fc7b", "git": "402a2e5", "tag": "", "started": 1792956000.6082976, "detector": "ml_a", "split": "val", "finished": 1792956000.6608677, "metrics_file": "results\\runs\\20261026-005000-825896c7fc7b-4433\\metrics.json"}
 {"stage": "pilot_report", "run": "R1", "config_hash": "a08cc91ed464", "n_stars": 21, "finished": 1792959998.567022}
+{"stage": "pilot_report", "run": "R2_SMOKE", "config_hash": "c25ca7b80b0d", "n_stars": 2, "finished": 1792965372.2309735}
+{"stage": "pilot_report", "run": "R2", "config_hash": "c25ca7b80b0d", "n_stars": 58, "finished": 1792967426.1499698}
+{"stage": "pilot_report", "run": "R2_ORACLE", "config_hash": "c25ca7b80b0d", "n_stars": 58, "finished": 1792968362.8826182}
+{"stage": "pilot_report", "run": "R2_ORACLE", "config_hash": "c25ca7b80b0d", "n_stars": 58, "finished": 1792968454.270667}

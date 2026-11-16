@@ -1,0 +1,65 @@
+experiment:
+  name: "r4_confirmatory_evaluation"
+  phase: "R4"
+  sector: 16
+  random_seed: 20261108
+  protocol_version: "2.3.0"
+  protocol_hash: "e33db8ab0f31ed3d6b8da9221fe348eadbb14674b770114a949a76871ade46b3"
+  governance: "PRE-SPECIFIED, HASHED PROTOCOL"
+
+models:
+  ml_a_v2:
+    checkpoint_path: "artifacts/ml_a/weights-v2-selected/artifact.bin"
+    expected_sha256: "2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2"
+    architecture: "TransitCNN"
+    global_bins: 201
+    local_bins: 61
+  ml_a_v1_historical:
+    checkpoint_path: "artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin"
+    expected_sha256: "efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c"
+    status: "PRISTINE_READ_ONLY"
+
+clean:
+  upper_clip_sigma: 5.0
+
+detrend:
+  method: "biweight"
+  window_days: 0.5
+  break_tolerance_days: 0.5
+  edge_cutoff_days: 0.0
+
+search:
+  period_min_d: 0.5
+  period_max_d: 13.0
+  bls_durations_d: [0.04, 0.06, 0.09, 0.13, 0.20, 0.30]
+  ml_a_durations_d: [0.04, 0.08, 0.12, 0.20]
+  n_candidates: 5
+  tls_threads: 1
+
+thresholds:
+  bls:
+    far_0.05_nominal: 6.300236557065591
+    far_0.01_strict: 6.727117059086434
+    far_0.10: 5.632706790988799
+  tls:
+    far_0.05_nominal: 8.06325393144518
+    far_0.01_strict: 11.073808130386348
+    far_0.10: 7.359649826649573
+  ml_a_v2:
+    far_0.05_nominal: 0.7550724744796753
+    far_0.01_strict: 0.887625
+    far_0.05_b2_matched: 0.701942
+
+matching:
+  strict_tolerance: 0.01
+  lenient_aliases: [0.5, 1.0, 2.0]
+  phase_b_7_aliases: [0.5, 2.0, 0.3333333333333333, 3.0, 1.5, 0.6666666666666666, 1.0]
+
+statistical_inference:
+  clustering_unit: "tic"
+  bootstrap_replicates: 2000
+  bootstrap_seed: 20261108
+  permutation_replicates: 10000
+  permutation_seed: 20261108
+  fwer_alpha: 0.05
+

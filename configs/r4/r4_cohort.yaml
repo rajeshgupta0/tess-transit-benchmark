@@ -1,0 +1,29 @@
+experiment:
+  name: "r4_confirmatory_cohort"
+  phase: "R4"
+  sector: 16
+  random_seed: 20261108
+  min_injection_hosts: 160
+  min_controls: 160
+  calibration_controls: 80
+  evaluation_controls: 80
+  total_required: 320
+
+mission:
+  author: "SPOC"
+  exptime_s: 120
+  flux_column: "pdcsap_flux"
+  quality_bitmask: 17087
+
+selection:
+  tmag_min: 8.0
+  tmag_max: 13.0
+  n_stars: 320
+  sector: 16
+
+qc:
+  min_points: 10000
+  min_valid_fraction: 0.80
+  max_gap_days: 6.0
+  require_not_in_toi: true
+
