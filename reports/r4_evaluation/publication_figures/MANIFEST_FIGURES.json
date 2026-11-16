@@ -1,0 +1,190 @@
+{
+  "manifest_metadata": {
+    "title": "EXOAI-TESS R4 Publication Figures Deliverables Manifest",
+    "generated_at": "2026-11-12T19:45:27.800694+00:00",
+    "total_execution_seconds": 16.042,
+    "status": "ALL_FIGURES_GENERATED"
+  },
+  "artifacts": {
+    "fig1_overall_gated_recovery.pdf": {
+      "path": "r4_evaluation/publication_figures/fig1_overall_gated_recovery.pdf",
+      "format": "pdf",
+      "bytes": 38288,
+      "sha256": "0b6df940cb88e02049426543de67c4be72d8128c4341ca4dc8fa1b7b1c024928"
+    },
+    "fig1_overall_gated_recovery.png": {
+      "path": "r4_evaluation/publication_figures/fig1_overall_gated_recovery.png",
+      "format": "png",
+      "bytes": 264277,
+      "sha256": "2f95325ecce85f11dbb56fdc3ef310213136e6be9c4738dd5d47c5a35012957a"
+    },
+    "fig1_overall_gated_recovery.py": {
+      "path": "r4_evaluation/publication_figures/fig1_overall_gated_recovery.py",
+      "format": "py",
+      "bytes": 5372,
+      "sha256": "87d742e019b2568e83646e2c912ae9759918e377d82662ab1cca47ef05133dee"
+    },
+    "fig1_overall_gated_recovery.svg": {
+      "path": "r4_evaluation/publication_figures/fig1_overall_gated_recovery.svg",
+      "format": "svg",
+      "bytes": 112582,
+      "sha256": "d5b5fb0b11fff920f92d3c5da28973cf472817d90a4d82cee9f3700b842d4b74"
+    },
+    "fig2_raw_candidate_ranking.pdf": {
+      "path": "r4_evaluation/publication_figures/fig2_raw_candidate_ranking.pdf",
+      "format": "pdf",
+      "bytes": 36599,
+      "sha256": "3890a181cab9108660cebddaca0f90054c66d8175c2d2f17d6a17126a3cbc826"
+    },
+    "fig2_raw_candidate_ranking.png": {
+      "path": "r4_evaluation/publication_figures/fig2_raw_candidate_ranking.png",
+      "format": "png",
+      "bytes": 314754,
+      "sha256": "ee8fed8c1c8002f786341a9f847e06f0603816005d6a42d4117afde96e2f2ab5"
+    },
+    "fig2_raw_candidate_ranking.py": {
+      "path": "r4_evaluation/publication_figures/fig2_raw_candidate_ranking.py",
+      "format": "py",
+      "bytes": 5588,
+      "sha256": "7c5046872c1eaa6fd077921b07c3081305bdf9b1b94cb7fd1b03893a383ad5ad"
+    },
+    "fig2_raw_candidate_ranking.svg": {
+      "path": "r4_evaluation/publication_figures/fig2_raw_candidate_ranking.svg",
+      "format": "svg",
+      "bytes": 127359,
+      "sha256": "fee4dc23f6361b96248a73c9141e58b0df326a90be09a0e3aea94ea807aff242"
+    },
+    "fig3_recovery_vs_snr.pdf": {
+      "path": "r4_evaluation/publication_figures/fig3_recovery_vs_snr.pdf",
+      "format": "pdf",
+      "bytes": 37829,
+      "sha256": "29c01552a36babb9ef0a8ee6fedd2b0aaa5794430cad68d2a5dad2cb1da5d7f3"
+    },
+    "fig3_recovery_vs_snr.png": {
+      "path": "r4_evaluation/publication_figures/fig3_recovery_vs_snr.png",
+      "format": "png",
+      "bytes": 407786,
+      "sha256": "155cbf57383d590b6823f6d6fd56dabad22af4ee8dfd2a10ff173bdae2a43e61"
+    },
+    "fig3_recovery_vs_snr.py": {
+      "path": "r4_evaluation/publication_figures/fig3_recovery_vs_snr.py",
+      "format": "py",
+      "bytes": 5920,
+      "sha256": "6de2d750539da2d181983e9aa9e657cd4650f4eed5a1fd03eaa7f6daaa044e83"
+    },
+    "fig3_recovery_vs_snr.svg": {
+      "path": "r4_evaluation/publication_figures/fig3_recovery_vs_snr.svg",
+      "format": "svg",
+      "bytes": 127142,
+      "sha256": "395f9e9572c85032ccc80ad5a3782d1063b2e0022557b3c721537fa8e6b21b5d"
+    },
+    "fig4_recovery_vs_period.pdf": {
+      "path": "r4_evaluation/publication_figures/fig4_recovery_vs_period.pdf",
+      "format": "pdf",
+      "bytes": 35852,
+      "sha256": "9800c50d8a61ea603bde6a06610ffc489b070bf782bd27484420cce98b0fc416"
+    },
+    "fig4_recovery_vs_period.png": {
+      "path": "r4_evaluation/publication_figures/fig4_recovery_vs_period.png",
+      "format": "png",
+      "bytes": 349100,
+      "sha256": "7ee7afa0503922f709c3dadbb0f839bf2d09ab978401d2231ca875bcfed9220f"
+    },
+    "fig4_recovery_vs_period.py": {
+      "path": "r4_evaluation/publication_figures/fig4_recovery_vs_period.py",
+      "format": "py",
+      "bytes": 5877,
+      "sha256": "78dc325d9b1fe32b8164ea06c19a381ee1d7f407e2908ccc24ac1fe4aad4975c"
+    },
+    "fig4_recovery_vs_period.svg": {
+      "path": "r4_evaluation/publication_figures/fig4_recovery_vs_period.svg",
+      "format": "svg",
+      "bytes": 134866,
+      "sha256": "f68e02341871268098b311a12eed0d6252b1ceaa5d9f64fe73689bb4cb10259e"
+    },
+    "fig5_mla_cross_sector_compression.pdf": {
+      "path": "r4_evaluation/publication_figures/fig5_mla_cross_sector_compression.pdf",
+      "format": "pdf",
+      "bytes": 49303,
+      "sha256": "cf63e994b72071da1e26814d6cdc13e9d7f4295bfccf563b2084de7d3f6de7c5"
+    },
+    "fig5_mla_cross_sector_compression.png": {
+      "path": "r4_evaluation/publication_figures/fig5_mla_cross_sector_compression.png",
+      "format": "png",
+      "bytes": 393579,
+      "sha256": "2dde51839d1c9157faf3a9fc11d1c73ae968f11052428e2410428eda34808d34"
+    },
+    "fig5_mla_cross_sector_compression.py": {
+      "path": "r4_evaluation/publication_figures/fig5_mla_cross_sector_compression.py",
+      "format": "py",
+      "bytes": 6374,
+      "sha256": "85e340cda98714ac2cebe96803b5ef6298601729770353f87d2de3b2ccc5ca29"
+    },
+    "fig5_mla_cross_sector_compression.svg": {
+      "path": "r4_evaluation/publication_figures/fig5_mla_cross_sector_compression.svg",
+      "format": "svg",
+      "bytes": 176378,
+      "sha256": "7cc2c520ac2ab4be007b7e9c31b12de451116b73992a73b58ed5d4abe49f925f"
+    },
+    "fig6_candidate_overlap.pdf": {
+      "path": "r4_evaluation/publication_figures/fig6_candidate_overlap.pdf",
+      "format": "pdf",
+      "bytes": 36457,
+      "sha256": "21e9a4215eac1625b258b1fca7dd32591b9c63cfa432d8bc26d4cc5be4c6b010"
+    },
+    "fig6_candidate_overlap.png": {
+      "path": "r4_evaluation/publication_figures/fig6_candidate_overlap.png",
+      "format": "png",
+      "bytes": 295498,
+      "sha256": "ac1c2e16e850142cf8240eaf6acca16765214a1e2010f13a303b0b3436bca0c3"
+    },
+    "fig6_candidate_overlap.py": {
+      "path": "r4_evaluation/publication_figures/fig6_candidate_overlap.py",
+      "format": "py",
+      "bytes": 8392,
+      "sha256": "a149da95f88eaef64f0cd13875e506a4660f93a8139d6999cf30e8adb3fde789"
+    },
+    "fig6_candidate_overlap.svg": {
+      "path": "r4_evaluation/publication_figures/fig6_candidate_overlap.svg",
+      "format": "svg",
+      "bytes": 138868,
+      "sha256": "c411254c93e7886912fa3e356d4f550b32c119c9ff556909e8c90f085eb440a6"
+    },
+    "fig7_far_calibration_thresholds.pdf": {
+      "path": "r4_evaluation/publication_figures/fig7_far_calibration_thresholds.pdf",
+      "format": "pdf",
+      "bytes": 38346,
+      "sha256": "69bebd524a48a4bae093591e210bdcb26b47521a89a9ca5bdcc9cc0d3b2c5b0a"
+    },
+    "fig7_far_calibration_thresholds.png": {
+      "path": "r4_evaluation/publication_figures/fig7_far_calibration_thresholds.png",
+      "format": "png",
+      "bytes": 409744,
+      "sha256": "b5540be2b3be55ea17a8f9f3e16ec46dcdd11501ab3ca34bcc9bfed80f9c1bc3"
+    },
+    "fig7_far_calibration_thresholds.py": {
+      "path": "r4_evaluation/publication_figures/fig7_far_calibration_thresholds.py",
+      "format": "py",
+      "bytes": 6616,
+      "sha256": "1223205de0bcb7113bccd9199e025d23b2bdfcf0577435ff3e65c533f6f0430a"
+    },
+    "fig7_far_calibration_thresholds.svg": {
+      "path": "r4_evaluation/publication_figures/fig7_far_calibration_thresholds.svg",
+      "format": "svg",
+      "bytes": 167733,
+      "sha256": "7d9f6731a7fa19ca7e5f0a0e68eef330d31cc3c3bc4f6a04ebc61c2fdec37b7f"
+    },
+    "figure_style.py": {
+      "path": "r4_evaluation/publication_figures/figure_style.py",
+      "format": "py",
+      "bytes": 1801,
+      "sha256": "1d8a03867e3ad44fded8ef77552ceea4be405b474ce200d74daaa4587dd91405"
+    },
+    "generate_all_figures.py": {
+      "path": "r4_evaluation/publication_figures/generate_all_figures.py",
+      "format": "py",
+      "bytes": 5644,
+      "sha256": "e40066ff0cc6b80a829d7b4ca183c874e42a8ec359ee9c7e75c21442498a24f7"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+cohort,promotions_to_rank1,demotions_from_rank1,net_loss_transits,demotion_to_promotion_ratio
+R4 Confirmatory,23,94,-71,4.086956521739131
+Sector 15 Exploratory,10,48,-38,4.8
+R3 Validation,8,35,-27,4.375

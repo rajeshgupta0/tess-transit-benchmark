@@ -1,0 +1,17 @@
+partition,bls,tls,ml_a,count,percentage,source_file,sha256,mode
+BLS Only,True,False,False,30,6.276150627615063,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+TLS Only,False,True,False,8,1.6736401673640169,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+ML-A Only (Unique ML-A),False,False,True,12,2.510460251046025,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+BLS + TLS Only,True,True,False,64,13.389121338912132,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+BLS + ML-A Only,True,False,True,19,3.97489539748954,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+TLS + ML-A Only,False,True,True,12,2.510460251046025,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+All Three Detectors,True,True,True,148,30.962343096234303,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+Common Misses (None),False,False,False,185,38.70292887029289,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,ungated_raw
+BLS Only,True,False,False,26,5.439330543933055,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+TLS Only,False,True,False,41,8.577405857740587,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+ML-A Only,False,False,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+BLS + TLS Only,True,True,False,147,30.753138075313807,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+BLS + ML-A Only,True,False,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+TLS + ML-A Only,False,True,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+All Three Detectors,True,True,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005
+Common Misses (None),False,False,False,264,55.23012552301255,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e,gated_far005

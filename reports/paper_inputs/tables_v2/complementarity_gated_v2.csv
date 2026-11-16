@@ -1,0 +1,14 @@
+partition,bls,tls,ml_a,count,percentage,source_file,sha256
+BLS Only,True,False,False,26,5.439330543933055,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+TLS Only,False,True,False,41,8.577405857740587,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+ML-A Only,False,False,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+BLS + TLS Only,True,True,False,147,30.753138075313807,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+BLS + ML-A Only,True,False,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+TLS + ML-A Only,False,True,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+All Three Detectors,True,True,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Common Misses (None),False,False,False,264,55.23012552301255,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Total Cohort,,,,478,100.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+BLS Gated Total,True,,,173,36.19246861924686,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+TLS Gated Total,,True,,188,39.33054393305439,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+ML-A Gated Total,,,True,0,0.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Union (At least one),,,,214,44.76987447698745,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e

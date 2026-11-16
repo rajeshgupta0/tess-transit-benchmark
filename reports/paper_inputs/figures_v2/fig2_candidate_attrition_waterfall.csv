@@ -1,0 +1,13 @@
+stage,transit_count,retention_pct,delta_transits,delta_pct_points
+"Injections
+Attempted",480,100.0,0,0.0
+"Accepted
+Injections",478,99.58333333333333,-2,-0.4
+"Frontend
+Top-5 Capture",316,66.10878661087865,-162,-33.9
+"Frontend
+Rank-1 Correct",262,54.811715481171554,-54,-11.3
+"ML-A v2 CNN
+Rank-1 Correct",191,39.9581589958159,-71,-14.8
+"Frozen Threshold
+Gated (0.755)",0,0.0,-191,-40.0

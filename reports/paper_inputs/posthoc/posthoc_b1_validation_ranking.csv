@@ -1,0 +1,11 @@
+metric_name,count,denominator,rate,percentage,notes,source_file,sha256
+Validation Injections Total,238,238,1.0,100.0,Independent R3 validation set,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Frontend Top-5 Strict Capture,163,238,0.6848739495798319,68.4873949579832,True transit captured in 5 candidate views,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Frontend Rank-1 Strict Recovery,140,238,0.5882352941176471,58.82352941176471,BLS frontend placed true transit at Rank 1,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+ML-A v2 (CFG-12) Strict Top-1,113,238,0.47478991596638653,47.47899159663865,CNN rescored candidate selection,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Both Correct at Rank 1,105,238,0.4411764705882353,44.11764705882353,Both frontend and CNN ranked true transit at 1,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Demotions from Rank 1,35,238,0.14705882352941177,14.705882352941178,Frontend Rank 1 demoted to 2-5 by CNN,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Promotions to Rank 1,8,238,0.03361344537815126,3.361344537815126,Frontend Rank 2-5 promoted to 1 by CNN,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Both Incorrect at Rank 1,90,238,0.37815126050420167,37.81512605042017,Neither frontend nor CNN selected true transit,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Net Transit Gain/Loss,-27,238,-0.1134453781512605,-11.344537815126051,8 promotions minus 35 demotions = -27 (-11.34 pp),reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Demotion-to-Promotion Ratio,35,8,4.375,4.375,4.38 : 1 demotion ratio on validation data,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0

@@ -1,7 +1,7 @@
 # Python bytecode and caches
 __pycache__/
 *.py[cod]
-*$py.class
+*.class
 .pytest_cache/
 *.egg-info/
 
@@ -10,15 +10,23 @@ scratch/
 scratch_*.txt
 .gitignore_test
 
+# Local audit issues
+reports/paper_inputs/V2E_ISSUES.md
+
 # Bulky raw data, archives, caches
 *.zip
 *.fits
 *.npz
 *.pkl
 data/
-pilot_out/
-artifacts/*.zip
 results/runs/*
+
+# Pilot out selective tracking
+pilot_out/**
+!pilot_out/**/
+!pilot_out/R4/r4_mla_candidates.csv
+!pilot_out/R4/r4_unified_injection_eval.csv
+!pilot_out/R3/m3_candidate_data/m3_candidates_val.csv
 
 # Exclude files > 5MB
 reports/ml_a_phase_p3_sector15_raw_metadata.csv

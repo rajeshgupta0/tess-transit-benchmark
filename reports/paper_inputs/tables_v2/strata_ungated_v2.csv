@@ -1,0 +1,10 @@
+stratum_variable,bin_name,n_injections,bls_recovered,bls_recovery_rate,tls_recovered,tls_recovery_rate,mla_recovered,mla_recovery_rate,source_file,sha256
+Depth,Shallow (<487 ppm),160,55,34.375,38,23.75,40,25.0,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Depth,Medium (487-995 ppm),158,88,55.69620253164557,84,53.16455696202531,70,44.303797468354425,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Depth,Deep (>995 ppm),160,118,73.75,110,68.75,81,50.625,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Signal-to-Noise,Low SNR (<10.7),159,17,10.69182389937107,14,8.80503144654088,9,5.660377358490567,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Signal-to-Noise,Medium SNR (10.7-18.4),159,90,56.60377358490566,74,46.540880503144656,55,34.59119496855346,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Signal-to-Noise,High SNR (>18.4),160,154,96.25,144,90.0,127,79.375,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Red Noise Ratio (sigma_r),Low Red Noise (<1.04),159,63,39.62264150943396,53,33.33333333333333,43,27.044025157232703,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Red Noise Ratio (sigma_r),Medium Red Noise (1.04-1.28),160,101,63.125,85,53.125,78,48.75,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Red Noise Ratio (sigma_r),High Red Noise (>1.28),159,97,61.0062893081761,94,59.11949685534591,70,44.0251572327044,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e

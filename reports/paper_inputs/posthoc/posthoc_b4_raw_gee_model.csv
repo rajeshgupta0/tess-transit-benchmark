@@ -1,0 +1,9 @@
+term,estimate,std_error,z_value,p_value,ci_low,ci_high,reference_level,source_file,sha256
+(Intercept),-7.458,0.5083,-14.6724,9.45e-49,-8.4542,-6.4618,BLS,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+log(S_r),4.0251,0.2499,16.1068,2.34e-58,3.5353,4.5149,Continuous,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+log(P),-0.2346,0.0963,-2.4361,0.01485,-0.4233,-0.0459,Continuous,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+log(sigma_r),0.0197,0.0138,1.4275,0.15343,-0.0073,0.0467,Continuous,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Detector (TLS),-0.4925,0.159,-3.0975,0.00195,-0.8041,-0.1809,BLS,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Detector (ML-A v2),-1.1748,0.1898,-6.1897,6.02e-10,-1.5468,-0.8028,BLS,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+TLS x log(sigma_r),-0.0051,0.0187,-0.2727,0.78507,-0.0418,0.0315,BLS Interaction,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+ML-A v2 x log(sigma_r),-0.0244,0.018,-1.3556,0.17524,-0.0597,0.0109,BLS Interaction,reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e

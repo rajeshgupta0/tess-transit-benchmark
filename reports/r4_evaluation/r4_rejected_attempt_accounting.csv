@@ -1,0 +1,3 @@
+injection_id,tic_id,trial_idx,attempt_status,rejection_reason,seed,true_period,t0,duration,b,k,a_rs,target_s_r,target_depth,model_depth,depth_ratio,u1,u2,ld_factor,n_transits,n_in_points,rho_solar,source_lc_file,source_lc_sha256,injected_lc_file,injected_lc_sha256
+TIC137021215_r4_inj_2,137021215,2,REJECTED,UNPHYSICAL_ORBIT,20261108,,,,,,,,,,,0.4,0.25,,0,0.0,,TIC137021215.npz,095980300a4e0f331d0bd3ed9e9471b93a592a6f76485f3f6b3dbc453e8bb3a9,,
+TIC416404269_r4_inj_1,416404269,1,REJECTED,UNPHYSICAL_ORBIT,20261108,,,,,,,,,,,0.4,0.25,,0,0.0,,TIC416404269.npz,ee541f00560121af68abc504b4610bd7b7d255fb7a3ab8a320369aa7afd258f4,,

@@ -1,0 +1,84 @@
+{
+  "manifest_metadata": {
+    "title": "Phase R4 Confirmatory Blind Detector Evaluation Manifest",
+    "phase": "R4",
+    "sector": 16,
+    "created_utc": "2026-11-12T18:23:32.049644+00:00",
+    "protocol_version": "2.3.0",
+    "protocol_hash": "e33db8ab0f31ed3d6b8da9221fe348eadbb14674b770114a949a76871ade46b3",
+    "ml_a_v2_checkpoint_hash": "2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2",
+    "evaluation_status": "COMPLETE"
+  },
+  "artifacts": {
+    "r4_bls_candidates.csv": {
+      "path": "reports/r4_evaluation/r4_bls_candidates.csv",
+      "bytes": 628317,
+      "sha256": "ba7758d1b67913885f2b95182fa5ad1c9f6a3c20d2d6d8f7de8cc5335e8a2248"
+    },
+    "r4_cal_control_diagnostic.csv": {
+      "path": "reports/r4_evaluation/r4_cal_control_diagnostic.csv",
+      "bytes": 13944,
+      "sha256": "306b902adcf20b513fde446d5f744cf4e88464fbbcbd755d3ffd5c76c2bdd4c3"
+    },
+    "r4_confirmatory_evaluation_report.md": {
+      "path": "reports/r4_evaluation/r4_confirmatory_evaluation_report.md",
+      "bytes": 4539,
+      "sha256": "38e3f3c001b685cd656c716c56fb5bb8ce6b0bccc54a70ad3f39d2e0d2484d7f"
+    },
+    "r4_detector_comparison.csv": {
+      "path": "reports/r4_evaluation/r4_detector_comparison.csv",
+      "bytes": 3886,
+      "sha256": "d5abe3b2f08db17657ad25a7a827593851f82dc338730015aecbc89f2fdf67f2"
+    },
+    "r4_eval_control_far.csv": {
+      "path": "reports/r4_evaluation/r4_eval_control_far.csv",
+      "bytes": 13971,
+      "sha256": "4bb5554d86c9762883a7320c4f93e3da7249adb6bbe20e3dd2eecefc56383ccd"
+    },
+    "r4_evaluation_config.yaml": {
+      "path": "reports/r4_evaluation/r4_evaluation_config.yaml",
+      "bytes": 1755,
+      "sha256": "3049fed8817fb0d1500cda51833276354654cbad0ec559546151bd232b7d7ac3"
+    },
+    "r4_host_aggregated_eval.csv": {
+      "path": "reports/r4_evaluation/r4_host_aggregated_eval.csv",
+      "bytes": 14408,
+      "sha256": "f51ec6bab73c2fe97f092e1b3b77d721282eaef5c9dac615f30be98fa3113a17"
+    },
+    "r4_mla_candidates.csv": {
+      "path": "reports/r4_evaluation/r4_mla_candidates.csv",
+      "bytes": 571998,
+      "sha256": "c9de05fafc9d392e47f02b427eac355bdf4e7401733568062fcec37365d3c025"
+    },
+    "r4_noise_gee_model.csv": {
+      "path": "reports/r4_evaluation/r4_noise_gee_model.csv",
+      "bytes": 593,
+      "sha256": "07aa4d104b504e94e02245e8e97099cbc66b519ebd963977a9b6f8efd4c84c17"
+    },
+    "r4_recovery_metrics_report.md": {
+      "path": "reports/r4_evaluation/r4_recovery_metrics_report.md",
+      "bytes": 5135,
+      "sha256": "fca5322cc7fc390c1065cadd7b4774a8c467b72e33306a99d6914ca86d81e3f3"
+    },
+    "r4_rejected_attempt_accounting.csv": {
+      "path": "reports/r4_evaluation/r4_rejected_attempt_accounting.csv",
+      "bytes": 628,
+      "sha256": "c29e61c30190248c2bef26d1dd04813c35c3d9b456149b8d7ac099bcb159157f"
+    },
+    "r4_statistical_inference_report.md": {
+      "path": "reports/r4_evaluation/r4_statistical_inference_report.md",
+      "bytes": 5940,
+      "sha256": "5a5fd4428aaf8d9472eb00b502dd2ce1128ef9f8568696b1ffcf6e85a64c6996"
+    },
+    "r4_tls_candidates.csv": {
+      "path": "reports/r4_evaluation/r4_tls_candidates.csv",
+      "bytes": 155435,
+      "sha256": "84659dbb7f797ad02c2b51603ffa51c82b5387bd620676755906c67deb61090a"
+    },
+    "r4_unified_injection_eval.csv": {
+      "path": "reports/r4_evaluation/r4_unified_injection_eval.csv",
+      "bytes": 226519,
+      "sha256": "95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e"
+    }
+  }
+}

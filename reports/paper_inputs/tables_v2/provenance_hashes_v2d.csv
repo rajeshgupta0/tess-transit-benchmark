@@ -1,0 +1,23 @@
+relative_path,file_exists,sha256,purpose,in_protocol_hash_ledger,frozen_status
+protocols/R4_Protocol.md,True,1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467,Cryptographically sealed confirmatory protocol v2.3.0,True,SEALED_IN_PROTOCOL_HASH
+protocols/Protocol_Hash.txt,True,e33db8ab0f31ed3d6b8da9221fe348eadbb14674b770114a949a76871ade46b3,SHA-256 integrity seal file for Protocol v2.3.0,False,SHA_RECORDED_2026-11-15
+protocols/Metrics_Definitions.md,True,62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c,Confirmatory endpoint and metric definitions,True,SEALED_IN_PROTOCOL_HASH
+protocols/Statistical_Analysis_Plan.md,True,61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23,Weak-null hypothesis testing and clustering specifications,True,SEALED_IN_PROTOCOL_HASH
+configs/r4/r4_evaluation.yaml,True,f1c2a75e9891762fa093609c6a04a26d11b324d2a194011b55abd87dc5cb211b,Evaluation parameter configuration for R4 confirmatory run,False,SHA_RECORDED_2026-11-15
+scripts/r4_acquire_and_qc_cohort.py,True,2549bfeefb41a2b21535f003c35c9871bb5adc8de30e769c75f3ea66346e0bbd,Acquires SPOC 2-min light curves and evaluates QC rules for Sector 16,False,SHA_RECORDED_2026-11-15
+scripts/r4_generate_injections.py,True,f76d32caccac4c4fd6678f07c438d63325112a236d9a3eba36a69c54f6a0b26f,Injects transit models into accepted R4 hosts using batman (v2.5.1),False,SHA_RECORDED_2026-11-15
+scripts/r4_evaluate_detectors.py,True,6e86d84fcfad297b0be261562d47a603d392bb9982798c84db101a4f141c9261,"Executes BLS, TLS, and ML-A v2 detectors and evaluates recovery",False,SHA_RECORDED_2026-11-15
+src/tb/evaluation.py,True,d502b245f4ce4569d13da692a7da5451b0fd22162afd0256c4d02f84b142d9cf,"Recovery definitions (strict, lenient, alias-7) and performance metrics",False,SHA_RECORDED_2026-11-15
+src/tb/injection.py,True,3db3bd9645f7acc4d7644f8bc6b45540dcd1d41729f34d7c5faddef0b4c3599f,Transit simulation engine using batman package,False,SHA_RECORDED_2026-11-15
+src/tb/preprocess.py,True,cf3a23f85786c922da08001a945b456fc0ec9d1697367ddeace1fbdcf2a05a8a,"Cleaning, 5-sigma upper clipping, and biweight iterative detrending",False,SHA_RECORDED_2026-11-15
+src/tb/detectors/bls.py,True,e9aec834e569371d94e8dc4b5b2298fb6c1ef575c7327ef8f667684fd0ad4910,Box Least Squares (BLS) transit search implementation,False,SHA_RECORDED_2026-11-15
+src/tb/detectors/tls.py,True,6fd77532c8282b84bd9ff63bc8464ee5869b32562469617f48c0e96cb8a6f9fb,Transit Least Squares (TLS) transit search implementation,False,SHA_RECORDED_2026-11-15
+src/tb/detectors/ml_a.py,True,aa32d8b99b3fb7af3526e4d86c66faeb46c7e92a3a47500e466610172139f7ee,TransitCNN deep learning architecture and candidate extraction,False,SHA_RECORDED_2026-11-15
+src/tb/tracking.py,True,691dc3439cab4b743a30c511eb8a12eb93edcacdd481d10976bde0c9da3a6b43,"Audit logging, SHA-256 ledger recording, and experiment tracking",False,SHA_RECORDED_2026-11-15
+scripts/paper_inputs_followup_audit.py,True,c4ef68dd23cf23a2aa5e5fa3c7a6fc284e7b1275be1007210b8ce81bbe7fde65,Forensic audit and cross-sector scoring verification script,False,SHA_RECORDED_2026-11-15
+reports/paper_inputs/mla_v2_cross_sector_scoring_audit.json,True,8ceb74a5263cdcbdda1b76655af96d2685809346bc277fa2f61d6b0066917324,Forensic cross-sector ML-A v2 score percentiles audit record,False,SHA_RECORDED_2026-11-15
+artifacts/ml_a/weights-v2-selected/artifact.bin,True,2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2,Serialized ML-A v2 model checkpoint (CFG-12),True,SEALED_IN_PROTOCOL_HASH
+artifacts/ml_a/weights-v2-selected/meta.json,True,66ac3c9a28bee994b09409d360b74c730f8741d885c44e7fd2b9f3800d378ade,Metadata and configuration record for ML-A v2 checkpoint,False,SHA_RECORDED_2026-11-15
+artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin,True,efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c,Historical ML-A v1 checkpoint preserved read-only,True,SEALED_IN_PROTOCOL_HASH
+artifacts/ml_a/weights-9bb8d30a/artifact.bin,True,fa6fedc7316425974ea75fcac6e51f2b460e87e1cc819d731ec2a169406285d2,Historic initial ML-A model checkpoint from R3,False,SHA_RECORDED_2026-11-15
+env.json,True,26055d1a0f991aab06b0b03d809185072c0a79e49a7a382375614206aefd6fbf,"System environment specification (Python, PyTorch, CUDA, libraries)",False,SHA_RECORDED_2026-11-15

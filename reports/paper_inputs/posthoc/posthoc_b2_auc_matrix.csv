@@ -1,0 +1,5 @@
+cohort,model_version,role,n_injections,n_candidates_total,n_positives,candidate_roc_auc,n_pools_evaluated,within_pool_ranking_auc,source_file,sha256
+R3 Validation,ML-A v2 (CFG-12),DEV,238,1190,163,0.7671,163,0.8604,reports/ml_a_v2/ml_a_v2_completion_report.md,edb51050f6ab349b483f053298b375f27207176386d58f7fe8cc305250b89ca0
+Sector 15,ML-A v1 (M3 candidate-aligned),EXPLORATORY,236,1180,166,0.8161,166,0.8328,pilot_out/P3_independent_cohort/ml_a_sector15_metrics.json,96b0c9f64d72868c6c9d0eb1cef413cad8ef51bb56c01bbe12182a672890751b
+Sector 15,ML-A v2 (CFG-12),EXPLORATORY,236,1180,166,0.741,166,0.8268,reports/paper_inputs/mla_v2_cross_sector_scoring_audit.json,8ceb74a5263cdcbdda1b76655af96d2685809346bc277fa2f61d6b0066917324
+R4 Confirmatory,ML-A v2 (CFG-12),CONFIRMATORY,478,2390,316,0.7224,316,0.8014,pilot_out/R4/r4_mla_candidates.csv; reports/r4_evaluation/r4_unified_injection_eval.csv,c9de05fafc9d392e47f02b427eac355bdf4e7401733568062fcec37365d3c025

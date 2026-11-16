@@ -1,4 +1,4 @@
-# EXOAI-TESS Transit Detection Benchmark
+# Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/)
@@ -43,7 +43,7 @@ The EXOAI-TESS benchmark provides a pre-specified, hash-sealed protocol (statist
 Hardware and environment configuration (recorded in `env.json` and CIM execution environment):
 - **CPU:** Intel Core i7-12650H (10 cores, 16 threads, up to 4.7 GHz)
 - **RAM:** 16.0 GB DDR4
-- **OS:** Windows 11 Home Single Language (Build 26100)
+- **OS:** Windows 11 Home Single Language (Build 10.0.26300)
 - **Python:** 3.12.3 (64-bit)
 - **PyTorch:** 2.5.1+cu124
 - **Astropy:** 6.1.7
@@ -160,7 +160,7 @@ In accordance with open science standards, the following execution details are t
 If you use this benchmark software, datasets, or methodology, please cite:
 ```bibtex
 @article{gupta2026exoai_tess,
-  title={Controlled Injection-Recovery Comparison of Deep Learning and Classical Transit Detectors on TESS Light Curves: Statistical Sensitivity and Detector Overlap},
+  title={Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves},
   author={Gupta, Rajesh and Patel, Dheeraj and Mishra, Ashish Kumar},
   journal={Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh},
   year={2026},
