@@ -1,0 +1,25 @@
+{
+  "analysis_type": "exploratory, post hoc; protocol 4.2 specifies 0.5 d unmasked",
+  "total_injections_evaluated": 478,
+  "total_runtime_seconds": 463.36256074905396,
+  "mask_definition": {
+    "half_width": "0.6 * T14",
+    "total_window": "1.2 * T14",
+    "formula": "abs((t - t0 + 0.5*P) % P - 0.5*P) <= 0.6 * T14"
+  },
+  "thresholds_used": {
+    "bls_5pct_threshold": 6.297122,
+    "tls_5pct_threshold": 9.302218,
+    "source": "B2 calibration controls floor order-statistic / protocol_round 5% FAR"
+  },
+  "control_invariance_statement": "Controls contain no injected transit signal; transit_mask is empty/None. wotan moving biweight detrending with empty mask is mathematically identical to unmasked detrending (verified max absolute flux difference = 0.0), ensuring identical control scores and thresholds.",
+  "library_versions": {
+    "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "astropy": "8.0.2",
+    "transitleastsquares": "2.0.1",
+    "wotan": "2.0"
+  }
+}
