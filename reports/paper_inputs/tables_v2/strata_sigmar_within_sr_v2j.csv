@@ -1,0 +1,10 @@
+sr_tertile,sigmar_group,n_trials,bls_top1_count,tls_top1_count,mla_top1_count,bls_m5_floor_count,tls_m5_floor_count,mla_m5_floor_count,bls_m5_ceil_count,tls_m5_ceil_count,mla_m5_ceil_count,analysis_type,source_file,source_sha256
+Low,zero,51,3,4,1,0,0,0,0,0,0,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Low,pos-low,54,8,5,6,0,0,0,0,0,0,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Low,pos-high,54,6,5,2,1,0,0,0,0,0,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Mid,zero,41,20,15,13,8,5,0,6,5,0,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Mid,pos-low,59,35,28,20,18,10,0,16,10,0,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+Mid,pos-high,59,35,31,22,10,13,1,9,13,1,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+High,zero,9,9,8,7,8,7,0,8,7,0,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+High,pos-low,76,73,69,67,68,62,15,68,62,15,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
+High,pos-high,75,72,67,53,60,65,28,58,65,27,post hoc (descriptive counts only),reports/r4_evaluation/r4_unified_injection_eval.csv,95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e
