@@ -1,4 +1,4 @@
-# Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves
+# Benchmark of Classical and Deep Learning Transit Detection: TLS, BLS, and a Compact 1-D CNN on Simulated Injections
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/)
@@ -17,6 +17,8 @@ Repository Target: `https://github.com/rajeshgupta0/tess-transit-benchmark`
 
 The EXOAI-TESS benchmark provides a pre-specified, hash-sealed protocol (statistical plan); execution scripts and config recorded post hoc. It evaluates detectors on identical real TESS photometric noise across developmental (Sector 14), exploratory (Sector 15, B1/B2), and confirmatory (Sector 16, R4) cohorts.
 
+Continuous noise sensitivity and population-averaged detection effects are evaluated using logistic regression with host-clustered robust covariance (Huber-White cluster-robust sandwich estimator, statsmodels GEEResults interface).
+
 ### Primary Confirmatory Findings (Sector 16 / R4, N = 478 Physical Injections, 160 Host Stars)
 1. **Nominal False-Alarm-Gated Detection ($\text{FAR} \le 0.05$):**
    - **BLS:** 173 / 478 (36.19%)
@@ -26,9 +28,10 @@ The EXOAI-TESS benchmark provides a pre-specified, hash-sealed protocol (statist
    - **BLS:** 261 / 478 (54.60%)
    - **TLS:** 232 / 478 (48.54%)
    - **ML-A v2:** 191 / 478 (39.96%)
-3. **ML-A Frontend vs. CNN Ranking Dynamics:**
-   - The ML-A BLS-based frontend captures 316 / 478 (66.11%) true transit signals in its Top-5 candidate pool, and places the true period at Rank 1 in 262 / 478 (54.81%) cases.
-   - However, the 2-D TransitCNN demoted 94 true transits away from Rank 1 while promoting only 23 transits into Rank 1 (a 4.09 : 1 demotion-to-promotion ratio), yielding a net loss of 71 transits relative to its own frontend.
+3. **ML-A Architecture & Re-ranking Dynamics:**
+   - ML-A v2 is a compact 1-D TransitCNN on 3 folded views (global, local, secondary), with 37,409 parameters, operating as a candidate re-ranker on BLS candidate proposal periods.
+   - Its BLS-based frontend captures 316 / 478 (66.11%) true transit signals in its Top-5 candidate pool, and places the true period at Rank 1 in 262 / 478 (54.81%) cases.
+   - However, the 1-D TransitCNN demoted 94 true transits away from Rank 1 while promoting only 23 transits into Rank 1 (a 4.09 : 1 demotion-to-promotion ratio), yielding a net loss of 71 transits relative to its own frontend.
 4. **Statistical Hypothesis Testing (Sealed Protocol v2.3.0):**
    - **F-H1 (ML-A v2 vs. BLS):** $\Delta = -36.19$ pp ($-173$ transits), $t = -15.87$, $p = 1.0$ (superiority rejected). Host-clustered bootstrap 95% CI: $[-40.59\%, -31.66\%]$. Exact two-sided binomial McNemar $p = 1.67 \times 10^{-52}$.
    - **F-H2 (ML-A v2 vs. TLS):** $\Delta = -39.33$ pp ($-188$ transits), $t = -17.26$, $p = 1.0$ (superiority rejected). Host-clustered bootstrap 95% CI: $[-43.75\%, -34.94\%]$. Exact two-sided binomial McNemar $p = 5.10 \times 10^{-57}$.
@@ -38,12 +41,23 @@ The EXOAI-TESS benchmark provides a pre-specified, hash-sealed protocol (statist
 
 ---
 
-## 2. System Environment and Dependencies
+## 2. Verification of Protocol Seals
 
-Hardware and environment configuration (recorded in `env.json` and CIM execution environment):
+To verify the cryptographic integrity of the pre-specified protocol suite and frozen model weights, execute the following one-line command from the repository root:
+```bash
+python -c "import hashlib; exp={'protocols/R4_Protocol.md':'1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467','protocols/Metrics_Definitions.md':'62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c','protocols/Statistical_Analysis_Plan.md':'61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23','artifacts/ml_a/weights-v2-selected/artifact.bin':'2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2','artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin':'efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c'}; print('ALL 5 SEALS MATCH:', all(hashlib.sha256(open(p,'rb').read()).hexdigest()==h for p,h in exp.items()))"
+```
+
+---
+
+## 3. System Environment and Dependencies
+
+All confirmatory analyses ran on Windows 11 Build 26100 (host OS). The original build-machine working directory path `c:\ByteRanger\Codes\WorkSpace\transit-benchmark` is preserved throughout provenance logs and ledger headers for exact byte-level audit trail reproducibility.
+
+Hardware and software environment configuration:
 - **CPU:** Intel Core i7-12650H (10 cores, 16 threads, up to 4.7 GHz)
 - **RAM:** 16.0 GB DDR4
-- **OS:** Windows 11 Home Single Language (Build 10.0.26300)
+- **OS:** Windows 11 Home Single Language (Build 10.0.26100)
 - **Python:** 3.12.3 (64-bit)
 - **PyTorch:** 2.5.1+cu124
 - **Astropy:** 6.1.7
@@ -56,7 +70,7 @@ Hardware and environment configuration (recorded in `env.json` and CIM execution
 
 ---
 
-## 3. Repository Structure
+## 4. Repository Structure
 
 ```
 transit-benchmark/
@@ -97,7 +111,7 @@ transit-benchmark/
 
 ---
 
-## 4. Data Availability and Provenance
+## 5. Data Availability and Provenance
 
 All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDCSAP flux** pipeline, publicly accessible through the Mikulski Archive for Space Telescopes (MAST; https://archive.stsci.edu/):
 - **Quality Bitmask:** `17087` (removes severe anomalies, coarse pointing, desat).
@@ -109,7 +123,7 @@ All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDC
 
 ---
 
-## 5. Execution Pipeline & Reproduction Steps
+## 6. Execution Pipeline & Reproduction Steps
 
 All steps are deterministic and record audit logs:
 ```bash
@@ -133,7 +147,7 @@ python scripts/paper_inputs/verify_paper_inputs_v2d.py
 
 ---
 
-## 6. Limitations
+## 7. Limitations
 
 In accordance with open science and rigorous astronomical benchmarking practices, several methodological limitations should be considered:
 1. **Single-Sector Evaluation (Sector 16):** The primary confirmatory phase (R4) is conducted on single-sector TESS light curves ($\approx 27.4$-day baseline), restricting the searchable orbital period range to $P \in [0.5, 13.0]$ days with $\ge 2$ transits. Multi-sector transit searches, long-period systems, and multi-year systematics are outside the scope of this benchmark.
@@ -144,7 +158,7 @@ In accordance with open science and rigorous astronomical benchmarking practices
 
 ---
 
-## 7. Known Deviations and Execution Record
+## 8. Known Deviations and Execution Record
 
 In accordance with open science standards, the following execution details are transparently documented:
 1. **Period Grid Boundary:** The implemented period search range was $[0.5, 13.0]$ days, whereas early exploratory protocol sketches noted up to 15 days. The 13.0-day limit was chosen to guarantee at least two full transit events in single-sector TESS light curves ($\approx 27.4$ days).
@@ -155,12 +169,12 @@ In accordance with open science standards, the following execution details are t
 
 ---
 
-## 8. Citation
+## 9. Citation
 
 If you use this benchmark software, datasets, or methodology, please cite:
 ```bibtex
 @article{gupta2026exoai_tess,
-  title={Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves},
+  title={Benchmark of Classical and Deep Learning Transit Detection: TLS, BLS, and a Compact 1-D CNN on Simulated Injections},
   author={Gupta, Rajesh and Patel, Dheeraj and Mishra, Ashish Kumar},
   journal={Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh},
   year={2026},

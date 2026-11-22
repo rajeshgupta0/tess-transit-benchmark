@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this benchmark software or empirical evaluation data, please cite it as below."
-title: "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves"
+title: "Benchmark of Classical and Deep Learning Transit Detection: TLS, BLS, and a Compact 1-D CNN on Simulated Injections"
 version: 2.3.0
 date-released: 2026-11-15
 url: "https://github.com/rajeshgupta0/tess-transit-benchmark"
@@ -24,6 +24,6 @@ preferred-citation:
       given-names: "Dheeraj"
     - family-names: "Mishra"
       given-names: "Ashish Kumar"
-  title: "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves"
+  title: "Benchmark of Classical and Deep Learning Transit Detection: TLS, BLS, and a Compact 1-D CNN on Simulated Injections"
   journal: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
   year: 2026
