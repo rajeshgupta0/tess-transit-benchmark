@@ -1,0 +1,6 @@
+protocols/** -text
+*.csv -text
+*.json -text
+*.bin binary
+*.png binary
+*.pdf binary
