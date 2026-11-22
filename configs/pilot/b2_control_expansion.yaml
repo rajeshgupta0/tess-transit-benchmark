@@ -1,0 +1,63 @@
+experiment:
+  name: b2_control_expansion
+  version: 1.0.0
+  governance_status: FROZEN_SPECIFICATION
+  policy: strict_out_of_sample
+  author: Senior Astronomical Research Scientist & Reproducibility Engineer
+  date: '2026-11-09'
+cohort_accounting:
+  target_unique_eligible_controls: 1000
+  existing_eligible_controls_total: 103
+  existing_controls_breakdown:
+    sector15_controls: 80
+    sector14_reserve_qc_passing: 23
+  additional_controls_required: 897
+  query_multiplier: 1.75
+  candidate_query_quota: 1570
+exclusion_filters:
+  exclude_r3_development_cohort:
+    total_stars: 400
+    source_file: targets_r3_split.csv
+    train_partition: 240
+    val_partition: 80
+    test_quarantined_partition: 80
+  exclude_sector15_cohort:
+    total_stars: 160
+    source_manifest: reports/ml_a_phase_p3_sector15_final_cohort_manifest.json
+    controls: 80
+    hosts: 80
+  exclude_toi_catalog:
+    source_file: docs/refs/toi_catalog.csv
+    require_not_in_toi: true
+  exclude_previous_qc_failures:
+    sector14_reserve_qc_failed: 201
+mission_and_photometry:
+  author: SPOC
+  exptime_s: 120
+  flux_column: pdcsap_flux
+  quality_bitmask: 17087
+  magnitude_range:
+    tmag_min: 8.0
+    tmag_max: 13.0
+quality_control_gates:
+  min_cadences: 10000
+  min_valid_fraction: 0.8
+  max_gap_days: 6.0
+  positive_median_flux: true
+  finite_monotonic_time: true
+  max_upper_clip_sigma: 5.0
+partitioning_and_evaluation:
+  calibration_partition_size: 500
+  evaluation_partition_size: 500
+  deterministic_split_seed: 20261109
+  primary_threshold_policy: frozen_r3_transfer
+  secondary_threshold_policy: recalibrated_b2_in_domain
+  far_target_alpha:
+  - 0.05
+  - 0.01
+  - 0.001
+  confidence_interval_method: exact_clopper_pearson_95
+provenance_and_logging:
+  acquisition_manifest: reports/b2_control_acquisition_manifest.csv
+  qc_results_ledger: reports/b2_control_qc_results.csv
+  record_rejected_candidates: true

@@ -1,0 +1,32 @@
+# EXOAI-TESS R3 Phase C ML-A Training Configuration
+# Pre-registered and frozen for controlled Phase C model training.
+
+detector: ml_a
+
+views:
+  global_bins: 201
+  local_bins: 61
+
+candidates:
+  source: bls_top_n
+  n: 5
+  period_min: 0.5
+  period_max: 13.0
+  durations: [0.04, 0.08, 0.12, 0.2]
+  cache_path: pilot_out/R3/train_negative_candidates_v2.csv
+
+detrend:
+  method: biweight
+  window_days: 0.5
+  mask_transits: false
+
+train:
+  optimizer: adam
+  loss: bce
+  learning_rate: 0.001
+  batch_size: 32
+  max_epochs: 50
+  early_stopping_patience: 10
+
+far_targets: [0.001, 0.01, 0.05]
+seed: 42

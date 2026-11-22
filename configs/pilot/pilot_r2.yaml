@@ -1,0 +1,31 @@
+# EXOAI-TESS R2 Scientific Benchmark Configuration
+seed: 20261026
+out_dir: pilot_out
+mission: {author: SPOC, exptime_s: 120, flux_column: pdcsap_flux, quality_bitmask: default}
+selection: {tmag_min: 8.0, tmag_max: 13.0, n_stars: 400, sector: 14}
+qc:
+  min_valid_fraction: 0.80        # valid cadences / expected cadences in sector span
+  max_gap_days: 6.0               # sector mid-gap is ~1 d; larger = problem
+  min_points: 10000
+  require_not_in_toi: true
+clean: {upper_clip_sigma: 5.0}
+detrend: {method: biweight, window_days: 0.5, break_tolerance_days: 0.5, edge_cutoff_days: 0.0}
+rednoise: {timescales_hours: [0.5, 1.0, 2.0]}
+search:
+  period_min_d: 0.5
+  period_max_d: 13.0
+  bls_durations_d: [0.04, 0.06, 0.09, 0.13, 0.20, 0.30]
+  bin_minutes: null
+  run_tls: true
+  tls_threads: 1                  # Single-thread safe mode on Windows
+injection:                        # SYNTHETIC signals on REAL noise. Reported separately.
+  per_star: 3                     # 3 injections per eligible star
+  snr_range: [3.0, 20.0]          # target S_r, log-uniform
+  period_range_d: [0.5, 13.0]     # log-uniform
+  impact_max: 0.8
+  limb_dark: [0.40, 0.25]         # TESS quadratic limb darkening
+  max_k: 0.3
+  depth_tolerance: 0.05           # Limb-darkening-aware depth gate (within 5%)
+recovery: {strict_tol: 0.01, aliases: [0.5, 2.0, 0.3333333, 3.0, 1.5, 0.6666667]}
+far_targets: [0.05, 0.10]         # 10% nominal, 5% sensitivity; 1% reserved for full scale
+nominal_sde: [7.0, 10.0]
