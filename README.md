@@ -1,4 +1,4 @@
-# Benchmark of Classical and Deep Learning Transit Detection: TLS, BLS, and a Compact 1-D CNN on Simulated Injections
+# Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/)
@@ -17,7 +17,7 @@ Repository Target: `https://github.com/rajeshgupta0/tess-transit-benchmark`
 
 The EXOAI-TESS benchmark provides a pre-specified, hash-sealed protocol (statistical plan); execution scripts and config recorded post hoc. It evaluates detectors on identical real TESS photometric noise across developmental (Sector 14), exploratory (Sector 15, B1/B2), and confirmatory (Sector 16, R4) cohorts.
 
-Continuous noise sensitivity and population-averaged detection effects are evaluated using logistic regression with host-clustered robust covariance (Huber-White cluster-robust sandwich estimator, statsmodels GEEResults interface).
+Continuous noise sensitivity and population-averaged detection effects are evaluated using logistic regression fitted by BFGS with Huber-White host-clustered sandwich covariance (own implementation, fit_logistic_cluster_robust in scripts/paper_inputs/generate_results_v2h.py); SAP section 4 specified GEE with exchangeable correlation.
 
 ### Primary Confirmatory Findings (Sector 16 / R4, N = 478 Physical Injections, 160 Host Stars)
 1. **Nominal False-Alarm-Gated Detection ($\text{FAR} \le 0.05$):**
@@ -29,12 +29,13 @@ Continuous noise sensitivity and population-averaged detection effects are evalu
    - **TLS:** 232 / 478 (48.54%)
    - **ML-A v2:** 191 / 478 (39.96%)
 3. **ML-A Architecture & Re-ranking Dynamics:**
-   - ML-A v2 is a compact 1-D TransitCNN on 3 folded views (global, local, secondary), with 37,409 parameters, operating as a candidate re-ranker on BLS candidate proposal periods.
+   - ML-A v2 is a compact dual-branch 1-D TransitCNN processing global (201-bin) and local (61-bin) phase-folded views, with 37,409 parameters, operating as a candidate re-ranker on BLS candidate proposal periods.
    - Its BLS-based frontend captures 316 / 478 (66.11%) true transit signals in its Top-5 candidate pool, and places the true period at Rank 1 in 262 / 478 (54.81%) cases.
    - However, the 1-D TransitCNN demoted 94 true transits away from Rank 1 while promoting only 23 transits into Rank 1 (a 4.09 : 1 demotion-to-promotion ratio), yielding a net loss of 71 transits relative to its own frontend.
-4. **Statistical Hypothesis Testing (Sealed Protocol v2.3.0):**
-   - **F-H1 (ML-A v2 vs. BLS):** $\Delta = -36.19$ pp ($-173$ transits), $t = -15.87$, $p = 1.0$ (superiority rejected). Host-clustered bootstrap 95% CI: $[-40.59\%, -31.66\%]$. Exact two-sided binomial McNemar $p = 1.67 \times 10^{-52}$.
-   - **F-H2 (ML-A v2 vs. TLS):** $\Delta = -39.33$ pp ($-188$ transits), $t = -17.26$, $p = 1.0$ (superiority rejected). Host-clustered bootstrap 95% CI: $[-43.75\%, -34.94\%]$. Exact two-sided binomial McNemar $p = 5.10 \times 10^{-57}$.
+4. **Statistical Hypothesis Testing (Sealed Protocol v2.3.0 & SAP Section 1.6):**
+   - Per SAP Section 1.6, *"Formal confirmatory superiority is declared for primary hypothesis F-H1 or F-H2 if and only if BOTH of the following pre-specified criteria are satisfied: ... The lower bound of the two-sided 95% host-clustered bootstrap confidence interval strictly exceeds zero ($\Delta_{(50)} > 0$)."*
+   - **F-H1 (ML-A v2 vs. BLS):** $\Delta = -36.19$ pp ($-173$ transits), $t = -15.87$; superiority not supported; 95% CI entirely below zero (host-clustered bootstrap 95% CI: $[-40.59\%, -31.66\%]$, exact two-sided binomial McNemar $p = 1.67 \times 10^{-52}$).
+   - **F-H2 (ML-A v2 vs. TLS):** $\Delta = -39.33$ pp ($-188$ transits), $t = -17.26$; superiority not supported; 95% CI entirely below zero (host-clustered bootstrap 95% CI: $[-43.75\%, -34.94\%]$, exact two-sided binomial McNemar $p = 5.10 \times 10^{-57}$).
    - **RECOMP (TLS vs. BLS):** $\Delta = +3.14$ pp ($+15$ transits), exact two-sided McNemar $p = 0.0864$, mid-p $= 0.0681$, continuity-corrected $\chi^2 = 2.9254, p = 0.0872$. Host-clustered permutation test $p_{\text{perm, sup}} = 0.0648$ (10,000 sign-flips, seed 20261108). Host-clustered bootstrap 95% CI: $[-0.63\%, +7.08\%]$ spans zero; labeled as exploratory, unplanned, not significant at 0.05.
 5. **CNN Score Compression:**
    - ML-A v2 sigmoid output scores are compressed ($<0.56$) across all evaluated cohorts (developmental, calibration, evaluation, and injection). Consequently, frozen decision thresholds ($0.755072$, $0.844281$, $0.887625$) yielded 0 false alarms but 0 detections.
@@ -104,7 +105,7 @@ transit-benchmark/
 ├── artifacts/ml_a/            # Serialized model weights and training histories
 │   ├── weights-v2-selected/   # ML-A v2 production model (CFG-12)
 │   └── weights-9bb8d30a/      # Historic R3 weights
-├── tests/                     # Automated verification and regression test suite (129 tests)
+├── tests/                     # Automated verification and regression test suite (36 tests)
 ├── LICENSE                    # MIT License
 └── CITATION.cff               # Citation metadata
 ```
@@ -127,7 +128,7 @@ All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDC
 
 All steps are deterministic and record audit logs:
 ```bash
-# 1. Run automated test suite (129 tests pass)
+# 1. Run automated test suite (36 tests pass)
 pytest tests/ -v
 
 # 2. Acquire and QC R4 Cohort (Sector 16)
@@ -165,7 +166,7 @@ In accordance with open science standards, the following execution details are t
 2. **Config Creation Timestamp:** `configs/r4/r4_evaluation.yaml` was created at 17:56 UTC on 2026-11-12, following the 14:15 UTC protocol freeze. The protocol freeze locked the statistical hypotheses and analysis plan in `Protocol_Hash.txt`.
 3. **Repository Working Tree State:** Evaluation scripts and configs were executed from the working tree during Command 366 (18:23 UTC, 2026-11-12); no backdating of git commit timestamps occurred.
 4. **R3 Cohort Accounting & Test Set Opening:** The R3 development cohort evaluated 850 targets in `targets_r3_qc.csv` (423 passed QC, 427 rejected), selecting 400 hosts (240 train, 80 val, 80 test); 951 dev injections were evaluated. The R3 test partition was opened on 2026-10-29 (Command 147) for initial ML-A v1 evaluation; BLS and TLS baselines were never executed on the R3 test set. Early planning numbers 737/560 are not reproducible from any ledger.
-5. **Title Evolution:** The benchmark title evolved from Protocol 1.1 because secondary exploratory endpoints (C2/C4) were not designated as primary confirmatory endpoints on R4.
+5. **Title Evolution:** Protocol Section 1.1 title was "*Noise- and Detrending-Dependent Sensitivity of AI Transit Detectors: A Controlled Injection-Recovery Comparison with TLS and BLS on TESS Light Curves*"; detrending was executed only at 0.5 d unmasked on R4.
 
 ---
 
@@ -174,7 +175,7 @@ In accordance with open science standards, the following execution details are t
 If you use this benchmark software, datasets, or methodology, please cite:
 ```bibtex
 @article{gupta2026exoai_tess,
-  title={Benchmark of Classical and Deep Learning Transit Detection: TLS, BLS, and a Compact 1-D CNN on Simulated Injections},
+  title={Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves},
   author={Gupta, Rajesh and Patel, Dheeraj and Mishra, Ashish Kumar},
   journal={Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh},
   year={2026},
