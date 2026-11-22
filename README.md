@@ -60,14 +60,15 @@ Hardware and software environment configuration:
 - **RAM:** 16.0 GB DDR4
 - **OS:** Windows 11 Home Single Language (Build 10.0.26100)
 - **Python:** 3.12.3 (64-bit)
-- **PyTorch:** 2.5.1+cu124
-- **Astropy:** 6.1.7
+- **PyTorch:** 2.9.1
+- **Astropy:** 8.0.2
 - **TransitLeastSquares (TLS):** 2.0.1
-- **Lightkurve:** 2.5.1
-- **batman:** 2.5.1
-- **SciPy:** 1.14.1
-- **NumPy:** 2.1.3
-- **Pandas:** 2.2.3
+- **Lightkurve:** 2.6.0
+- **batman:** 2.5.3
+- **SciPy:** 1.16.3
+- **NumPy:** 2.3.5
+- **Pandas:** 2.3.3
+- **Build Environment Lock:** Complete 194-package build freeze recorded in `requirements-lock-build.txt`. Core runtime dependencies specified in `requirements.txt`.
 
 ---
 
@@ -162,7 +163,7 @@ In accordance with open science and rigorous astronomical benchmarking practices
 ## 8. Known Deviations and Execution Record
 
 In accordance with open science standards, the following execution details are transparently documented:
-1. **Period Grid Boundary:** The implemented period search range was $[0.5, 13.0]$ days, whereas early exploratory protocol sketches noted up to 15 days. The 13.0-day limit was chosen to guarantee at least two full transit events in single-sector TESS light curves ($\approx 27.4$ days).
+1. **Period Grid Boundary:** The protocol explicitly specified a search grid of $P \in [0.5, 13.0]$ days (`protocols/archive_v2.1/R4_Protocol.v2.1.md:L234,L239`); the implemented search grid $[0.5, 13.0]$ days fully adhered to this protocol specification (confirmed not a deviation in `reports/paper_inputs/tables_v2/checked_no_deviations_v2k.csv`).
 2. **Config Creation Timestamp:** `configs/r4/r4_evaluation.yaml` was created at 17:56 UTC on 2026-11-12, following the 14:15 UTC protocol freeze. The protocol freeze locked the statistical hypotheses and analysis plan in `Protocol_Hash.txt`.
 3. **Repository Working Tree State:** Evaluation scripts and configs were executed from the working tree during Command 366 (18:23 UTC, 2026-11-12); no backdating of git commit timestamps occurred.
 4. **R3 Cohort Accounting & Test Set Opening:** The R3 development cohort evaluated 850 targets in `targets_r3_qc.csv` (423 passed QC, 427 rejected), selecting 400 hosts (240 train, 80 val, 80 test); 951 dev injections were evaluated. The R3 test partition was opened on 2026-10-29 (Command 147) for initial ML-A v1 evaluation; BLS and TLS baselines were never executed on the R3 test set. Early planning numbers 737/560 are not reproducible from any ledger.
