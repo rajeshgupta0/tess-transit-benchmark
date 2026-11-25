@@ -1,0 +1,62 @@
+transition,id,change_type,changed_fields,detail
+v2j -> v2k,DEV-03,REMOVED,entire_row,Removed in v2j -> v2k (moved to checked_no_deviations)
+v2j -> v2k,DEV-06,REMOVED,entire_row,Removed in v2j -> v2k (moved to checked_no_deviations)
+v2j -> v2k,DEV-02,CHANGED,location; what_was_implemented; impact_on_confirmatory_results,"Updated location, what_was_implemented, impact_on_confirmatory_results"
+v2j -> v2k,DEV-04,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-05,CHANGED,what_was_implemented; impact_on_confirmatory_results,"Updated what_was_implemented, impact_on_confirmatory_results"
+v2j -> v2k,DEV-07,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-08,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-10,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-12,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-14,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results,"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results"
+v2j -> v2k,DEV-16,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-17,CHANGED,location; verbatim_quote; what_was_implemented; impact_on_confirmatory_results,"Updated location, verbatim_quote, what_was_implemented, impact_on_confirmatory_results"
+v2j -> v2k,DEV-18,CHANGED,what_was_implemented; impact_on_confirmatory_results,"Updated what_was_implemented, impact_on_confirmatory_results"
+v2j -> v2k,DEV-20,CHANGED,location; verbatim_quote; what_was_implemented; impact_on_confirmatory_results,"Updated location, verbatim_quote, what_was_implemented, impact_on_confirmatory_results"
+v2j -> v2k,DEV-21,CHANGED,impact_on_confirmatory_results,Updated impact_on_confirmatory_results
+v2j -> v2k,DEV-22,CHANGED,what_was_implemented; impact_on_confirmatory_results,"Updated what_was_implemented, impact_on_confirmatory_results"
+v2j -> v2k,DEV-23,CHANGED,what_was_implemented; impact_on_confirmatory_results,"Updated what_was_implemented, impact_on_confirmatory_results"
+v2k -> v2l,DEV-01,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-02,CHANGED,what_was_implemented; date_utc; date_source (new column),"Updated what_was_implemented, date_utc, date_source (new column)"
+v2k -> v2l,DEV-04,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-05,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-07,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-08,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-09,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-10,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-11,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-12,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-13,CHANGED,verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-14,CHANGED,location; what_was_implemented; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-15,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-16,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-17,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-18,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-19,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-20,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-21,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-22,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2k -> v2l,DEV-23,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-03,REMOVED,entire_row,Removed in v2j -> v2l (moved to checked_no_deviations)
+v2j -> v2l,DEV-06,REMOVED,entire_row,Removed in v2j -> v2l (moved to checked_no_deviations)
+v2j -> v2l,DEV-01,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-02,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-04,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-05,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-07,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-08,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-09,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-10,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-11,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-12,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-13,CHANGED,verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-14,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-15,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-16,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-17,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-18,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-19,CHANGED,location; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-20,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-21,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-22,CHANGED,location; verbatim_quote; what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated location, verbatim_quote, what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"
+v2j -> v2l,DEV-23,CHANGED,what_was_implemented; date_utc; impact_on_confirmatory_results; date_source (new column),"Updated what_was_implemented, date_utc, impact_on_confirmatory_results, date_source (new column)"

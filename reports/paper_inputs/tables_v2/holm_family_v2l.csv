@@ -1,0 +1,28 @@
+contrast,outcome,specification,term,beta,robust_se,p_value,holm_p_value,holm_family_size,analysis_type
+BLS vs TLS,Raw Strict Top-1,Spec (i),Det x log_sigmar_plus1,0.01034177897848461,0.07254226771228249,0.886636021090957,1.0,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Raw Strict Top-1,Spec (ii),Det x log_sigmar_zeroed,0.0148437240920123,0.07342479054530522,0.8397898495214919,1.0,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Raw Strict Top-1,Spec (iii),Det x log_sigmar_pos,0.19511150039240907,0.1598883334240052,0.22235172176734563,1.0,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Matched-5% (Floor),Spec (i),Det x log_sigmar_plus1,0.24030395160053525,0.09740395701263081,0.013621758702989872,0.2035153426740688,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Matched-5% (Floor),Spec (ii),Det x log_sigmar_zeroed,0.24665170746948065,0.09991926969413263,0.013567689511604586,0.2035153426740688,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Matched-5% (Floor),Spec (iii),Det x log_sigmar_pos,0.5908241098038073,0.18166185786149086,0.0011446348818671126,0.022892697637342252,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Matched-5% (Ceil),Spec (i),Det x log_sigmar_plus1,0.24685429635586478,0.10213764902448326,0.015654237916379987,0.2035153426740688,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Matched-5% (Ceil),Spec (ii),Det x log_sigmar_zeroed,0.2537665827104862,0.1049846717501609,0.015641389150747198,0.2035153426740688,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs TLS,Matched-5% (Ceil),Spec (iii),Det x log_sigmar_pos,0.6522894735404553,0.18240086906455322,0.00034871643462852653,0.007323045127199057,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Raw Strict Top-1,Spec (i),Det x log_sigmar_plus1,-0.09995295484594961,0.07194627592095812,0.1647500202049943,0.9885001212299658,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Raw Strict Top-1,Spec (ii),Det x log_sigmar_zeroed,-0.08544561776334879,0.0734136139482478,0.2444672310691538,1.0,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Raw Strict Top-1,Spec (iii),Det x log_sigmar_pos,-0.07328532659595983,0.17407881893450008,0.6737628680830343,1.0,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Matched-5% (Floor),Spec (i),Det x log_sigmar_plus1,0.8022068360066992,0.20108149056135427,6.62235066364314e-05,0.001523140652637922,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Matched-5% (Floor),Spec (ii),Det x log_sigmar_zeroed,1.049126332839937,0.2474657488113238,2.2403718391128535e-05,0.0005600929597782134,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Matched-5% (Floor),Spec (iii),Det x log_sigmar_pos,1.0156296198739418,0.24366233412926003,3.070350635003827e-05,0.0007368841524009184,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Matched-5% (Ceil),Spec (i),Det x log_sigmar_plus1,0.8146293213321355,0.20752880522065664,8.659310369685258e-05,0.0019050482813307568,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Matched-5% (Ceil),Spec (ii),Det x log_sigmar_zeroed,1.1173459914681638,0.2578256515469257,1.4660595028637147e-05,0.00039583606577320296,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+BLS vs ML-A v2,Matched-5% (Ceil),Spec (iii),Det x log_sigmar_pos,1.0835994814159398,0.2528073855210061,1.817021148964315e-05,0.0004724254987307219,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Raw Strict Top-1,Spec (i),Det x log_sigmar_plus1,-0.10454308542171041,0.06536507687224048,0.1097379302450412,0.8779034419603295,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Raw Strict Top-1,Spec (ii),Det x log_sigmar_zeroed,-0.10024488530691751,0.06573656019633109,0.12727188107777665,0.8909031675444365,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Raw Strict Top-1,Spec (iii),Det x log_sigmar_pos,-0.24752053487571202,0.13980750559190264,0.07665418715850825,0.6898876844265742,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Matched-5% (Floor),Spec (i),Det x log_sigmar_plus1,0.553038025109865,0.18045130727471123,0.002178524957606953,0.04139197419453211,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Matched-5% (Floor),Spec (ii),Det x log_sigmar_zeroed,0.48178885489151074,0.1843311597221824,0.00895640853334223,0.15225894506681792,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Matched-5% (Floor),Spec (iii),Det x log_sigmar_pos,0.4377833786281483,0.21378673818055005,0.040583774801598915,0.44642152281758807,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Matched-5% (Ceil),Spec (i),Det x log_sigmar_plus1,0.5490846027712948,0.1800075197917007,0.0022858047105287493,0.04139197419453211,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Matched-5% (Ceil),Spec (ii),Det x log_sigmar_zeroed,0.477943754795538,0.18441952377222715,0.009552758607588752,0.15284413772142003,27,post hoc Holm-Bonferroni correction across 27 interaction tests
+TLS vs ML-A v2,Matched-5% (Ceil),Spec (iii),Det x log_sigmar_pos,0.43489688950250976,0.21347903428769202,0.04163122346699932,0.44642152281758807,27,post hoc Holm-Bonferroni correction across 27 interaction tests
