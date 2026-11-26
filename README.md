@@ -95,16 +95,15 @@ transit-benchmark/
 │   ├── r4_generate_injections.py
 │   └── r4_evaluate_detectors.py
 ├── reports/                   # Audit trails, execution logs, and paper inputs
-│   ├── paper_inputs/          # draft_paper_inputs_v2d.md, tables_v2/, posthoc/, figures_v2/
-│   ├── r4_evaluation/         # Primary R4 evaluation results and ledgers
-│   └── r3_phase_b/command_log.md  # Append-only master execution command log
-├── tic_lists/                 # Standardized target manifests (TIC, Sector, Role)
-│   ├── r3_targets.csv         # Sector 14 development target entries (N=560 rows, 400 unique stars across 5 role entries: 240 train_host, 80 val_host, 80 test_host, 80 val_control, 80 test_control)
-│   ├── sector15_targets.csv   # Sector 15 exploratory targets (N=160)
-│   ├── b2_controls.csv        # Sector 15 B2 calibration/evaluation controls (N=1039)
-│   └── r4_cohort.csv          # Sector 16 R4 confirmatory cohort (N=320)
+│   ├── paper_inputs/          # tables_v2/, posthoc/, figures_v2/
+│   ├── b2_calibration_manifest.csv   # B2 calibration controls (N=539)
+│   ├── b2_evaluation_manifest.csv    # B2 evaluation controls (N=500)
+│   └── r4_evaluation/         # Primary R4 evaluation results and ledgers
+├── targets_r3_qc.csv          # Sector 14 R3 QC ledger (850 evaluated; 423 passed, 427 rejected)
+├── targets_r3_split.csv       # Sector 14 R3 host split (400 stars: 240 train, 80 val, 80 test)
 ├── artifacts/ml_a/            # Serialized model weights and training histories
 │   ├── weights-v2-selected/   # ML-A v2 production model (CFG-12)
+│   ├── m3_candidate_aligned_v1/ # Historical ML-A v1 checkpoint (sealed read-only)
 │   └── weights-9bb8d30a/      # Historic R3 weights
 ├── tests/                     # Automated verification and regression test suite (36 tests)
 ├── LICENSE                    # MIT License
@@ -117,7 +116,7 @@ transit-benchmark/
 
 All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDCSAP flux** pipeline, publicly accessible through the Mikulski Archive for Space Telescopes (MAST; https://archive.stsci.edu/):
 - **Quality Bitmask:** `17087` (removes severe anomalies, coarse pointing, desat).
-- **Target Selection Lists:** Complete target selection lists are provided in `tic_lists/` and `r4_target_manifest.csv`.
+- **Target Selection Lists:** Target manifests are preserved in `targets_r3_qc.csv`, `targets_r3_split.csv`, `reports/b2_calibration_manifest.csv`, `reports/b2_evaluation_manifest.csv`, and (in the external/local data bundle) `reports/r4_acquisition/r4_target_manifest.csv`.
 - **Pretrained Models and Weights:** Neural network weights (`artifact.bin`), training histories, and candidate feature representations are deposited under `artifacts/ml_a/` and sealed in `protocols/Protocol_Hash.txt`.
 - **Evaluation Outputs:** Machine-generated CSV ledgers for all physical injections, controls, candidate extractions, and statistical inference tables are preserved in `reports/paper_inputs/` and `reports/r4_evaluation/`.
 - **Reproducibility Code:** All code for light curve acquisition, injection generation, detector evaluation, and statistical hypothesis testing is available in this repository (`https://github.com/rajeshgupta0/tess-transit-benchmark`).
@@ -141,10 +140,10 @@ python scripts/r4_generate_injections.py
 # 4. Execute confirmatory evaluation of detectors
 python scripts/r4_evaluate_detectors.py
 
-# 5. Generate manuscript paper inputs, tables, and figures
-python scripts/paper_inputs/generate_paper_inputs_v2d.py
-python scripts/paper_inputs/generate_draft_paper_inputs_v2d.py
-python scripts/paper_inputs/verify_paper_inputs_v2d.py
+# 5. Generate benchmark tables and deviation ledger, and run verification
+python scripts/paper_inputs/generate_results_v2l.py
+python scripts/paper_inputs/generate_results_v2m.py
+python scripts/paper_inputs/verify_paper_inputs_v2l.py
 ```
 
 ---
@@ -154,7 +153,7 @@ python scripts/paper_inputs/verify_paper_inputs_v2d.py
 In accordance with open science and rigorous astronomical benchmarking practices, several methodological limitations should be considered:
 1. **Single-Sector Evaluation (Sector 16):** The primary confirmatory phase (R4) is conducted on single-sector TESS light curves ($\approx 27.4$-day baseline), restricting the searchable orbital period range to $P \in [0.5, 13.0]$ days with $\ge 2$ transits. Multi-sector transit searches, long-period systems, and multi-year systematics are outside the scope of this benchmark.
 2. **Control Cohort Exclusions (TOI-Only):** Quiet control target acquisition excluded only known TESS Objects of Interest (TOIs), without cross-matching against broader non-TOI catalogs (e.g., SIMBAD, ground-based eclipsing binaries, or general variable star catalogs). Residual low-amplitude astrophysical variability may exist in control cohorts.
-3. **Limb Darkening Mismatch:** Physical transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.30, u_2 = 0.20)$ using `batman`, whereas the default TLS detector implementation evaluated stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$. This mild template mismatch slightly impacts matched-filter SNR optimization.
+3. **Limb Darkening Mismatch:** Physical transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.40, u_2 = 0.25)$ using `batman`, whereas the default TLS detector implementation evaluated stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$. This mild template mismatch slightly impacts matched-filter SNR optimization.
 4. **Control False Alarms:** Both BLS and TLS yielded 4 false alarms each on the 80 un-injected R4 evaluation controls at nominal FAR 0.05 (empirical FAR 5.0%, Clopper-Pearson 95% CI $[1.38\%, 12.31\%]$). These false alarms stem from residual instrumental stellar momentum dumps, pointing jitter, or intrinsic stellar micro-variability that mimic box-shaped or transit-like dips.
 5. **No BLS Power/Rank Feature Input to ML-A:** The ML-A v2 TransitCNN receives only normalized phase-folded flux representations (global and local views) without access to the frontend BLS periodogram power, SDE, transit depth, or proposal rank. Consequently, the network cannot leverage the statistical significance of the detection, contributing to frequent demotions of high-SNR classical candidates.
 
@@ -162,10 +161,10 @@ In accordance with open science and rigorous astronomical benchmarking practices
 
 ## 8. Known Deviations and Execution Record
 
-In accordance with open science standards, the following execution details are transparently documented (see [protocol_deviation_ledger_v2l.csv](reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv) and [checked_no_deviations_v2l.csv](reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv)):
+In accordance with open science standards, the following execution details are transparently documented (see [protocol_deviation_ledger_v2m.csv](reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv) and [checked_no_deviations_v2l.csv](reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv)):
 1. **Period Grid Boundary:** The protocol explicitly specified a search grid of $P \in [0.5, 13.0]$ days (`protocols/archive_v2.1/R4_Protocol.v2.1.md:L234,L239`); the implemented search grid $[0.5, 13.0]$ days adhered to this protocol specification (confirmed not a deviation in `reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv`).
 2. **Config Creation and Freeze Ledger:** `configs/r4/r4_evaluation.yaml` was created after `protocols/Protocol_Hash.txt` sealed the protocol documents and is not listed in `Protocol_Hash.txt` (original pre-git creation timestamp not recorded in `command_log.md`; first committed in `24994adb`).
-3. **Repository Working Tree State:** Evaluation scripts and configs were executed from the working tree during Command 366 (`2026-11-12 18:23:25 UTC`, `reports/r3_phase_b/command_log.md:L7324`) and committed post hoc.
+3. **Repository Working Tree State:** Evaluation scripts and configs were executed from the working tree during Command 366 (`2026-11-12 18:23:31 UTC`, `reports/r4_confirmatory_evaluation_report.md:L10`, `reports/r3_phase_b/command_log.md:L7165-L7169`) and committed post hoc.
 4. **R3 Cohort Accounting & Test Set Opening:** The R3 development cohort evaluated 850 targets in `targets_r3_qc.csv` (423 passed QC, 427 rejected), selecting 400 hosts (240 train, 80 val, 80 test); 951 dev injections were evaluated. The R3 test partition was opened in Command 147 (`2026-10-28 22:02:35 UTC` / `2026-10-29 03:32:35 IST` per `pilot_out/R3/ml_a_test_null_results.csv` mtime; `phase_d0_scientific_interpretation_audit.md:L94` records `2026-10-29 03:25:54` local) for initial ML-A v1 evaluation; BLS and TLS baselines were never executed on the R3 test set. Early planning numbers 737/560 are not reproducible from any ledger.
 5. **Title Evolution:** Protocol Section 1.1 title was "*Noise- and Detrending-Dependent Sensitivity of AI Transit Detectors: A Controlled Injection-Recovery Comparison with TLS and BLS on TESS Light Curves*"; detrending was executed only at 0.5 d unmasked on R4.
 
