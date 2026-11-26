@@ -1,0 +1,6 @@
+tic,flux_rms_ppm,bls_fa,tls_fa,mla_fa,bls_sde,tls_sde,mla_max_score,source_file,source_sha256
+199667467,8445.1,1,0,0,6.4253,5.4964,0.2206,reports/r4_evaluation/r4_eval_control_far.csv; pilot_out/R4/lc/TIC199667467.npz,4bb5554d86c9762883a7320c4f93e3da7249adb6bbe20e3dd2eecefc56383ccd; 9d4277564c3c1a6c572189a281fe3eafad76f9a2cff4161264cd5d493f03b495
+274280254,3091.3,1,1,0,6.607,27.9598,0.409,reports/r4_evaluation/r4_eval_control_far.csv; pilot_out/R4/lc/TIC274280254.npz,4bb5554d86c9762883a7320c4f93e3da7249adb6bbe20e3dd2eecefc56383ccd; 5a8b5049c9e354d4cffb6435364fb1c94afb51ab201dedd0d7bea10d37f702eb
+325901255,94501.3,1,1,0,7.0313,25.177,0.5248,reports/r4_evaluation/r4_eval_control_far.csv; pilot_out/R4/lc/TIC325901255.npz,4bb5554d86c9762883a7320c4f93e3da7249adb6bbe20e3dd2eecefc56383ccd; 2931704696c2c79784b854764cb7470d9738f8d0ebbcd4097de24c2d611697bb
+343661464,13360.7,0,1,0,5.4866,10.3658,0.1299,reports/r4_evaluation/r4_eval_control_far.csv; pilot_out/R4/lc/TIC343661464.npz,4bb5554d86c9762883a7320c4f93e3da7249adb6bbe20e3dd2eecefc56383ccd; d733290f744bc71e71c181fcdad182c6dd2d3e351de34a0a4177e5f5d34fc22a
+455693517,2077.4,1,1,0,6.8352,10.6509,0.414,reports/r4_evaluation/r4_eval_control_far.csv; pilot_out/R4/lc/TIC455693517.npz,4bb5554d86c9762883a7320c4f93e3da7249adb6bbe20e3dd2eecefc56383ccd; 4e0fef08acb9eb23b092ce3c5ffed5ecd7f3bce3250d0075fc6f1597b5af8327
