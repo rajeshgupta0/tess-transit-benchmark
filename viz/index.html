@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXOAI-TESS Benchmark Dashboard (R4 Confirmatory &amp; Post Hoc Ledgers)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-title-group">
+      <span class="brand-tag">EXOAI-TESS BENCHMARK</span>
+      <h1 id="bench-title">Loading benchmark title...</h1>
+    </div>
+    <div class="topbar-actions" role="toolbar" aria-label="Dashboard controls">
+      <button type="button" id="btn-prev" class="btn" title="Previous View (Left Arrow)">&larr; Prev</button>
+      <span id="view-counter" class="view-counter">1 / 12</span>
+      <button type="button" id="btn-next" class="btn" title="Next View (Right Arrow)">Next &rarr;</button>
+      <button type="button" id="btn-overview" class="btn" title="Toggle Overview Grid (O)">Overview</button>
+      <button type="button" id="btn-glossary" class="btn" title="Protocol Glossary (G)">Glossary</button>
+      <button type="button" id="btn-dl-svg" class="btn" title="Download active view as SVG">SVG</button>
+      <button type="button" id="btn-dl-png" class="btn" title="Download active view as PNG">PNG</button>
+      <button type="button" id="btn-print" class="btn" title="Print Layout (P)">Print</button>
+      <button type="button" id="btn-fullscreen" class="btn" title="Fullscreen Mode (F)">Fullscreen</button>
+    </div>
+  </header>
+
+  <nav class="view-tabs" id="view-tabs" aria-label="Views V1 to V12"></nav>
+
+  <main id="main-stage" class="main-stage">
+    <section id="single-view-container" class="view-card" aria-live="polite"></section>
+    <section id="overview-grid" class="overview-grid hidden" aria-label="All 12 Views Overview"></section>
+    <section id="print-all-container" class="print-only"></section>
+  </main>
+
+  <aside id="glossary-drawer" class="drawer hidden" aria-label="Protocol Glossary" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Protocol Definitions &amp; Governance Glossary</h2>
+      <button type="button" id="btn-close-glossary" class="btn" aria-label="Close Glossary">&times; Close</button>
+    </div>
+    <p class="drawer-sub">Verbatim excerpts from <code>protocols/R4_Protocol.md</code>, <code>protocols/Metrics_Definitions.md</code>, and <code>protocols/Statistical_Analysis_Plan.md</code>.</p>
+    <div id="glossary-list" class="glossary-list"></div>
+  </aside>
+
+  <div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
