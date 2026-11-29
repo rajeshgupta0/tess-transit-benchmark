@@ -33,8 +33,13 @@ def test_w05_unmasked_reproduces_frozen_counts():
     assert int(inj["mla_strict_top1"].astype(bool).sum()) == int(acc["mla_strict_top1"].astype(bool).sum()) == 191
 
     # Tolerance 0 matched-5% reproduction using protocol_round (k_fa = round(539 * 0.05) = 27)
-    s_bls = np.sort(b2c["bls_sde"].to_numpy(float))
-    k_fa = int(round(len(s_bls) * 0.05))
-    tau_bls_5 = float(s_bls[len(s_bls) - k_fa])
-    bls_matched5 = int((inj["bls_strict_top1"].astype(bool) & (inj["bls_sde"] >= tau_bls_5)).sum())
-    assert bls_matched5 == 173
+    for score_col, flag_col, expected_k in [
+        ("bls_sde", "bls_strict_top1", 173),
+        ("tls_sde", "tls_strict_top1", 162),
+        ("mla_score", "mla_strict_top1", 44),
+    ]:
+        scores_cal = np.sort(b2c[score_col].to_numpy(float))
+        k_fa = int(round(len(scores_cal) * 0.05))
+        tau_5 = float(scores_cal[len(scores_cal) - k_fa])
+        matched5 = int((inj[flag_col].astype(bool) & (inj[score_col].to_numpy(float) >= tau_5)).sum())
+        assert matched5 == expected_k, f"{score_col}: {matched5} != {expected_k}"
