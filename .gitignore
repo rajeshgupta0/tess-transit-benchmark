@@ -31,6 +31,9 @@ pilot_out/**
 !pilot_out/R4/r4_tls_candidates.csv
 !pilot_out/b1_detrending/b1_trial_checkpoint.csv
 !pilot_out/R3/m3_candidate_data/m3_candidates_val.csv
+!pilot_out/R3/ml_a_thresholds.json
+!pilot_out/R3/ml_a_test_null_results.csv
+!pilot_out/R3/ml_a_test_injection_results.csv
 
 # Exclude files > 5MB
 reports/ml_a_phase_p3_sector15_raw_metadata.csv

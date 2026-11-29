@@ -38,7 +38,7 @@ Continuous noise sensitivity and population-averaged detection effects are evalu
    - **F-H2 (ML-A v2 vs. TLS):** $\Delta = -39.33$ pp ($-188$ transits), $t = -17.26$; superiority not supported; 95% CI entirely below zero (host-clustered bootstrap 95% CI: $[-43.75\%, -34.94\%]$, exact two-sided binomial McNemar $p = 5.10 \times 10^{-57}$).
    - **RECOMP (TLS vs. BLS):** $\Delta = +3.14$ pp ($+15$ transits), exact two-sided McNemar $p = 0.0864$, mid-p $= 0.0681$, continuity-corrected $\chi^2 = 2.9254, p = 0.0872$. Host-clustered permutation test $p_{\text{perm, sup}} = 0.0648$ (10,000 sign-flips, seed 20261108). Host-clustered bootstrap 95% CI: $[-0.63\%, +7.08\%]$ spans zero; labeled as exploratory, unplanned, not significant at 0.05.
 5. **CNN Score Compression:**
-   - ML-A v2 sigmoid output scores are compressed ($<0.56$) across all evaluated cohorts (developmental, calibration, evaluation, and injection). Consequently, frozen decision thresholds ($0.755072$, $0.844281$, $0.887625$) yielded 0 false alarms but 0 detections.
+   - ML-A v2 sigmoid output scores are compressed ($<0.56$) across all evaluated cohorts (developmental, calibration, evaluation, and injection). Consequently, frozen decision thresholds ($0.755072$, $0.844281$, $0.887625$) yielded 0 false alarms but 0 detections. Threshold $0.844281$ (exact `0.8442808985710144`) originated in `pilot_out/R3/ml_a_thresholds.json:L2-L22` as the empirical maximum control score across $N=80$ Sector 14 validation controls under initial ML-A (`weights-9bb8d30a`) for nominal FAR $0.01$ and $0.001$ (also recorded in `reports/paper_inputs/tables_v2/threshold_lineage_v2.csv:L3`), before Protocol v2.2/v2.3 replaced strict $1\%$ FAR with undocumented $0.887625$.
 
 ---
 
@@ -53,7 +53,7 @@ python -c "import hashlib; exp={'protocols/R4_Protocol.md':'1dc2caae803156ede3d9
 
 ## 3. System Environment and Dependencies
 
-All confirmatory analyses ran on Windows 11 Build 26100 (host OS). The original build-machine working directory path `c:\ByteRanger\Codes\WorkSpace\transit-benchmark` is preserved throughout provenance logs and ledger headers for exact byte-level audit trail reproducibility.
+All confirmatory analyses ran on a Windows 11 build machine (Build 26100, host OS). Internal build working-directory paths appear only in archived raw provenance logs (excluded from Git; included in the Zenodo bundle).
 
 Hardware and software environment configuration:
 - **CPU:** Intel Core i7-12650H (10 cores, 16 threads, up to 4.7 GHz)
@@ -105,7 +105,7 @@ transit-benchmark/
 │   ├── weights-v2-selected/   # ML-A v2 production model (CFG-12)
 │   ├── m3_candidate_aligned_v1/ # Historical ML-A v1 checkpoint (sealed read-only)
 │   └── weights-9bb8d30a/      # Historic R3 weights
-├── tests/                     # Automated verification and regression test suite (36 tests)
+├── tests/                     # Automated verification and regression test suite (37 tests; plus 7 tests in viz/tests/)
 ├── LICENSE                    # MIT License
 └── CITATION.cff               # Citation metadata
 ```
@@ -116,9 +116,13 @@ transit-benchmark/
 
 All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDCSAP flux** pipeline, publicly accessible through the Mikulski Archive for Space Telescopes (MAST; https://archive.stsci.edu/):
 - **Quality Bitmask:** `17087` (removes severe anomalies, coarse pointing, desat).
-- **Target Selection Lists:** Target manifests are preserved in `targets_r3_qc.csv`, `targets_r3_split.csv`, `reports/b2_calibration_manifest.csv`, `reports/b2_evaluation_manifest.csv`, and (in the external/local data bundle) `reports/r4_acquisition/r4_target_manifest.csv`.
-- **Pretrained Models and Weights:** Neural network weights (`artifact.bin`), training histories, and candidate feature representations are deposited under `artifacts/ml_a/` and sealed in `protocols/Protocol_Hash.txt`.
-- **Evaluation Outputs:** Machine-generated CSV ledgers for all physical injections, controls, candidate extractions, and statistical inference tables are preserved in `reports/paper_inputs/` and `reports/r4_evaluation/`.
+- **Target Selection Lists:** Target manifests are preserved in `targets_r3_qc.csv`, `targets_r3_split.csv`, `reports/b2_calibration_manifest.csv`, `reports/b2_evaluation_manifest.csv`, and `reports/r4_acquisition/r4_target_manifest.csv` (`113,390` B, SHA-256 `395b7dfef6d74c34a14340a6c8126b2c376f9e44e303b1e33a29fdf6224556da`).
+- **Pretrained Models and Weights:** Neural network weights (`artifact.bin`), training histories, and candidate feature representations are deposited under `artifacts/ml_a/` and sealed in `protocols/Protocol_Hash.txt`. R3 calibration thresholds (`pilot_out/R3/ml_a_thresholds.json`, `653` B, SHA-256 `5ec7324907bdb87b75265cd0be12da63f3ffc5979ed9a83d07de619e4c226ae6`) and R3 test evaluation CSVs (`pilot_out/R3/ml_a_test_null_results.csv`, `22,522` B, SHA-256 `1f126e887bec4555ed8bf1cabd6e1c4b47b263687538de3aedf67851143601c5`; `pilot_out/R3/ml_a_test_injection_results.csv`, `64,888` B, SHA-256 `0e260b0d270070ba05a52c20bf97e0ee565bfa315233d3df208ea2159d92c622`) are committed directly in Git.
+- **Evaluation Outputs:** Machine-generated CSV ledgers for all physical injections (`reports/r4_injection/r4_accepted_injections.csv`, `241,165` B, SHA-256 `4b017967299676ed91f2fba526603d5d81fb88ee9ff122b89ebdb1ee9750251c`), controls, candidate extractions, and statistical inference tables are preserved in `reports/paper_inputs/` and `reports/r4_evaluation/`.
+- **Archived Provenance Command Logs (Included in Zenodo Bundle):** Raw command logs contain internal Windows build-machine paths/usernames and are excluded from Git (included in Zenodo bundle):
+  - `reports/r3_phase_b/command_log.md`: `606,069` B, SHA-256 `e74a50901d225a9fe97d90e92bf179dc7d8e116441b2aaf6dd79779a9d2e7095`
+  - `reports/r3_phase_a/command_log.md`: `50,524` B, SHA-256 `d4c482441cc02a27cbfeadf9d1d79f6eea40c47bf6159c7cebeda89c80c2c43a`
+  - `reports/independent_r2_audit/command_log.md`: `58,156` B, SHA-256 `692d85e9f3502ffac5275ae5d359317bc6dc8714629eeb995f34ec4f92d167a1`
 - **Reproducibility Code:** All code for light curve acquisition, injection generation, detector evaluation, and statistical hypothesis testing is available in this repository (`https://github.com/rajeshgupta0/tess-transit-benchmark`).
 - **Preprocessing:** Applies 5.0$\sigma$ asymmetric upper clipping, biweight detrending with 0.5-day window (`wotan`), and transit period search over $[0.5, 13.0]$ days.
 
@@ -128,8 +132,9 @@ All target light curves originate from the **NASA TESS SPOC 2-minute cadence PDC
 
 All steps are deterministic and record audit logs:
 ```bash
-# 1. Run automated test suite (36 tests pass)
-pytest tests/ -v
+# 1. Run automated test suites separately (tests/: 37 passed; viz/tests/: 7 passed)
+pytest -q tests/
+pytest -q viz/tests/
 
 # 2. Acquire and QC R4 Cohort (Sector 16)
 python scripts/r4_acquire_and_qc_cohort.py
@@ -153,7 +158,7 @@ python scripts/paper_inputs/verify_paper_inputs_v2l.py
 In accordance with open science and rigorous astronomical benchmarking practices, several methodological limitations should be considered:
 1. **Single-Sector Evaluation (Sector 16):** The primary confirmatory phase (R4) is conducted on single-sector TESS light curves ($\approx 27.4$-day baseline), restricting the searchable orbital period range to $P \in [0.5, 13.0]$ days with $\ge 2$ transits. Multi-sector transit searches, long-period systems, and multi-year systematics are outside the scope of this benchmark.
 2. **Control Cohort Exclusions (TOI-Only):** Quiet control target acquisition excluded only known TESS Objects of Interest (TOIs), without cross-matching against broader non-TOI catalogs (e.g., SIMBAD, ground-based eclipsing binaries, or general variable star catalogs). Residual low-amplitude astrophysical variability may exist in control cohorts.
-3. **Limb Darkening Mismatch:** Physical transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.40, u_2 = 0.25)$ using `batman`, whereas the default TLS detector implementation evaluated stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$. This mild template mismatch slightly impacts matched-filter SNR optimization.
+3. **Limb Darkening Mismatch:** Synthetic transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.40, u_2 = 0.25)$ using `batman` across both cohorts — Sector 14 R3 (`configs/pilot/pilot_r2.yaml:L26`, `configs/pilot/pilot_real.yaml:L26`, `pilot_out/R3/r3_injection_grid.csv`, `pilot_out/R3/validation_injection_grid.csv`) and Sector 16 R4 (`configs/r4/r4_injection.yaml:L33`, `reports/r4_injection/r4_accepted_injections.csv`) — whereas the default TLS detector (`src/tb/detectors/tls.py`, `transitleastsquares.tls_constants.DEFAULT_U`) evaluated quadratic stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$.
 4. **Control False Alarms:** Both BLS and TLS yielded 4 false alarms each on the 80 un-injected R4 evaluation controls at nominal FAR 0.05 (empirical FAR 5.0%, Clopper-Pearson 95% CI $[1.38\%, 12.31\%]$). These false alarms occurred across 5 TICs (`199667467`, `274280254`, `325901255`, `343661464`, `455693517`; see `reports/paper_inputs/tables_v2/r4_eval_control_fa_tics_v2m.csv`), with light-curve flux RMS spanning $2,077.4$ to $94,501.3$ ppm; specific instrumental or astrophysical causes were not inspected.
 5. **No BLS Power/Rank Feature Input to ML-A:** The ML-A v2 TransitCNN receives only normalized phase-folded flux representations (global and local views) without access to the frontend BLS periodogram power, SDE, transit depth, or proposal rank. Observed promotion/demotion counts (23 promotions, 94 demotions on R4) are reported in Section 1; causal ablation of adding BLS rank or SDE features was not performed.
 
@@ -161,12 +166,12 @@ In accordance with open science and rigorous astronomical benchmarking practices
 
 ## 8. Known Deviations and Execution Record
 
-In accordance with open science standards, the following execution details are transparently documented (see [protocol_deviation_ledger_v2m.csv](reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv) and [checked_no_deviations_v2l.csv](reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv)):
+In accordance with open science standards, the following execution details are transparently documented (see [protocol_deviation_ledger_v2p.csv](reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv) and [checked_no_deviations_v2l.csv](reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv)):
 1. **Period Grid Boundary:** The protocol explicitly specified a search grid of $P \in [0.5, 13.0]$ days (`protocols/archive_v2.1/R4_Protocol.v2.1.md:L234,L239`); the implemented search grid $[0.5, 13.0]$ days adhered to this protocol specification (confirmed not a deviation in `reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv`).
 2. **Config Creation and Freeze Ledger:** `configs/r4/r4_evaluation.yaml` was created after `protocols/Protocol_Hash.txt` sealed the protocol documents and is not listed in `Protocol_Hash.txt` (original pre-git creation timestamp not recorded in `command_log.md`; first committed in `24994adb`).
 3. **Repository Working Tree State:** Evaluation scripts and configs were executed from the working tree during Command 366 (`2026-11-12 18:23:31 UTC`, `reports/r4_confirmatory_evaluation_report.md:L10`, `reports/r3_phase_b/command_log.md:L7165-L7169`) and committed post hoc.
 4. **R3 Cohort Accounting & Test Set Opening:** The R3 development cohort evaluated 850 targets in `targets_r3_qc.csv` (423 passed QC, 427 rejected), selecting 400 hosts (240 train, 80 val, 80 test); 951 dev injections were evaluated. The R3 test partition was opened in Command 147 (`2026-10-28 22:02:35 UTC` / `2026-10-29 03:32:35 IST` per `pilot_out/R3/ml_a_test_null_results.csv` mtime; `phase_d0_scientific_interpretation_audit.md:L94` records `2026-10-29 03:25:54` local) for initial ML-A v1 evaluation; BLS and TLS baselines were never executed on the R3 test set. Early planning numbers 737/560 are not reproducible from any ledger.
-5. **Title Evolution:** Protocol Section 1.1 title was "*Noise- and Detrending-Dependent Sensitivity of AI Transit Detectors: A Controlled Injection-Recovery Comparison with TLS and BLS on TESS Light Curves*"; detrending was executed only at 0.5 d unmasked on R4.
+5. **Title Evolution:** Protocol Section 1.1 title was "*Noise- and Detrending-Dependent Sensitivity of AI Transit Detectors: A Controlled Injection-Recovery Comparison with TLS and BLS on TESS Light Curves*"; confirmatory R4 detrending ran at `0.5` d unmasked (frozen), plus the post hoc exploratory `v2o` sweep in item 6.
 6. **Exploratory Detrending Sweep (`v2o`, Post Hoc):** An exploratory post hoc biweight detrending sweep across 4 unmasked windows (0.3, 0.5, 1.0, 2.0 d) plus 2 oracle-masked settings (0.5 and 1.0 d, half-width `0.6 * T14`) is logged as `DEV-24` in [protocol_deviation_ledger_v2o.csv](reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv).
 
 ---
@@ -175,11 +180,11 @@ In accordance with open science standards, the following execution details are t
 
 If you use this benchmark software, datasets, or methodology, please cite:
 ```bibtex
-@article{gupta2026exoai_tess,
+@misc{gupta2026exoai_tess,
   title={Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves},
   author={Gupta, Rajesh and Patel, Dheeraj and Mishra, Ashish Kumar},
-  journal={Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh},
   year={2026},
-  url={https://github.com/rajeshgupta0/tess-transit-benchmark}
+  howpublished={\url{https://github.com/rajeshgupta0/tess-transit-benchmark}},
+  note={Software and data}
 }
 ```

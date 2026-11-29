@@ -169,7 +169,7 @@ torch==2.9.1
 tornado==6.5.10
 tqdm==4.67.1
 transformers==4.57.1
--e git+https://github.com/rajeshgupta0/tess-transit-benchmark.git@b4d6b56c6acdb6094fc2f1fc16ac001a85f458d7#egg=transit_benchmark
+# -e git+https://github.com/rajeshgupta0/tess-transit-benchmark.git@b4d6b56c6acdb6094fc2f1fc16ac001a85f458d7#egg=transit_benchmark
 transitleastsquares==2.0.1
 trove-classifiers==2026.9.21.13
 truststore==0.10.4

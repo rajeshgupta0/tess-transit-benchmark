@@ -16,7 +16,7 @@ authors:
     title: "Dr."
     affiliation: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
 preferred-citation:
-  type: article
+  type: generic
   authors:
     - family-names: "Gupta"
       given-names: "Rajesh"
@@ -25,5 +25,6 @@ preferred-citation:
     - family-names: "Mishra"
       given-names: "Ashish Kumar"
   title: "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves"
-  journal: "Department of Computer Science & Engineering, Bharat Ratna Babasaheb Bhimrao Ambedkar Rajkiya Engineering College Pratapgarh"
   year: 2026
+  url: "https://github.com/rajeshgupta0/tess-transit-benchmark"
+  notes: "Software and data"

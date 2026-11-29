@@ -2,7 +2,7 @@
 window.VIZ_DATA = {
   "metadata": {
     "title": "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves",
-    "generated_at_utc": "2026-11-29T09:13:09Z",
+    "generated_at_utc": "2026-11-29T19:10:13Z",
     "source_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e",
       "reports/r4_evaluation/r4_detector_comparison.csv": "d5abe3b2f08db17657ad25a7a827593851f82dc338730015aecbc89f2fdf67f2",
@@ -40,7 +40,7 @@ window.VIZ_DATA = {
       "protocols/R4_Protocol.md": "1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23",
-      "README.md": "e69728436d343bf45f89e54ff563ce989d692a2903e032e035852041eeaa04b4"
+      "README.md": "4817e1e8f6ab2e4d992059d3235b42934788a4924392d71ab082612700b84efd"
     },
     "source_short_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259dd",
@@ -79,13 +79,13 @@ window.VIZ_DATA = {
       "protocols/R4_Protocol.md": "1dc2caae8031",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f7",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd",
-      "README.md": "e69728436d34"
+      "README.md": "4817e1e8f6ab"
     }
   },
   "limitations": [
     "1. **Single-Sector Evaluation (Sector 16):** The primary confirmatory phase (R4) is conducted on single-sector TESS light curves ($\\approx 27.4$-day baseline), restricting the searchable orbital period range to $P \\in [0.5, 13.0]$ days with $\\ge 2$ transits. Multi-sector transit searches, long-period systems, and multi-year systematics are outside the scope of this benchmark.",
     "2. **Control Cohort Exclusions (TOI-Only):** Quiet control target acquisition excluded only known TESS Objects of Interest (TOIs), without cross-matching against broader non-TOI catalogs (e.g., SIMBAD, ground-based eclipsing binaries, or general variable star catalogs). Residual low-amplitude astrophysical variability may exist in control cohorts.",
-    "3. **Limb Darkening Mismatch:** Physical transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.40, u_2 = 0.25)$ using `batman`, whereas the default TLS detector implementation evaluated stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$. This mild template mismatch slightly impacts matched-filter SNR optimization.",
+    "3. **Limb Darkening Mismatch:** Synthetic transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.40, u_2 = 0.25)$ using `batman` across both cohorts \u2014 Sector 14 R3 (`configs/pilot/pilot_r2.yaml:L26`, `configs/pilot/pilot_real.yaml:L26`, `pilot_out/R3/r3_injection_grid.csv`, `pilot_out/R3/validation_injection_grid.csv`) and Sector 16 R4 (`configs/r4/r4_injection.yaml:L33`, `reports/r4_injection/r4_accepted_injections.csv`) \u2014 whereas the default TLS detector (`src/tb/detectors/tls.py`, `transitleastsquares.tls_constants.DEFAULT_U`) evaluated quadratic stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$.",
     "4. **Control False Alarms:** Both BLS and TLS yielded 4 false alarms each on the 80 un-injected R4 evaluation controls at nominal FAR 0.05 (empirical FAR 5.0%, Clopper-Pearson 95% CI $[1.38\\%, 12.31\\%]$). These false alarms occurred across 5 TICs (`199667467`, `274280254`, `325901255`, `343661464`, `455693517`; see `reports/paper_inputs/tables_v2/r4_eval_control_fa_tics_v2m.csv`), with light-curve flux RMS spanning $2,077.4$ to $94,501.3$ ppm; specific instrumental or astrophysical causes were not inspected.",
     "5. **No BLS Power/Rank Feature Input to ML-A:** The ML-A v2 TransitCNN receives only normalized phase-folded flux representations (global and local views) without access to the frontend BLS periodogram power, SDE, transit depth, or proposal rank. Observed promotion/demotion counts (23 promotions, 94 demotions on R4) are reported in Section 1; causal ablation of adding BLS rank or SDE features was not performed."
   ],
