@@ -1,0 +1,14 @@
+{
+  "stage": "STAGE_1_R3_TRAIN_AND_B2_CALIBRATION",
+  "prereg_path": "protocols\\exploratory\\ML_B_Preregistration_v2p.md",
+  "prereg_sha256": "04a4f226a4cea63da717f072629067a4a1958e7c72ca46b83ee7a13835147cbf",
+  "prereg_commit": "d4efd88956a73a5dd67f494494a16ceb481b9bfc",
+  "prereg_commit_iso": "2026-11-30T00:43:46+05:30",
+  "scaler_sha256": "d26bfea1783fbc4532405eb87e6d26b35e7a6acd1d12cdbc0588ccf82d9c3974",
+  "selected_ml_b1_seed": 303,
+  "selected_ml_b0_seed": 42,
+  "r3_extract_seconds": 1872.1250939369202,
+  "b2_extract_seconds": 1530.8064894676208,
+  "total_stage1_seconds": 3851.2949862480164,
+  "r4_touched": false
+}

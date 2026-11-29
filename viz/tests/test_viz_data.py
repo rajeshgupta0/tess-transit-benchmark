@@ -92,6 +92,24 @@ def test_other_key_tables_exact_equality():
     assert any(r["id"] == "DEV-24" for r in data["deviation_ledger_v2o"])
 
 
+def test_ml_b_v2p_and_ledger_v2q():
+    data = load_viz_data()
+    mapping = {
+        "ml_b_r4_matched_far_v2p": "reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv",
+        "ml_b_r4_contrasts_v2p": "reports/paper_inputs/tables_v2/ml_b_r4_contrasts_v2p.csv",
+        "ml_b_reranking_vs_frontend_v2p": "reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv",
+        "ml_b_per_seed_variability_v2p": "reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv",
+        "ml_b_r4_control_far_v2p": "reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv",
+        "deviation_ledger_v2q": "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv",
+    }
+    for key, rel in mapping.items():
+        with open(REPO_ROOT / rel, encoding="utf-8") as f:
+            disk_rows = list(csv.DictReader(f))
+        assert data[key] == disk_rows, f"Mismatch for {key} vs {rel}"
+    assert len(data["deviation_ledger_v2q"]) == 23
+    assert any(r["id"] == "DEV-25" for r in data["deviation_ledger_v2q"])
+
+
 def test_limitations_verbatim_from_readme():
     data = load_viz_data()
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")

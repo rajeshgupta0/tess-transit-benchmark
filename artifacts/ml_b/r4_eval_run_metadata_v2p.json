@@ -1,0 +1,20 @@
+{
+  "eval_utc": "2026-11-29T20:36:58.554799+00:00",
+  "eval_local": "2026-11-30T02:06:58.554799",
+  "prereg_path": "protocols\\exploratory\\ML_B_Preregistration_v2p.md",
+  "prereg_sha256": "04a4f226a4cea63da717f072629067a4a1958e7c72ca46b83ee7a13835147cbf",
+  "prereg_commit": "d4efd88956a73a5dd67f494494a16ceb481b9bfc",
+  "prereg_commit_iso": "2026-11-30T00:43:46+05:30",
+  "selected_ml_b1_seed": 303,
+  "selected_ml_b0_seed": 42,
+  "r4_extract_seconds": 632.8182415962219,
+  "total_stage2_seconds": 639.0087230205536,
+  "outputs": {
+    "ml_b_r4_trials_v2p.csv": "6cfcf70d7e3d9be3d97be3d8979912b87581ee048e1fb9ff14783154f5f67bf6",
+    "ml_b_r4_matched_far_v2p.csv": "1e41617abf1ff0fccd8a81de183578bce19c44f57b29eb53ccac322c2bd2fa25",
+    "ml_b_r4_contrasts_v2p.csv": "bb05ce255f702a77ad98b38b5b65c21e5d99ba78dbc309c326fb2a4a47db14b1",
+    "ml_b_reranking_vs_frontend_v2p.csv": "24809808c2017d6202e49227141bb3dae38b9dd8a1ed6d4ed2f914da47414ab0",
+    "ml_b_per_seed_variability_v2p.csv": "0a5adbaaa8505210038f7af480057e777f657249579f4f2af9f0f74426604991",
+    "ml_b_r4_control_far_v2p.csv": "bf6690779f1f93121cfa21465e824929c4aac2ddff64f73330d92eedb37b7d1d"
+  }
+}

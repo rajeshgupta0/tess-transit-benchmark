@@ -1,0 +1,41 @@
+{
+  "model_family": "ML-B1",
+  "seed": 303,
+  "best_epoch": 15,
+  "parameters": 70818,
+  "artifact_bin_sha256": "7a63b9fd8c817f2ec51c4fbe52e6a1e162d60dc2f22842810f55b119e8db664e",
+  "training_time_seconds": 70.58689212799072,
+  "config": {
+    "loss_mode": "focal",
+    "focal_gamma": 2.0,
+    "focal_alpha": 0.25,
+    "ranking_weight": 0.5,
+    "margin": 1.0,
+    "lr": 0.001,
+    "dropout": 0.2,
+    "weight_decay": 0.0001,
+    "view_mode": "dual",
+    "epochs": 25,
+    "batch_size": 64,
+    "patience": 10,
+    "optimizer": "Adam"
+  },
+  "val_metrics": {
+    "n_val_injections": 238,
+    "val_strict_01_top1": 147,
+    "val_strict_01_rate_pct": 61.76470588235294,
+    "val_label_pos_top1": 147,
+    "val_strict_01_top5": 166,
+    "fe_strict_01_top1": 141,
+    "fe_label_pos_top1": 140,
+    "promotions_01": 12,
+    "demotions_01": 6,
+    "net_vs_fe_01": 6,
+    "val_candidate_auc": 0.9213445558867629,
+    "val_candidate_acc": 0.9184873949579831,
+    "val_loss": 0.10812760889530182,
+    "val_score_max": 0.7512214183807373,
+    "val_score_p95": 0.5350419878959656
+  },
+  "created_utc": "2026-11-29T20:33:43.652445+00:00"
+}

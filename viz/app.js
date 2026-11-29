@@ -7,6 +7,8 @@
     TLS: "var(--c-tls)",
     "ML-A v2": "var(--c-mla)",
     "ML-A": "var(--c-mla)",
+    "ML-B1": "var(--c-mlb1)",
+    "ML-B0": "var(--c-mlb0)",
     REF: "var(--c-ref)",
     MUTED: "var(--c-muted)",
   };
@@ -15,10 +17,12 @@
     TLS: "#D55E00",
     "ML-A v2": "#CC79A7",
     "ML-A": "#CC79A7",
+    "ML-B1": "#009E73",
+    "ML-B0": "#6D28D9",
     REF: "#009E73",
     MUTED: "#64748b",
   };
-  const DASH = { BLS: "", TLS: "6,3", "ML-A v2": "2,3", "ML-A": "2,3" };
+  const DASH = { BLS: "", TLS: "6,3", "ML-A v2": "2,3", "ML-A": "2,3", "ML-B1": "4,2", "ML-B0": "1,2" };
 
   let currentIdx = 0;
   let overviewMode = false;
@@ -28,6 +32,7 @@
     v7Outcome: "Raw Strict Top-1",
     v12Category: "ALL",
     v13Mode: "FAR_0.05",
+    v14Far: "0.05",
   };
 
   function esc(s) {
@@ -63,6 +68,14 @@
     if (det === "ML-A v2" || det === "ML-A") {
       const h = r * 1.25;
       return `<polygon points="${cx},${cy - h} ${cx - h},${cy + h * 0.85} ${cx + h},${cy + h * 0.85}" fill="${fill}" stroke="#fff" stroke-width="1"/>`;
+    }
+    if (det === "ML-B1") {
+      const h = r * 1.25;
+      return `<polygon points="${cx},${cy - h} ${cx + h},${cy} ${cx},${cy + h} ${cx - h},${cy}" fill="${fill}" stroke="#fff" stroke-width="1"/>`;
+    }
+    if (det === "ML-B0") {
+      const h = r * 1.25;
+      return `<polygon points="${cx - h},${cy - h * 0.85} ${cx + h},${cy - h * 0.85} ${cx},${cy + h}" fill="${fill}" stroke="#fff" stroke-width="1"/>`;
     }
     if (det === "REF") {
       const h = r * 1.25;
@@ -1108,6 +1121,151 @@
           </table></div>`;
       },
     },
+    {
+      id: "V14",
+      short: "V14 Exploratory ML-B",
+      title: "V14 (EXPLORATORY): ML-B Feature Ablation vs Frozen Baselines on R4 (N=478, Post Hoc)",
+      badge: "EXPLORATORY",
+      sources: [
+        "reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv",
+        "reports/paper_inputs/tables_v2/ml_b_r4_contrasts_v2p.csv",
+        "reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv",
+        "reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv",
+        "reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv",
+        "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv",
+      ],
+      caption: () => {
+        const rows = D.ml_b_r4_matched_far_v2p || [];
+        const getM5 = (det) => rows.find((r) => r.operating_point === "Matched 5.0% FAR" && r.detector === det);
+        const b = getM5("BLS"), t = getM5("TLS"), a = getM5("ML-A v2"), m1 = getM5("ML-B1"), m0 = getM5("ML-B0");
+        const cBls = (D.ml_b_r4_contrasts_v2p || []).find((r) => Number(r.target_far) === 0.05 && r.contrast === "ML-B1 vs BLS");
+        const cM0 = (D.ml_b_r4_contrasts_v2p || []).find((r) => Number(r.target_far) === 0.05 && r.contrast === "ML-B1 vs ML-B0");
+        return `EXPLORATORY (post hoc; pre-registered ML_B_Preregistration_v2p.md, DEV-25). Adding 8 TRAIN-standardized BLS features raises matched-5% FAR recovery from ML-A v2 ${a.k_hits}/478 (${num(a.rate_pct)}%) to ML-B1 ${m1.k_hits}/478 (${num(m1.rate_pct)}%), while features-only linear control ML-B0 reaches ${m0.k_hits}/478 (${num(m0.rate_pct)}%) vs BLS ${b.k_hits}/478 (${num(b.rate_pct)}%) and TLS ${t.k_hits}/478 (${num(t.rate_pct)}%). ML-B1 does not beat BLS (${num(cBls.delta_pp)} pp, p=${Number(cBls.mcnemar_p).toFixed(3)}) or ML-B0 (${num(cM0.delta_pp)} pp, p=${Number(cM0.mcnemar_p).toFixed(3)}).`;
+      },
+      controls: () => `
+        <div class="controls-bar">
+          <label for="sel-v14-far">Contrasts Table FAR Filter:</label>
+          <select id="sel-v14-far">
+            <option value="0.05" ${state.v14Far === "0.05" ? "selected" : ""}>Matched 5.0% FAR (7 contrasts, Holm fam=7)</option>
+            <option value="0.01" ${state.v14Far === "0.01" ? "selected" : ""}>Matched 1.0% FAR (7 contrasts)</option>
+            <option value="0.025" ${state.v14Far === "0.025" ? "selected" : ""}>Matched 2.5% FAR (7 contrasts)</option>
+            <option value="0.1" ${state.v14Far === "0.1" ? "selected" : ""}>Matched 10.0% FAR (7 contrasts)</option>
+            <option value="ALL" ${state.v14Far === "ALL" ? "selected" : ""}>All 4 FAR Levels (28 contrasts, Holm fam=28)</option>
+          </select>
+        </div>`,
+      bindControls: (rerender) => {
+        const el = document.getElementById("sel-v14-far");
+        if (el) el.onchange = () => { state.v14Far = el.value; rerender(); };
+      },
+      render: () => {
+        const dets = ["BLS", "TLS", "ML-A v2", "ML-B1", "ML-B0"];
+        const ops = [
+          { id: "Matched 1.0% FAR", label: "Matched 1.0% FAR" },
+          { id: "Matched 2.5% FAR", label: "Matched 2.5% FAR" },
+          { id: "Matched 5.0% FAR", label: "Matched 5.0% FAR" },
+          { id: "Matched 10.0% FAR", label: "Matched 10.0% FAR" },
+          { id: "Raw Top-1", label: "Raw Top-1 (Ungated)" },
+        ];
+        const mfRows = D.ml_b_r4_matched_far_v2p || [];
+        const w = 960, h = 420, pad = { l: 74, r: 28, t: 54, b: 68 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const yMax = 68;
+        let s = legendSvg(dets, pad.l, 22);
+        for (let yv = 0; yv <= 60; yv += 15) {
+          const yy = pad.t + ph - (yv / yMax) * ph;
+          s += `<line x1="${pad.l}" y1="${yy}" x2="${w - pad.r}" y2="${yy}" stroke="var(--grid)"/>`;
+          s += `<text x="${pad.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--axis)">${yv}%</text>`;
+        }
+        s += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="var(--axis)"/>`;
+        s += `<line x1="${pad.l}" y1="${pad.t + ph}" x2="${w - pad.r}" y2="${pad.t + ph}" stroke="var(--axis)"/>`;
+        s += `<text x="22" y="${pad.t + ph / 2}" transform="rotate(-90 22 ${pad.t + ph / 2})" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">R4 Strict Top-1 Recovery (%)</text>`;
+        s += `<text x="${pad.l + pw / 2}" y="${h - 14}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">B2-Calibrated Operating Point (protocol_round, N_cal=539) &amp; Ungated Raw Top-1</text>`;
+
+        ops.forEach((op, oi) => {
+          const gx = pad.l + ((oi + 0.5) / ops.length) * pw;
+          s += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${esc(op.label)}</text>`;
+          dets.forEach((det, di) => {
+            const row = mfRows.find((r) => r.operating_point === op.id && r.detector === det);
+            if (!row) return;
+            const rate = Number(row.rate_pct);
+            const lo = Number(row.boot_ci_lo_pct);
+            const hi = Number(row.boot_ci_hi_pct);
+            const cx = gx + (di - 2) * 26;
+            const bw = 21;
+            const bh = (rate / yMax) * ph;
+            const by = pad.t + ph - bh;
+            const yLo = pad.t + ph - (lo / yMax) * ph;
+            const yHi = pad.t + ph - (hi / yMax) * ph;
+            const tauTxt = row.tau_protocol_round ? `, tau=${num(row.tau_protocol_round, 4)}, B2 eval FAR=${num(row.b2_eval_far_pct, 2)}%` : " (ungated)";
+            const tip = `${op.label} | ${det} (seed=${row.seed_used}): ${row.k_hits}/478 (${rate.toFixed(2)}%), CI [${lo.toFixed(2)}%, ${hi.toFixed(2)}%]${tauTxt}`;
+            s += `<g class="hover-target" data-tip="${esc(tip)}">`;
+            s += `<rect x="${cx - bw / 2}" y="${by}" width="${bw}" height="${Math.max(bh, 2)}" fill="${COLORS[det]}" opacity="0.88" rx="2"/>`;
+            s += `<line x1="${cx}" y1="${yLo}" x2="${cx}" y2="${yHi}" stroke="var(--text)" stroke-width="1.4"/>`;
+            s += drawMarker(det, cx, Math.max(by - 7, pad.t + 6), 3.1, COLORS[det]);
+            s += `<text x="${cx}" y="${Math.max(yHi - 4, pad.t + 11)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text)">${rate.toFixed(1)}</text>`;
+            s += `</g>`;
+          });
+        });
+
+        const contrastAll = D.ml_b_r4_contrasts_v2p || [];
+        const contrastFilt = state.v14Far === "ALL" ? contrastAll : contrastAll.filter((r) => Math.abs(Number(r.target_far) - Number(state.v14Far)) < 1e-9);
+        const contrastHtml = contrastFilt
+          .map((r) => {
+            const h7 = r.holm_p_fam7_at_5pct ? Number(r.holm_p_fam7_at_5pct).toExponential(2) : "-";
+            const h28 = r.holm_p_fam28_all_fars ? Number(r.holm_p_fam28_all_fars).toExponential(2) : "-";
+            return `<tr>
+              <td>${num(r.target_far_pct, 1)}%</td>
+              <td><strong>${esc(r.contrast)}</strong></td>
+              <td>${esc(r.k_det1)} vs ${esc(r.k_det2)}</td>
+              <td>${Number(r.delta_pp) >= 0 ? "+" : ""}${num(r.delta_pp)} pp [${num(r.boot_ci_lo_pp)}, ${num(r.boot_ci_hi_pp)}]</td>
+              <td>Mc=${Number(r.mcnemar_p).toExponential(2)}; H7=${esc(h7)}; H28=${esc(h28)}</td>
+              <td>${esc(r.outcome_note)}</td>
+            </tr>`;
+          })
+          .join("");
+
+        const rerankHtml = (D.ml_b_reranking_vs_frontend_v2p || [])
+          .map((r) => `<tr>
+            <td><strong>${esc(r.reranker)}</strong></td>
+            <td>${esc(r.frontend_k)}/478 (${num(r.frontend_pct)}%)</td>
+            <td>${esc(r.reranker_k)}/478 (${num(r.reranker_pct)}%)</td>
+            <td>${esc(r.promotions_b)} / ${esc(r.demotions_c)} (net ${Number(r.net_promotions) >= 0 ? "+" : ""}${esc(r.net_promotions)})</td>
+            <td>${Number(r.delta_pp) >= 0 ? "+" : ""}${num(r.delta_pp)} pp [${num(r.boot_ci_lo_pp)}, ${num(r.boot_ci_hi_pp)}]</td>
+            <td>${Number(r.mcnemar_p).toExponential(2)}</td>
+          </tr>`)
+          .join("");
+
+        const seedHtml = (D.ml_b_per_seed_variability_v2p || [])
+          .map((r) => `<tr>
+            <td><strong>${esc(r.model)}</strong></td>
+            <td>${esc(r.seed)} ${String(r.selected_on_r3_val) === "True" ? "(SELECTED)" : ""}</td>
+            <td>${esc(r.r3_val_strict01_k)}/238 (${num(r.r3_val_strict01_pct)}%)</td>
+            <td>${num(r.r3_val_candidate_auc, 4)}</td>
+            <td>${num(r.b2_cal_tau_5pct, 4)} (B2 eval ${num(r.b2_eval_far_5pct, 2)}%)</td>
+            <td>${esc(r.r4_raw_top1_k)}/478 (${num(r.r4_raw_top1_pct)}%)</td>
+            <td>${esc(r.r4_matched5_k)}/478 (${num(r.r4_matched5_pct)}%)</td>
+          </tr>`)
+          .join("");
+
+        return `
+          <div class="svg-wrap">${svgFrame(w, h, s)}</div>
+          <h3>Exploratory Matched-FAR Paired Contrasts (McNemar Exact &amp; Holm-Bonferroni)</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Target FAR</th><th>Contrast</th><th>Counts</th><th>Delta (Host Boot 95% CI)</th><th>p-values</th><th>Outcome Note</th></tr></thead>
+            <tbody>${contrastHtml}</tbody>
+          </table></div>
+          <h3>Raw Top-1 Re-Ranking vs 4-Duration BLS Frontend (Strict &le;1%)</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Re-ranker</th><th>Frontend Top-1</th><th>Re-ranker Top-1</th><th>Promotions / Demotions</th><th>Paired Delta (95% CI)</th><th>McNemar p</th></tr></thead>
+            <tbody>${rerankHtml}</tbody>
+          </table></div>
+          <h3>Exploratory 5-Seed Variability Log (R3 Val Selection &amp; R4 Exploratory Evaluation)</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Model</th><th>Seed</th><th>R3 Val Strict &le;1%</th><th>R3 Val AUC</th><th>B2 Cal 5% Tau (Eval FAR)</th><th>R4 Raw Top-1</th><th>R4 Matched 5%</th></tr></thead>
+            <tbody>${seedHtml}</tbody>
+          </table></div>`;
+      },
+    },
   ];
 
   // =========================================================================
@@ -1223,6 +1381,8 @@
       "var(--c-bls)": HEX_COLORS.BLS,
       "var(--c-tls)": HEX_COLORS.TLS,
       "var(--c-mla)": HEX_COLORS["ML-A v2"],
+      "var(--c-mlb1)": HEX_COLORS["ML-B1"],
+      "var(--c-mlb0)": HEX_COLORS["ML-B0"],
       "var(--c-ref)": HEX_COLORS.REF,
       "var(--c-muted)": HEX_COLORS.MUTED,
       "var(--text)": textCol,

@@ -16,6 +16,8 @@
   --c-bls: #0072B2;
   --c-tls: #D55E00;
   --c-mla: #CC79A7;
+  --c-mlb1: #009E73;
+  --c-mlb0: #6D28D9;
   --c-ref: #009E73;
   --c-muted: #64748b;
   --tooltip-bg: rgba(15, 23, 42, 0.94);
@@ -41,6 +43,8 @@
     --c-bls: #56B4E9;
     --c-tls: #E69F00;
     --c-mla: #F078B8;
+    --c-mlb1: #10B981;
+    --c-mlb0: #A78BFA;
     --c-ref: #00B88A;
     --c-muted: #94a3b8;
     --tooltip-bg: rgba(248, 250, 252, 0.96);

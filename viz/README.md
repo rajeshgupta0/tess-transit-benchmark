@@ -7,8 +7,8 @@ Zero-network, standalone HTML/JS/SVG presentation dashboard for the EXOAI-TESS b
 Open `viz/index.html` directly in any Chromium, Firefox, or Edge browser via `file://` (zero web server, zero CDN, zero external network requests required).
 
 ### Keyboard & Presentation Controls
-- `Left` / `Right`: Navigate views V1-V13
-- `O`: Toggle 13-view Overview Grid
+- `Left` / `Right`: Navigate views V1-V14
+- `O`: Toggle 14-view Overview Grid
 - `G`: Open/close Protocol Glossary drawer (verbatim excerpts from `protocols/*.md`)
 - `F`: Toggle fullscreen presentation mode
 - `P`: Open multi-page Print layout
@@ -58,7 +58,13 @@ pytest -q viz/tests/test_viz_data.py
 | `reports/r4_evaluation/exploratory_detrending/r4_detrending_t14_bins_v2o.csv` | `0ad182ba1ef976165cdb29f1184869e7f0e5d87af21d2b2386b952561e670ee5` | `0ad182ba1ef9` |
 | `reports/r4_evaluation/exploratory_detrending/r4_detrending_control_far_v2o.csv` | `320535f2edf5b19edee1ef490cec3c5cedd91f1f74a9f720d9e9f48f17be4d98` | `320535f2edf5` |
 | `reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv` | `d5c53bc47926d53c66c788c0d6272906980e160a7d393d6968fb886641260584` | `d5c53bc47926` |
+| `reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv` | `1e41617abf1ff0fccd8a81de183578bce19c44f57b29eb53ccac322c2bd2fa25` | `1e41617abf1f` |
+| `reports/paper_inputs/tables_v2/ml_b_r4_contrasts_v2p.csv` | `bb05ce255f702a77ad98b38b5b65c21e5d99ba78dbc309c326fb2a4a47db14b1` | `bb05ce255f70` |
+| `reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv` | `24809808c2017d6202e49227141bb3dae38b9dd8a1ed6d4ed2f914da47414ab0` | `24809808c201` |
+| `reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv` | `0a5adbaaa8505210038f7af480057e777f657249579f4f2af9f0f74426604991` | `0a5adbaaa850` |
+| `reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv` | `bf6690779f1f93121cfa21465e824929c4aac2ddff64f73330d92eedb37b7d1d` | `bf6690779f1f` |
+| `reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv` | `94a22ec18c64369e400a30dae64d7d262f86ae03ced592c027135f401cb8bb28` | `94a22ec18c64` |
 | `protocols/R4_Protocol.md` | `1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467` | `1dc2caae8031` |
 | `protocols/Metrics_Definitions.md` | `62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c` | `62a8dc4eb3f7` |
 | `protocols/Statistical_Analysis_Plan.md` | `61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23` | `61ad844505cd` |
-| `README.md` | `4817e1e8f6ab2e4d992059d3235b42934788a4924392d71ab082612700b84efd` | `4817e1e8f6ab` |
+| `README.md` | `fa3c2ef632aceda2017c4eebded5ed83b279691c66b7bcac594bf23587408f63` | `fa3c2ef632ac` |

@@ -1,0 +1,24 @@
+{
+  "model_family": "ML-B0",
+  "seed": 202,
+  "artifact_json_sha256": "d50d8712b1cb49708bcb394e15fe90c1c76fd85eaa42589b9d3d89faf9737bbb",
+  "training_time_seconds": 0.31125664710998535,
+  "val_metrics": {
+    "n_val_injections": 238,
+    "val_strict_01_top1": 141,
+    "val_strict_01_rate_pct": 59.2436974789916,
+    "val_label_pos_top1": 140,
+    "val_strict_01_top5": 166,
+    "fe_strict_01_top1": 141,
+    "fe_label_pos_top1": 140,
+    "promotions_01": 2,
+    "demotions_01": 2,
+    "net_vs_fe_01": 0,
+    "val_candidate_auc": 0.9478617212561454,
+    "val_candidate_acc": 0.888235294117647,
+    "val_loss": 0.29849129648577527,
+    "val_score_max": 0.9987716979042159,
+    "val_score_p95": 0.960082267945117
+  },
+  "created_utc": "2026-11-29T20:32:33.049072+00:00"
+}
