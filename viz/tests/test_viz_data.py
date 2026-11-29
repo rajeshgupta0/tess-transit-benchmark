@@ -76,11 +76,20 @@ def test_other_key_tables_exact_equality():
         "mla_v2_score_facts": "reports/paper_inputs/tables_v2/mla_v2_score_facts_v2h.csv",
         "detrending_paired_b2matched": "reports/r4_evaluation/exploratory_detrending/r4_detrending_paired_b2matched_v2l.csv",
         "detrending_t14_bins": "reports/r4_evaluation/exploratory_detrending/r4_detrending_t14_bins_v2l.csv",
+        "detrending_baseline_parity_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_baseline_parity_v2o.csv",
+        "detrending_sweep_recovery_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_recovery_v2o.csv",
+        "detrending_sweep_raw_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_raw_v2o.csv",
+        "detrending_detector_contrasts_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_detector_contrasts_v2o.csv",
+        "detrending_t14_bins_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_t14_bins_v2o.csv",
+        "detrending_control_far_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_control_far_v2o.csv",
+        "deviation_ledger_v2o": "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv",
     }
     for key, rel in mapping.items():
         with open(REPO_ROOT / rel, encoding="utf-8") as f:
             disk_rows = list(csv.DictReader(f))
         assert data[key] == disk_rows, f"Mismatch for {key} vs {rel}"
+    assert len(data["deviation_ledger_v2o"]) == 22
+    assert any(r["id"] == "DEV-24" for r in data["deviation_ledger_v2o"])
 
 
 def test_limitations_verbatim_from_readme():

@@ -1,0 +1,5 @@
+check,computed,expected_frozen,abs_diff,tolerance,status
+W05_unmasked BLS Raw Top-1,261,261,0,0,PASS
+W05_unmasked BLS Matched-5% (protocol_round),173,173,0,0,PASS
+W05_unmasked TLS Raw Top-1,232,232,0,0,PASS
+W05_unmasked ML-A v2 Raw Top-1,191,191,0,0,PASS

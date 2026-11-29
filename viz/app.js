@@ -27,6 +27,7 @@
     v5Stratum: "ALL",
     v7Outcome: "Raw Strict Top-1",
     v12Category: "ALL",
+    v13Mode: "FAR_0.05",
   };
 
   function esc(s) {
@@ -964,6 +965,146 @@
           <div class="table-wrap"><table class="data-table">
             <thead><tr><th>ID</th><th>Category</th><th>Date (Type)</th><th>Implemented</th><th>Impact</th></tr></thead>
             <tbody>${devRows}</tbody>
+          </table></div>`;
+      },
+    },
+    {
+      id: "V13",
+      short: "V13 Detrend Sweep",
+      title: "V13: Exploratory Biweight Detrending Window & Masking Sweep (R4, N=478)",
+      badge: "EXPLORATORY",
+      sources: [
+        "reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_recovery_v2o.csv",
+        "reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_raw_v2o.csv",
+        "reports/r4_evaluation/exploratory_detrending/r4_detrending_detector_contrasts_v2o.csv",
+        "reports/r4_evaluation/exploratory_detrending/r4_detrending_baseline_parity_v2o.csv",
+        "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv",
+      ],
+      caption: () => {
+        const w05u = D.detrending_sweep_recovery_v2o.filter((r) => r.setting === "W05_unmasked" && Number(r.target_far) === 0.05);
+        const w05m = D.detrending_sweep_recovery_v2o.filter((r) => r.setting === "W05_masked" && Number(r.target_far) === 0.05);
+        const by5u = Object.fromEntries(w05u.map((r) => [r.detector, r]));
+        const by5m = Object.fromEntries(w05m.map((r) => [r.detector, r]));
+        const parOk = D.detrending_baseline_parity_v2o.every((r) => r.status === "PASS");
+        return `EXPLORATORY (post hoc; Protocol 4.2 specifies 0.5 d unmasked; masked settings use oracle ephemeris). Baseline 0.5 d unmasked parity vs frozen ledgers: ${parOk ? "PASS" : "CHECK"} (tolerance=0). At B2-calibrated 5% FAR (protocol_round), recovery moves from BLS ${by5u.BLS.k_hits}/478 (${num(by5u.BLS.rate_pct)}%), TLS ${by5u.TLS.k_hits}/478 (${num(by5u.TLS.rate_pct)}%), ML-A v2 ${by5u["ML-A v2"].k_hits}/478 (${num(by5u["ML-A v2"].rate_pct)}%) at 0.5d unmasked to BLS ${by5m.BLS.k_hits}/478 (${num(by5m.BLS.rate_pct)}%), TLS ${by5m.TLS.k_hits}/478 (${num(by5m.TLS.rate_pct)}%), ML-A v2 ${by5m["ML-A v2"].k_hits}/478 (${num(by5m["ML-A v2"].rate_pct)}%) at 0.5d masked.`;
+      },
+      controls: () => {
+        const modes = [
+          { v: "FAR_0.05", l: "Matched 5.0% FAR (protocol_round)" },
+          { v: "FAR_0.01", l: "Matched 1.0% FAR (protocol_round)" },
+          { v: "FAR_0.025", l: "Matched 2.5% FAR (protocol_round)" },
+          { v: "FAR_0.1", l: "Matched 10.0% FAR (protocol_round)" },
+          { v: "RAW", l: "Ungated Raw Top-1 (no FAR gating)" },
+        ];
+        return `<div class="view-controls">
+          <label for="sel-v13-mode">Operating Point:</label>
+          <select id="sel-v13-mode">${modes.map((m) => `<option value="${m.v}" ${state.v13Mode === m.v ? "selected" : ""}>${esc(m.l)}</option>`).join("")}</select>
+        </div>`;
+      },
+      bindControls: (rerender) => {
+        const el = document.getElementById("sel-v13-mode");
+        if (el) el.onchange = (e) => { state.v13Mode = e.target.value; rerender(); };
+      },
+      render: () => {
+        const settings = [
+          { id: "W03_unmasked", label: "0.3d unmasked" },
+          { id: "W05_unmasked", label: "0.5d unmasked" },
+          { id: "W10_unmasked", label: "1.0d unmasked" },
+          { id: "W20_unmasked", label: "2.0d unmasked" },
+          { id: "W05_masked", label: "0.5d masked" },
+          { id: "W10_masked", label: "1.0d masked" },
+        ];
+        const isRaw = state.v13Mode === "RAW";
+        const targetFar = isRaw ? null : Number(state.v13Mode.replace("FAR_", ""));
+        const rows = isRaw
+          ? D.detrending_sweep_raw_v2o
+          : D.detrending_sweep_recovery_v2o.filter((r) => Math.abs(Number(r.target_far) - targetFar) < 1e-6);
+
+        const yMax = isRaw ? 65 : 55;
+        const yStep = 10;
+        const w = 960, h = 385, pad = { l: 80, r: 30, t: 48, b: 64 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        let s = legendSvg(["BLS", "TLS", "ML-A v2"], pad.l, 20);
+        const modeTxt = isRaw ? "Ungated Raw Top-1 (Holm family=15)" : `Matched ${(targetFar * 100).toFixed(1)}% FAR, protocol_round (Holm family=60)`;
+        s += `<text x="${w - pad.r}" y="22" text-anchor="end" font-size="11" fill="var(--text-muted)">${esc(modeTxt)}</text>`;
+        for (let yv = 0; yv <= yMax; yv += yStep) {
+          const yy = pad.t + ph - (yv / yMax) * ph;
+          s += `<line x1="${pad.l}" y1="${yy}" x2="${w - pad.r}" y2="${yy}" stroke="var(--grid)"/>`;
+          s += `<text x="${pad.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--axis)">${yv}%</text>`;
+        }
+        s += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="var(--axis)"/>`;
+        s += `<line x1="${pad.l}" y1="${pad.t + ph}" x2="${w - pad.r}" y2="${pad.t + ph}" stroke="var(--axis)"/>`;
+        s += `<text x="22" y="${pad.t + ph / 2}" transform="rotate(-90 22 ${pad.t + ph / 2})" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">R4 Strict Top-1 Recovery (%)</text>`;
+        s += `<text x="${pad.l + pw / 2}" y="${h - 14}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Exploratory Wotan Biweight Detrending Setting (Baseline = 0.5d unmasked)</text>`;
+
+        settings.forEach((st, si) => {
+          const gx = pad.l + ((si + 0.5) / settings.length) * pw;
+          s += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${esc(st.label)}</text>`;
+          ["BLS", "TLS", "ML-A v2"].forEach((det, di) => {
+            const row = rows.find((r) => r.setting === st.id && r.detector === det);
+            if (!row) return;
+            const rate = Number(row.rate_pct);
+            const lo = Number(row.boot_ci_lo_pct);
+            const hi = Number(row.boot_ci_hi_pct);
+            const cx = gx + (di - 1) * 32;
+            const bw = 26;
+            const bh = (rate / yMax) * ph;
+            const by = pad.t + ph - bh;
+            const yLo = pad.t + ph - (lo / yMax) * ph;
+            const yHi = pad.t + ph - (hi / yMax) * ph;
+            const dStr = `${Number(row.delta_vs_05u_pp) >= 0 ? "+" : ""}${num(row.delta_vs_05u_pp)} pp`;
+            const extra = isRaw ? "" : `, tau=${num(row.tau_protocol_round, 4)}, B2 eval FAR=${num(row.b2_eval_far_pct, 2)}%`;
+            const tip = `${st.id} | ${det}: ${row.k_hits}/478 (${rate.toFixed(2)}%), CI [${lo.toFixed(2)}%, ${hi.toFixed(2)}%], vs 0.5d_u: ${dStr} (McNemar p=${Number(row.mcnemar_p).toExponential(2)}, Holm p=${row.holm_p ? Number(row.holm_p).toExponential(2) : "ref"})${extra}`;
+            s += `<g class="hover-target" data-tip="${esc(tip)}">`;
+            s += `<rect x="${cx - bw / 2}" y="${by}" width="${bw}" height="${Math.max(bh, 2)}" fill="${COLORS[det]}" opacity="0.88" rx="2"/>`;
+            s += `<line x1="${cx}" y1="${yLo}" x2="${cx}" y2="${yHi}" stroke="var(--text)" stroke-width="1.5"/>`;
+            s += drawMarker(det, cx, Math.max(by - 7, pad.t + 6), 3.4, COLORS[det]);
+            s += `<text x="${cx}" y="${Math.max(yHi - 4, pad.t + 11)}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">${rate.toFixed(1)}</text>`;
+            s += `</g>`;
+          });
+        });
+
+        const sweepRows = rows
+          .map((r) => {
+            const dStr = r.setting === "W05_unmasked" ? "0.00 pp (ref)" : `${Number(r.delta_vs_05u_pp) >= 0 ? "+" : ""}${num(r.delta_vs_05u_pp)} pp`;
+            const pStr = r.setting === "W05_unmasked" ? "ref" : `Mc=${Number(r.mcnemar_p).toExponential(2)}; H=${r.holm_p ? Number(r.holm_p).toExponential(2) : "NA"}`;
+            const tauStr = isRaw ? "Raw Top-1" : `${num(r.tau_protocol_round, 4)} (ev ${num(r.b2_eval_far_pct, 2)}%)`;
+            return `<tr>
+              <td><strong>${esc(r.setting)}</strong></td>
+              <td>${esc(r.detector)}</td>
+              <td>${esc(tauStr)}</td>
+              <td>${esc(r.k_hits)}/${esc(r.n_total)} (${num(r.rate_pct)}%)</td>
+              <td>[${num(r.boot_ci_lo_pct)}%, ${num(r.boot_ci_hi_pct)}%]</td>
+              <td>${esc(dStr)}</td>
+              <td>${esc(pStr)}</td>
+            </tr>`;
+          })
+          .join("");
+
+        const contrastRows = D.detrending_detector_contrasts_v2o
+          .map(
+            (r) => `<tr>
+              <td><strong>${esc(r.setting)}</strong></td>
+              <td>${esc(r.contrast)}</td>
+              <td>${esc(r.k_det1)} vs ${esc(r.k_det2)} (${num(r.delta_pp)} pp)</td>
+              <td>[${num(r.boot_ci_lo_pp)}, ${num(r.boot_ci_hi_pp)}]</td>
+              <td>Mc=${Number(r.mcnemar_p).toExponential(2)}; H=${Number(r.holm_p).toExponential(2)}</td>
+              <td>${esc(r.ranking_matched5)}</td>
+            </tr>`
+          )
+          .join("");
+
+        return `
+          <div class="svg-wrap">${svgFrame(w, h, s)}</div>
+          <h3>Exploratory Recovery vs 0.5d Unmasked (${esc(modeTxt)})</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Setting</th><th>Detector</th><th>Tau (B2 Eval FAR)</th><th>R4 Recovery</th><th>Host Boot CI</th><th>Delta vs 0.5d_u</th><th>p (McNemar; Holm)</th></tr></thead>
+            <tbody>${sweepRows}</tbody>
+          </table></div>
+          <h3>Exploratory Matched-5% Detector Contrasts &amp; Ranking (Holm family=12)</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Setting</th><th>Contrast</th><th>Counts (Delta)</th><th>Host Boot CI (pp)</th><th>p (McNemar; Holm)</th><th>Matched-5% Ranking</th></tr></thead>
+            <tbody>${contrastRows}</tbody>
           </table></div>`;
       },
     },

@@ -7,8 +7,8 @@ Zero-network, standalone HTML/JS/SVG presentation dashboard for the EXOAI-TESS b
 Open `viz/index.html` directly in any Chromium, Firefox, or Edge browser via `file://` (zero web server, zero CDN, zero external network requests required).
 
 ### Keyboard & Presentation Controls
-- `Left` / `Right`: Navigate views V1-V12
-- `O`: Toggle 12-view Overview Grid
+- `Left` / `Right`: Navigate views V1-V13
+- `O`: Toggle 13-view Overview Grid
 - `G`: Open/close Protocol Glossary drawer (verbatim excerpts from `protocols/*.md`)
 - `F`: Toggle fullscreen presentation mode
 - `P`: Open multi-page Print layout
@@ -51,6 +51,13 @@ pytest -q viz/tests/test_viz_data.py
 | `reports/r4_evaluation/exploratory_detrending/r4_detrending_paired_nominal_v2l.csv` | `42562eaeabb31169f1aee44e3d628c0df5f86dc2fd08dc2f79ea36b96f2cb748` | `42562eaeabb3` |
 | `reports/r4_evaluation/exploratory_detrending/r4_detrending_t14_bins_v2l.csv` | `208a43f65ec3a09f27449bc2f1733674b9cd79d7b94007e8422a623305544d4d` | `208a43f65ec3` |
 | `reports/r4_evaluation/exploratory_detrending/r4_detrending_summary_v2l.json` | `fe9ea338516d77373d0f17fae260769adce30c53a875cd3423843a8aea81f4ed` | `fe9ea338516d` |
+| `reports/r4_evaluation/exploratory_detrending/r4_detrending_baseline_parity_v2o.csv` | `55dd34a3a73adeb61d1c83ae292e380e24208a33caf9a135b947b4f858079ad4` | `55dd34a3a73a` |
+| `reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_recovery_v2o.csv` | `cea4c79f9fde6aaa4a781d38e90eaaf8fe7ad03c94350bbfc3eb625230f31381` | `cea4c79f9fde` |
+| `reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_raw_v2o.csv` | `c8d6588d8a1ce884f3550a19c4433b2ee7784e7fda07b8842b3e7072efdadea8` | `c8d6588d8a1c` |
+| `reports/r4_evaluation/exploratory_detrending/r4_detrending_detector_contrasts_v2o.csv` | `2ce3f91dec1800aeb9f23a889d306b397976cc8b75259863d9de2731dd9cb95f` | `2ce3f91dec18` |
+| `reports/r4_evaluation/exploratory_detrending/r4_detrending_t14_bins_v2o.csv` | `0ad182ba1ef976165cdb29f1184869e7f0e5d87af21d2b2386b952561e670ee5` | `0ad182ba1ef9` |
+| `reports/r4_evaluation/exploratory_detrending/r4_detrending_control_far_v2o.csv` | `320535f2edf5b19edee1ef490cec3c5cedd91f1f74a9f720d9e9f48f17be4d98` | `320535f2edf5` |
+| `reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv` | `d5c53bc47926d53c66c788c0d6272906980e160a7d393d6968fb886641260584` | `d5c53bc47926` |
 | `protocols/R4_Protocol.md` | `1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467` | `1dc2caae8031` |
 | `protocols/Metrics_Definitions.md` | `62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c` | `62a8dc4eb3f7` |
 | `protocols/Statistical_Analysis_Plan.md` | `61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23` | `61ad844505cd` |
