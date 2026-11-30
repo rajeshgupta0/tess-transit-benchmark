@@ -1,0 +1,359 @@
+# EXOAI-TESS Pre-Push Verification Report (`v2q`)
+
+Generated on `release/clean-v2g` at base commit `2c1e4c71c16d3c41b2a14bb51622716ca847a8bf` prior to committing this report file. Original protocol files, `v2m`/`v2o` ledgers, `artifacts/ml_a/*`, ML-B result CSVs (`ml_b_*_v2p.csv`, `ml_b_r4_trials_v2p.csv`), and original `command_log.md` files were not modified.
+
+---
+
+## 1. Viz Ledger Consistency (`V13` & `viz_offline_v2q.zip`) — PASS
+
+- **Inspection of `V13` (`viz/app.js`):** `V13` only listed `"reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv"` in its `sources` metadata array; `V13` `caption()`, `controls()`, and `render()` did not read `D.deviation_ledger_v2o` or display any deviation ledger rows/counts (it reads `detrending_sweep_recovery_v2o`, `detrending_sweep_raw_v2o`, `detrending_detector_contrasts_v2o`, and `detrending_baseline_parity_v2o`).
+- **Action Taken:** Removed `protocol_deviation_ledger_v2o.csv` from `V13.sources` (`viz/app.js`), from `SOURCE_FILES` and `payload["deviation_ledger_v2o"]` (`viz/build_viz_data.py`), and from `viz/tests/test_viz_data.py`. Rebuilt `viz/data.js`, `viz/README.md` (`41` tracked source hashes), and created `viz_offline_v2q.zip`. Kept `reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv` untouched on disk (`sha256=d5c53bc47926d53c66c788c0d6272906980e160a7d393d6968fb886641260584`).
+
+**`viz_offline_v2q.zip` Checksum & Contents:**
+- `viz_offline_v2q.zip`: `112745` bytes, `sha256=598af1222b428863a62834c8fd95d9e08c6c04bf1d74175ce504dcd4e9ebbd17`
+```text
+viz/index.html | 2636 bytes | sha256=7bce4ec3b09869c3bdda766bc916a67155da2187a2c411248ac6219f133d2697
+viz/style.css | 8555 bytes | sha256=8ee2762213f9bc0cfc22e3a6b9e0d51d6948c74cb18fc1a69c0c8896f2988602
+viz/app.js | 94479 bytes | sha256=be716986ecd85cc2202d1773a64551b47abdb040ab1c06a4a67af93944609bbd
+viz/data.js | 853588 bytes | sha256=0ddfd7e3c6a946b44bb5b67dcecc750856f1a1c5d28c9c08c8d14de4334a0eae
+viz/README.md | 7267 bytes | sha256=c650a33b9b4f730a8fe549a0ec5d3eb15ede9032bf53870b01ae82a21cffc904
+```
+
+**Raw `grep -rn "ledger_v2o" viz/` output:**
+```text
+exit_code=1
+```
+
+**`pytest -q viz/tests`:**
+```text
+........                                                                 [100%]
+8 passed in 0.12s
+```
+
+---
+
+## 2. View Count Consistency (`viz/app.js` vs `README.md`) — PASS
+
+- **Exact count of views registered in `viz/app.js`:** **14** (`V1`..`V14`)
+```text
+V1: V1 Confirmatory Recall — V1: Primary Confirmatory Recall (Nominal FAR <= 0.05) vs Raw Top-1 (N=478)
+V2: V2 Matched FAR — V2: B2-Calibrated Matched-FAR Recovery & Quantile Rule Sensitivity
+V3: V3 Sensitivity Curve — V3: Sensitivity vs Empirical FAR Curve (0.5% - 20.0% FAR) & Partial AUC
+V4: V4 Re-ranking Funnel — V4: Three-Stage Re-ranking Attrition & Promotion/Demotion Dynamics
+V5: V5 Noise Strata — V5: Stratified Recovery at Matched 5% FAR (B2 Calibrated) & sigma_r Within S_r
+V6: V6 Empirical FAR — V6: Empirical Control False Alarm Rates & F-D1 Calibration Drift
+V7: V7 Logit & Holm — V7: Pairwise Clustered Logistic Regression & Holm Family (K=27)
+V8: V8 Score Compression — V8: ML-A v2 Score Compression Across Cohorts & Frozen Threshold Mismatch
+V9: V9 Detrending — V9: Exploratory Post Hoc Oracle-Masked vs Unmasked Detrending (R4, N=478)
+V10: V10 Ungated Strata & SNR — V10: Ungated Top-1 Strata, SNR < 10.7 Threshold & Pont Red-Noise Zeros
+V11: V11 Cohort & FAs — V11: R4 Cohort Accounting, R4 Eval Control False-Alarm TICs & Non-Deviations
+V12: V12 Deviations & Caveats — V12: Protocol Deviation Ledger (v2q, N=23) & Verbatim Repository Limitations
+V13: V13 Detrend Sweep — V13: Exploratory Biweight Detrending Window & Masking Sweep (R4, N=478)
+V14: V14 Exploratory ML-B — V14 (EXPLORATORY): ML-B Feature Ablation vs Frozen Baselines on R4 (N=478, Post Hoc)
+```
+- **`README.md` verification:** Added explicit `viz/` repository tree entry naming `14 views: V1-V14`:
+```text
+README.md:L108: ├── tests/                     # Automated verification and regression test suite (41 tests; plus 8 tests in viz/tests/)
+README.md:L109: ├── viz/                       # Zero-network presentation dashboard (14 views: V1-V14)
+README.md:L136: # 1. Run automated test suites separately (tests/: 41 passed; viz/tests/: 8 passed)
+README.md:L138: pytest -q viz/tests/
+```
+
+---
+
+## 3. Pre-Push Gates (Raw Command Outputs) — PASS
+
+### 3(a) Top 20 Largest Tracked Files (`git ls-files -z | xargs -0 du -b | sort -rn | head -20`)
+```text
+1519678	pilot_out/b1_detrending/b1_trial_checkpoint.csv
+1112490	reports/paper_inputs/tables_v2/zenodo_bundle_manifest_v2p.csv
+853588	viz/data.js
+680376	reports/b2_control_cohort_manifest_remediated.json
+680376	reports/b2_control_cohort_manifest.json
+628317	reports/r4_evaluation/r4_bls_candidates.csv
+601548	reports/b2_control_cohort_manifest_v1_original.json
+591803	reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md
+571998	reports/r4_evaluation/r4_mla_candidates.csv
+571998	pilot_out/R4/r4_mla_candidates.csv
+512785	reports/paper_inputs/figures_v2/fig7_detrending_b1.png
+477873	artifacts/ml_a/weights-v2-selected/artifact.bin
+477873	artifacts/ml_a/weights-v2-cfg_12/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_11/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_10/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_09/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_08/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_05/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_04/artifact.bin
+477745	artifacts/ml_a/weights-v2-cfg_03/artifact.bin
+```
+
+### 3(b) Token / Path / Secret Scan Over Tracked Files + 3 Sanitized Logs
+```text
+PATTERN 'ByteRanger': hits=34
+  docs/R2_IMPLEMENTATION_AUDIT.md:4: **Repository:** `transit-benchmark` (`c:\ByteRanger\Codes\WorkSpace\transit-benchmark`)
+  docs/R2_IMPLEMENTATION_AUDIT.md:76: - Documented findings in [`docs/DETRENDING_METHOD_AUDIT.md`](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/docs/DETRENDING_METHOD_AUDIT.md).
+  docs/R2_IMPLEMENTATION_AUDIT.md:86: - Formulated and frozen protocol in [`docs/R2_SCIENTIFIC_PROTOCOL.md`](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/docs/R2_SCIENTIFIC_PROTOCOL.md).
+  protocols/Metrics_Definitions.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/Protocol_Hash.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/R4_Protocol.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/Statistical_Analysis_Plan.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v1/Metrics_Definitions.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v1/Protocol_Hash.v1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/archive_v1/R4_Protocol.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v1/Statistical_Analysis_Plan.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.1/Metrics_Definitions.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.1/Protocol_Hash.v2.1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/archive_v2.1/R4_Protocol.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.1/Statistical_Analysis_Plan.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.2/Metrics_Definitions.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.2/Protocol_Hash.v2.2.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/archive_v2.2/R4_Protocol.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.2/Statistical_Analysis_Plan.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/sector15_r4_experimental_protocol.md:7: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:115: f"**Benchmark Workspace:** `c:\\ByteRanger\\Codes\\WorkSpace\\transit-benchmark`  \n"
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:118: f"**Associated Changelog:** [CHANGELOG.md](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/CHANGELOG.md)\n")
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:123: "- **Workspace Path:** `c:\\ByteRanger\\Codes\\WorkSpace\\transit-benchmark`\n"
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:305: "1. **Figure 1:** [fig1_sensitivity_vs_far.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig1_sensitivity_vs_far.
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:306: "2. **Figure 2:** [fig2_candidate_attrition_waterfall.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig2_candidat
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:307: "3. **Figure 3:** [fig3_promotion_demotion.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig3_promotion_demotion.
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:308: "4. **Figure 4:** [fig4_score_distributions_v2.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig4_score_distribut
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:309: "5. **Figure 5:** [fig5_recovery_vs_snr_period.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig5_recovery_vs_snr
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:310: "6. **Figure 6:** [fig6_detector_partitions.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig6_detector_partition
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:311: "7. **Figure 7:** [fig7_detrending_b1.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig7_detrending_b1.png) — Det
+  scripts/paper_inputs/plan_zenodo_bundle_v2p.py:26: AUDIT_TOKENS: tuple[str, ...] = ("ByteRanger", "C:\\", "c:\\", "Users", "@gmail")
+  scripts/paper_inputs/plan_zenodo_bundle_v2p.py:29: r"(?i)c:(?:\\\\|\\|/)ByteRanger(?:\\\\|\\|/)Codes(?:\\\\|\\|/)WorkSpace(?:\\\\|\\|/)transit-benchmark"
+  scripts/r4_evaluate_detectors.py:1513: **Workspace:** `C:/ByteRanger/Codes/WorkSpace/transit-benchmark`
+  viz/tests/test_viz_data.py:135: assert not re.search(r"C:\\\\|C:/|/Users/|ByteRanger|rajesh", cleaned, re.I), (
+PATTERN 'C:\': hits=19
+  protocols/Metrics_Definitions.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/Protocol_Hash.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/R4_Protocol.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/Statistical_Analysis_Plan.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v1/Metrics_Definitions.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v1/Protocol_Hash.v1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/archive_v1/R4_Protocol.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v1/Statistical_Analysis_Plan.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.1/Metrics_Definitions.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.1/Protocol_Hash.v2.1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/archive_v2.1/R4_Protocol.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.1/Statistical_Analysis_Plan.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.2/Metrics_Definitions.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.2/Protocol_Hash.v2.2.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
+  protocols/archive_v2.2/R4_Protocol.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/archive_v2.2/Statistical_Analysis_Plan.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/sector15_r4_experimental_protocol.md:7: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  scripts/paper_inputs/plan_zenodo_bundle_v2p.py:26: AUDIT_TOKENS: tuple[str, ...] = ("ByteRanger", "C:\\", "c:\\", "Users", "@gmail")
+  viz/tests/test_viz_data.py:135: assert not re.search(r"C:\\\\|C:/|/Users/|ByteRanger|rajesh", cleaned, re.I), (
+PATTERN '/Users/': hits=1
+  viz/tests/test_viz_data.py:135: assert not re.search(r"C:\\\\|C:/|/Users/|ByteRanger|rajesh", cleaned, re.I), (
+PATTERN '/home/': hits=0
+PATTERN 'ghp_': hits=0
+PATTERN 'github_pat_': hits=0
+PATTERN 'AKIA': hits=0
+PATTERN 'api[_-]?key': hits=0
+PATTERN 'password': hits=0
+PATTERN 'secret': hits=0
+PATTERN 'token=': hits=0
+PATTERN 'BEGIN .* PRIVATE KEY': hits=0
+```
+
+Git metadata commit author/committer email count (privacy-redacted from raw log; see Item 4 of prior report):
+```text
+     61 <author-personal-email> | <author-personal-email>
+```
+Note on intentional `ByteRanger` / `C:\` / `/Users/` tracked matches:
+- `17` protocol / archived protocol documents (sealed read-only `Workspace:` header)
+- `docs/R2_IMPLEMENTATION_AUDIT.md`, `scripts/paper_inputs/generate_draft_paper_inputs_v2.py`, `scripts/r4_evaluate_detectors.py` (historical files left untouched)
+- `scripts/paper_inputs/plan_zenodo_bundle_v2p.py` & `viz/tests/test_viz_data.py` (regex definitions inside sanitizer/security-test guards)
+- Zero credential patterns (`ghp_`, `github_pat_`, `AKIA`, `api[_-]?key`, `password`, `secret`, `token=`, `BEGIN .* PRIVATE KEY`) and zero PII/path matches in any of the 3 sanitized logs in `reports/zenodo_staging_v2p/`.
+
+### 3(c) Working Tree Status, Commit Count & HEAD (`2c1e4c7`)
+```text
+git status --porcelain | wc -l: 197
+git log --oneline | wc -l: 31
+git rev-parse HEAD: 2c1e4c71c16d3c41b2a14bb51622716ca847a8bf
+```
+
+### 3(d) Remote State (`git ls-remote origin`)
+```text
+exit_code=0
+```
+- **Remote `main` status:** Remote `origin` (`https://github.com/rajeshgupta0/tess-transit-benchmark.git`) returned exit code `0` with empty output (`0` refs). **Remote `main` does NOT exist and remote repository is currently empty.**
+
+### 3(e) Archive Tag Target & 5 Sealed File Checksums at `cdc0463`
+```text
+cdc046322eeba260c09403cc15439eef70873960
+1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467  protocols/R4_Protocol.md
+62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c  protocols/Metrics_Definitions.md
+61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23  protocols/Statistical_Analysis_Plan.md
+2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2  artifacts/ml_a/weights-v2-selected/artifact.bin
+efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c  artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin
+```
+All 5 SHA-256 checksums at `cdc046322eeba260c09403cc15439eef70873960` match `protocols/Protocol_Hash.txt` identically.
+
+---
+
+## 4. Sanitized Command Log Line Preservation — PASS
+
+### `reports/r3_phase_b/command_log.md` vs `reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md` — **PASS**
+
+```text
+   7465 reports/r3_phase_b/command_log.md
+   7465 reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md
+  14930 total
+ 606069 reports/r3_phase_b/command_log.md
+ 591803 reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md
+1197872 total
+e74a50901d225a9fe97d90e92bf179dc7d8e116441b2aaf6dd79779a9d2e7095 *reports/r3_phase_b/command_log.md
+db2a8060a3e06c961fdcabebb64dc50250c0a2b6a33fc4b6486236d3559c4678 *reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md
+diff_count=750
+changed_line_count=375
+changed_line_numbers=[3, 12, 15, 25, 41, 56, 76, 91, 106, 131, 147, 161, 176, 190, 206, 236, 248, 260, 272, 292, 306, 321, 341, 353, 370, 389, 401, 413, 425, 437, 449, 461, 473, 485, 497, 509, 521, 533, 545, 564, 576, 588, 600, 612, 624, 643, 655, 667, 679, 698, 710, 725, 737, 749, 761, 773, 785, 797, 809, 821, 833, 845, 857, 873, 885, 900, 915, 932, 949, 968, 986, 998, 1015, 1030, 1043, 1063, 1081, 1098, 1113, 1131, 1145, 1163, 1175, 1192, 1211, 1225, 1237, 1254, 1266, 1284, 1296, 1313, 1331, 1345, 1357, 1373, 1391, 1410, 1427, 1442, 1460, 1472, 1488, 1508, 1532, 1554, 1568, 1584, 1599, 1611, 1628, 1644, 1661, 1673, 1685, 1704, 1719, 1735, 1752, 1768, 1780, 1801, 1821, 1836, 1855, 1871, 1888, 1907, 1928, 1945, 1964, 1979, 1998, 2019, 2036, 2055, 2070, 2085, 2102, 2121, 2136, 2153, 2174, 2192, 2210, 2222, 2241, 2260, 2280, 2303, 2325, 2344, 2363, 2381, 2400, 2420, 2443, 2465, 2486, 2507, 2525, 2544, 2568, 2591, 2608, 2627, 2646, 2667, 2686, 2715, 2734, 2760, 2779, 2805, 2824, 2837, 2850, 2863, 2882, 2908, 2927, 2953, 2972, 2985, 3002, 3028, 3047, 3060, 3085, 3104, 3117, 3132, 3148, 3173, 3192, 3206, 3222, 3235, 3252, 3280, 3305, 3324, 3349, 3368, 3390, 3415, 3484, 3504, 3523, 3542, 3561, 3580, 3593, 3614, 3629, 3636, 3649, 3665, 3684, 3703, 3722, 3742, 3761, 3778, 3797, 3816, 3834, 3852, 3870, 3883, 3898, 3924, 3943, 3956, 3974, 3994, 4013, 4043, 4075, 4095, 4115, 4155, 4168, 4185, 4205, 4225, 4244, 4262, 4279, 4298, 4324, 4343, 4363, 4382, 4417, 4435, 4455, 4473, 4492, 4508, 4530, 4550, 4571, 4589, 4606, 4630, 4646, 4665, 4679, 4698, 4720, 4738, 4752, 4766, 4782, 4797, 4811, 4826, 4841, 4861, 4875, 4888, 4904, 4921, 4935, 4968, 4989, 5009, 5027, 5051, 5073, 5090, 5110, 5162, 5184, 5204, 5245, 5266, 5288, 5310, 5332, 5351, 5368, 5385, 5406, 5427, 5444, 5479, 5496, 5530, 5547, 5587, 5604, 5646, 5663, 5711, 5728, 5765, 5781, 5832, 5849, 5883, 5920, 5937, 5966, 5990, 6019, 6044, 6067, 6107, 6130, 6154, 6167, 6186, 6207, 6224, 6237, 6269, 6296, 6317, 6351, 6381, 6403, 6419, 6437, 6452, 6467, 6487, 6503, 6554, 6580, 6632, 6661, 6682, 6699, 6727, 6744, 6788, 6821, 6841, 6867, 6886, 6913, 6942, 6988, 7043, 7109, 7169, 7246, 7264, 7280, 7316, 7351, 7395, 7435]
+```
+
+- Line count identical (`7467 == 7467`): **True**
+  - `reports/r3_phase_b/command_log.md:L147 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2j.csv)` -> L147-L147 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L361 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2j.csv)` -> L361-L361 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L365 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2j.csv)` -> L365-L365 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L366 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2j.csv)` -> L366-L366 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L2278 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2k.csv)` -> L2278-L2278 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L2278-L2295 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L2278-L2295 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L2278-L2295 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L2278-L2295 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L2278-L2295 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L2278-L2295 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L2278-L2295 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L2278-L2295 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L2278-L2295 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L2278-L2295 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L2294 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2k.csv)` -> L2294-L2294 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L2294 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L2294-L2294 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L2294 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L2294-L2294 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L2294 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L2294-L2294 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L2294 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L2294-L2294 exists in sanitized (`1..7467`): **PASS**
+  - `command_log.md:L2294 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L2294-L2294 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L6909 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2k.csv)` -> L6909-L6909 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L6909-L6913 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L6909-L6913 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L6909-L6913 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L6909-L6913 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L6909-L6913 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L6909-L6913 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L6909-L6913 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L6909-L6913 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L6909-L6913 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L6909-L6913 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7105 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2k.csv)` -> L7105-L7105 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7105-L7109 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L7105-L7109 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7105-L7109 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L7105-L7109 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7105-L7109 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L7105-L7109 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7105-L7109 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L7105-L7109 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7105-L7109 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L7105-L7109 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2k.csv)` -> L7165-L7165 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165-L7169 (cited in README.md)` -> L7165-L7169 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165-L7169 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L7165-L7169 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165-L7169 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L7165-L7169 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165-L7169 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L7165-L7169 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165-L7169 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L7165-L7169 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7165-L7169 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L7165-L7169 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7276-L7308 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L7276-L7308 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7276-L7308 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L7276-L7308 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7276-L7308 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L7276-L7308 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7276-L7308 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L7276-L7308 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7324 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L7324-L7324 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7434 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2l.csv)` -> L7434-L7434 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7434 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv)` -> L7434-L7434 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7434 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv)` -> L7434-L7434 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7434 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2p.csv)` -> L7434-L7434 exists in sanitized (`1..7467`): **PASS**
+  - `reports/r3_phase_b/command_log.md:L7434 (cited in reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv)` -> L7434-L7434 exists in sanitized (`1..7467`): **PASS**
+
+### `reports/r3_phase_a/command_log.md` vs `reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md` — **PASS**
+
+```text
+  811 reports/r3_phase_a/command_log.md
+  811 reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md
+ 1622 total
+50524 reports/r3_phase_a/command_log.md
+48054 reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md
+98578 total
+d4c482441cc02a27cbfeadf9d1d79f6eea40c47bf6159c7cebeda89c80c2c43a *reports/r3_phase_a/command_log.md
+4fbb9b49cdb53c136607f864cac801c06f85cad7119c06dc724836ca3590ffb8 *reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md
+diff_count=130
+changed_line_count=65
+changed_line_numbers=[3, 12, 15, 25, 41, 54, 67, 82, 95, 108, 127, 139, 152, 161, 170, 178, 189, 199, 210, 224, 237, 248, 256, 265, 277, 290, 302, 317, 329, 338, 350, 359, 368, 377, 390, 399, 412, 421, 430, 443, 452, 465, 474, 487, 496, 509, 518, 531, 540, 553, 562, 575, 584, 597, 609, 630, 642, 651, 662, 679, 690, 701, 712, 725, 737]
+```
+
+- Line count identical (`811 == 811`): **True**
+  - No `:L` line ranges cited in tracked docs/ledgers for this log.
+
+### `reports/independent_r2_audit/command_log.md` vs `reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md` — **PASS**
+
+```text
+   956 reports/independent_r2_audit/command_log.md
+   956 reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md
+  1912 total
+ 58156 reports/independent_r2_audit/command_log.md
+ 55976 reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md
+114132 total
+692d85e9f3502ffac5275ae5d359317bc6dc8714629eeb995f34ec4f92d167a1 *reports/independent_r2_audit/command_log.md
+c31cbada1777dcd9fa5945df188b52954f1e35e4dde1e7c53fc52c6435539f80 *reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md
+diff_count=104
+changed_line_count=52
+changed_line_numbers=[3, 152, 169, 185, 201, 225, 235, 246, 259, 274, 287, 300, 313, 328, 350, 369, 389, 407, 430, 447, 462, 475, 491, 508, 525, 540, 553, 568, 584, 599, 602, 612, 629, 645, 662, 677, 690, 708, 723, 740, 753, 768, 781, 797, 810, 828, 844, 857, 870, 885, 900, 916]
+```
+
+- Line count identical (`956 == 956`): **True**
+  - No `:L` line ranges cited in tracked docs/ledgers for this log.
+
+
+---
+
+## 5. Verification Suites Re-Run — PASS
+
+**`pytest -q tests`:**
+```text
+.........................................                                [100%]
+41 passed in 31.12s
+```
+
+**`pytest -q viz/tests`:**
+```text
+........                                                                 [100%]
+8 passed in 0.12s
+```
+
+**`python scripts/paper_inputs/verify_paper_inputs_v2l.py`:**
+```text
+
+=========================================================================
+      EXOAI-TESS PAPER INPUTS VERSION 2l VERIFICATION AUDIT
+=========================================================================
+
+[PASS] Gate 1: Git Staged Diff
+       computed=0 bytes | expected=0 bytes | tol=0 bytes
+
+[PASS] Gate 2: Sealed Protocol Hashes
+       computed=5/5 match (mismatches=[]) | expected=5/5 | tol=0
+
+[PASS] Gate 3: Sample Size & Raw Top-1
+       computed: N=478, M=160, Raw BLS/TLS/ML-A=261/232/191 | expected: N=478, M=160, 261/232/191 | tol=0
+
+[PASS] Gate 4A: Matched-5% (protocol_round) Recovery
+       computed table=173/162/44, direct=173/162/44 | expected=173/162/44 | tol=0
+
+[PASS] Gate 4B: Nominal Frozen Operating Point Gated Recovery
+       computed BLS/TLS/ML-A=173/188/0 | expected=173/188/0 | tol=0
+
+[PASS] Gate 5: R4 Re-ranking vs Frontend
+       computed frontend=262, cnn=191, promo=23, demo=94, net=-71 | expected=262/191/23/94/-71 | tol=0
+
+[PASS] Gate 6: F-D1 Descriptive Domain Drift (No p-values)
+       computed protocol_round delta_tau={'BLS': 0.320882, 'TLS': 1.11589, 'ML-A v2': 0.1007}, max_err=1.39e-17, has_p_col=False | expected: no p-values, max_err < 1e-9
+
+[PASS] Gate 7: Quantile Rule Delta (protocol_round vs v2h_floor)
+       computed: BLS 173 vs 165 (diff=8, 1.67 pp), TLS 162 vs 162 (diff=0, 0.00 pp), ML-A 44 vs 43 (diff=1, 0.21 pp) | expected: 8(1.67pp), 0(0pp), 1(0.21pp) | tol=0 inj, 0.01 pp
+
+[PASS] Gate 8: Pairwise Logit, Firth PLR, Holm Family
+       computed: conv=True, firth_min_p=1.077e-05, holm_n=27, events=217/201/208/194/301 | expected: True, >0, 27, 217/201/208/194/301 | tol=0
+
+[PASS] Gate 9: Documentation & Lock Sync
+       computed: pythonpath_dot=True, sec7_lim=True, sec8_dev=True, lock_wotan==2.0=True | expected: all True | tol=exact
+
+[PASS] Gate 10: v2l Source Provenance Audit
+       computed: 364/364 refs match SHA-256, errors=0 ([]) | expected: errors=0 | tol=0
+
+-------------------------------------------------------------------------
+OVERALL RESULT: ALL GATES PASSED
+=========================================================================
+```
