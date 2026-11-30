@@ -44,13 +44,15 @@ def test_core_results_exact_equality():
     assert data["core_results"] == disk_rows
 
 
-def test_deviation_ledger_v2m_exact_equality():
+def test_deviation_ledger_v2q_exact_equality():
     data = load_viz_data()
-    with open(REPO_ROOT / "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv", encoding="utf-8") as f:
+    with open(REPO_ROOT / "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv", encoding="utf-8") as f:
         disk_rows = list(csv.DictReader(f))
     assert data["deviation_ledger"] == disk_rows
-    assert len(disk_rows) == 21
+    assert len(disk_rows) == 23
     assert all("date_type" in r and "category" in r for r in disk_rows)
+    assert any(r["id"] == "DEV-24" and r["disclosed_in_readme"] == "Y" for r in disk_rows)
+    assert any(r["id"] == "DEV-25" and r["category"] == "exploratory_analysis" for r in disk_rows)
 
 
 def test_r4_eval_fa_tics_exact_equality():

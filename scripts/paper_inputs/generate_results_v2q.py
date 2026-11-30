@@ -74,6 +74,9 @@ def main() -> None:
     what_impl = (
         f"Exploratory post hoc ML-B ablation pre-registered in protocols/exploratory/ML_B_Preregistration_v2p.md "
         f"(commit {meta['prereg_commit'][:7]}, sha256 {meta['prereg_sha256'][:12]}...) prior to R4 access. "
+        f"Only the pre-registration was committed before the R4 run; the ML-B training and evaluation scripts were "
+        f"committed afterwards (a38949c), tied to the pre-registration by its SHA-256 in stage1_summary_v2p.json "
+        f"and by the assertion in the evaluation script. "
         f"ML-B1 (TransitCNN + 8 TRAIN-standardized BLS features, R3-val selected seed {mlb1_seed}) and ML-B0 "
         f"(L2 LogisticRegression on 8 BLS features only, selected seed {mlb0_seed}) trained on R3 train/val (no R3-test/R4) "
         f"and evaluated once on R4 (N={m5['ML-B1']['n_total']}): matched-5% FAR (protocol_round, B2 N=539) recovered "

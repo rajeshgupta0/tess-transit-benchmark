@@ -916,19 +916,19 @@
     {
       id: "V12",
       short: "V12 Deviations & Caveats",
-      title: "V12: Protocol Deviation Ledger (v2m) & Verbatim Repository Limitations",
+      title: "V12: Protocol Deviation Ledger (v2q, N=23) & Verbatim Repository Limitations",
       badge: "POST HOC",
       sources: [
-        "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv",
+        "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv",
         "README.md",
       ],
       caption: () => {
         const cats = {};
         D.deviation_ledger.forEach((r) => { cats[r.category] = (cats[r.category] || 0) + 1; });
-        return `Ledger v2m logs ${D.deviation_ledger.length} entries: ${cats.execution_deviation || 0} execution_deviation, ${cats.protocol_design_limitation || 0} protocol_design_limitation, and ${cats.analysis_post_hoc || 0} analysis_post_hoc. Caveats below are loaded verbatim from README.md Section 7.`;
+        return `Ledger v2q logs ${D.deviation_ledger.length} entries: ${cats.execution_deviation || 0} execution_deviation, ${cats.protocol_design_limitation || 0} protocol_design_limitation, ${cats.analysis_post_hoc || 0} analysis_post_hoc, ${cats.compliance_check || 0} compliance_check, and ${cats.exploratory_analysis || 0} exploratory_analysis (includes DEV-24 disclosed_in_readme=Y and DEV-25). Caveats below are loaded verbatim from README.md Section 7.`;
       },
       controls: () => {
-        const cats = ["ALL", "execution_deviation", "protocol_design_limitation", "analysis_post_hoc"];
+        const cats = ["ALL", "execution_deviation", "protocol_design_limitation", "analysis_post_hoc", "compliance_check", "exploratory_analysis"];
         return `<div class="view-controls"><label for="sel-v12-cat">Filter Category:</label><select id="sel-v12-cat">${cats.map((c) => `<option value="${c}" ${state.v12Category === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>`;
       },
       bindControls: (rerender) => {
@@ -941,8 +941,10 @@
           { k: "execution_deviation", n: D.deviation_ledger.filter((r) => r.category === "execution_deviation").length, col: COLORS.BLS },
           { k: "protocol_design_limitation", n: D.deviation_ledger.filter((r) => r.category === "protocol_design_limitation").length, col: COLORS.TLS },
           { k: "analysis_post_hoc", n: D.deviation_ledger.filter((r) => r.category === "analysis_post_hoc").length, col: COLORS["ML-A v2"] },
+          { k: "compliance_check", n: D.deviation_ledger.filter((r) => r.category === "compliance_check").length, col: COLORS["ML-B1"] },
+          { k: "exploratory_analysis", n: D.deviation_ledger.filter((r) => r.category === "exploratory_analysis").length, col: COLORS["ML-B0"] },
         ];
-        const w = 960, h = 190, pad = { l: 230, r: 60, t: 28, b: 44 };
+        const w = 960, h = 240, pad = { l: 230, r: 60, t: 24, b: 44 };
         const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
         let s = "";
         for (let xv = 0; xv <= 16; xv += 4) {
@@ -950,9 +952,10 @@
           s += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + ph}" stroke="var(--grid)"/>`;
           s += `<text x="${xx}" y="${pad.t + ph + 16}" text-anchor="middle" font-size="11" fill="var(--axis)">${xv}</text>`;
         }
-        s += `<text x="${pad.l + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">Deviation Ledger Entries by Category (Total = ${D.deviation_ledger.length})</text>`;
+        s += `<text x="${pad.l + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">Deviation Ledger Entries by Category (v2q Total = ${D.deviation_ledger.length})</text>`;
         catCounts.forEach((c, idx) => {
-          const y = pad.t + idx * (ph / 3) + 6, bh = ph / 3 - 12, bw = (c.n / 16) * pw;
+          const rowH = ph / catCounts.length;
+          const y = pad.t + idx * rowH + 4, bh = rowH - 8, bw = (c.n / 16) * pw;
           s += `<g class="hover-target" data-tip="${esc(c.k)}: ${c.n} entries">`;
           s += `<text x="${pad.l - 10}" y="${y + bh / 2 + 4}" text-anchor="end" font-size="11" font-weight="600" fill="var(--text)">${esc(c.k)}</text>`;
           s += `<rect x="${pad.l}" y="${y}" width="${Math.max(bw, 4)}" height="${bh}" fill="${c.col}" opacity="0.88" rx="3"/>`;

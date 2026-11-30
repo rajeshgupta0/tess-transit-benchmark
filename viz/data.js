@@ -2,7 +2,7 @@
 window.VIZ_DATA = {
   "metadata": {
     "title": "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves",
-    "generated_at_utc": "2026-11-30T05:43:50Z",
+    "generated_at_utc": "2026-11-30T05:55:47Z",
     "source_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e",
       "reports/r4_evaluation/r4_detector_comparison.csv": "d5abe3b2f08db17657ad25a7a827593851f82dc338730015aecbc89f2fdf67f2",
@@ -21,7 +21,6 @@ window.VIZ_DATA = {
       "reports/paper_inputs/tables_v2/f_d1_drift_v2l.csv": "3e1b7f2905553183e2a1d36302334816503c270871489e96b60ab66f092d3278",
       "reports/paper_inputs/tables_v2/r4_empirical_far_v2.csv": "487ff53fed9ccbddc4923756a1e107211f74bf0e597080312c986b704faede0a",
       "reports/paper_inputs/tables_v2/mla_v2_score_facts_v2h.csv": "8220702852f96d731d63abf199084a066a9db8b3d9c81fc861fb8f3872677adc",
-      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv": "a8739868a7c20704ec3cfcba1569cf3624f3bfa3841f765bb587734f52f9b3fc",
       "reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv": "3c89e137f359e669e965fe16008172fe991a9dc8ae0e9c5ac6ce01d6b31cf4e4",
       "reports/paper_inputs/tables_v2/r4_eval_control_fa_tics_v2m.csv": "ee63b82c6171cbea0904dd1f17073698258e0caff7b4b2fc37f94f99390366aa",
       "reports/paper_inputs/posthoc/b2_calibration_scores_posthoc.csv": "4c737954f47898f2c97db1bb6b209a6151f49c16f5ad9262b2741f04dea604d9",
@@ -42,11 +41,11 @@ window.VIZ_DATA = {
       "reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv": "24809808c2017d6202e49227141bb3dae38b9dd8a1ed6d4ed2f914da47414ab0",
       "reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv": "0a5adbaaa8505210038f7af480057e777f657249579f4f2af9f0f74426604991",
       "reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv": "bf6690779f1f93121cfa21465e824929c4aac2ddff64f73330d92eedb37b7d1d",
-      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "635ba9ba004f7b5c300c23f4c02ab378b94aecced50a9b54bb3dc2a0908b8c2f",
+      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "759f3fb79c9561ad8bfcafa4c12bc668b87288733dfcdb630b3720c22fb94425",
       "protocols/R4_Protocol.md": "1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23",
-      "README.md": "75d8e9211b5f3e9c3ceb463b55105a69394af546da1a1070e94e3e806aefa522"
+      "README.md": "551602e3d046fa3d31f304860c2649b8014fed02bafcc527f976ee89a42718cd"
     },
     "source_short_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259dd",
@@ -66,7 +65,6 @@ window.VIZ_DATA = {
       "reports/paper_inputs/tables_v2/f_d1_drift_v2l.csv": "3e1b7f290555",
       "reports/paper_inputs/tables_v2/r4_empirical_far_v2.csv": "487ff53fed9c",
       "reports/paper_inputs/tables_v2/mla_v2_score_facts_v2h.csv": "8220702852f9",
-      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2m.csv": "a8739868a7c2",
       "reports/paper_inputs/tables_v2/checked_no_deviations_v2l.csv": "3c89e137f359",
       "reports/paper_inputs/tables_v2/r4_eval_control_fa_tics_v2m.csv": "ee63b82c6171",
       "reports/paper_inputs/posthoc/b2_calibration_scores_posthoc.csv": "4c737954f478",
@@ -87,11 +85,11 @@ window.VIZ_DATA = {
       "reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv": "24809808c201",
       "reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv": "0a5adbaaa850",
       "reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv": "bf6690779f1f",
-      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "635ba9ba004f",
+      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "759f3fb79c95",
       "protocols/R4_Protocol.md": "1dc2caae8031",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f7",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd",
-      "README.md": "75d8e9211b5f"
+      "README.md": "551602e3d046"
     }
   },
   "limitations": [
@@ -16008,7 +16006,7 @@ window.VIZ_DATA = {
       "what_was_implemented": "ML-A v1 checkpoint (efd76a35...) replaced prior to Protocol v2.3.0 seal with CFG-12 ML-A v2 architecture (37,409 parameters).",
       "date_utc": "2026-11-12T11:38:01Z",
       "date_type": "event",
-      "date_source": "artifacts/ml_a/weights-v2-selected/meta.json \"created_utc\": \"2026-11-12T11:38:01.217557+00:00\"; protocols/Protocol_Hash.txt:L6: **Freeze Date:** 2026-11-12T18:45:00+05:30 (artifact.bin copy mtime=2026-11-16T07:12:06Z not used)",
+      "date_source": "artifacts/ml_a/weights-v2-selected/meta.json \"created_utc\": \"2026-11-12T11:38:01.217557+00:00\"; protocols/Protocol_Hash.txt:L6 verbatim: \"**Freeze Date:** 2026-11-12T18:45:00+05:30\" (UTC: 2026-11-12T13:15:00Z)",
       "impact_on_confirmatory_results": "Evaluated confirmatory model is ML-A v2; historical ML-A v1 preserved unchanged.",
       "disclosed_in_readme": "Y"
     },
@@ -16026,7 +16024,7 @@ window.VIZ_DATA = {
     },
     {
       "id": "DEV-04",
-      "category": "execution_deviation",
+      "category": "compliance_check",
       "location": "protocols/R4_Protocol.md:L137-L139,L154; targets_r3_split.csv:L1-L401; reports/r4_acquisition/r4_target_manifest.csv:L1-L321",
       "verbatim_quote": "- **Minimum Confirmatory Host Stars:** $M \\ge 160$ independent quiet TESS targets. | - **Minimum Presumed-Negative Controls:** $C \\ge 160$ independent un-injected quiet stars. | - **Total R4 Star Targets:** $\\ge 320$ stars total. | - Exactly 160 independent un-injected quiet stars acquired concurrently with R4 injection hosts.",
       "what_was_implemented": "R4 cohort is Sector 16 (320 TICs: 160 hosts + 160 controls). TIC overlap between R3 train+val (320 TICs) and R4 (320 TICs) is 0; overlap with B2 controls (1039 TICs) is 0.",
@@ -16038,7 +16036,7 @@ window.VIZ_DATA = {
     },
     {
       "id": "DEV-05",
-      "category": "execution_deviation",
+      "category": "compliance_check",
       "location": "protocols/Metrics_Definitions.md:L48-L50; configs/r4/r4_evaluation.yaml:L36; src/tb/detectors/ml_a.py:L187,L265; pilot_out/R4/r4_mla_candidates.csv",
       "verbatim_quote": "For detectors evaluating multi-candidate pools (BLS frontend and ML-A v2): where $K = 5$. The candidate pool capture rate is:",
       "what_was_implemented": "Scored top-5 BLS candidate periods per light curve in R4 confirmatory evaluation (ranks 1..5 in pilot_out/R4/r4_mla_candidates.csv).",
@@ -16206,7 +16204,7 @@ window.VIZ_DATA = {
     },
     {
       "id": "DEV-20",
-      "category": "execution_deviation",
+      "category": "compliance_check",
       "location": "protocols/R4_Protocol.md:L166; reports/r3_phase_b/command_log.md:L6909-L6913,L7105-L7109,L7165-L7169",
       "verbatim_quote": "3. **Execution Script Isolation:** R4 execution scripts shall read frozen configuration files directly and shall not contain hard-coded threshold adjustments or heuristic overrides.",
       "what_was_implemented": "No execution failure reasons were logged for Commands 361, 365, and 366 (all three logged PASS with Exit code 0). Confirmatory tables derive from Command 366 outputs.",
@@ -16230,7 +16228,7 @@ window.VIZ_DATA = {
     },
     {
       "id": "DEV-22",
-      "category": "execution_deviation",
+      "category": "protocol_design_limitation",
       "location": "protocols/R4_Protocol.md:L154-L157; reports/r4_evaluation/r4_eval_control_far.csv; reports/paper_inputs/tables_v2/r4_eval_control_fa_tics_v2m.csv",
       "verbatim_quote": "- Exactly 160 independent un-injected quiet stars acquired concurrently with R4 injection hosts. | - Split deterministically into 80 R4 Calibration Controls and 80 R4 Evaluation Controls using PRNG seed `20261108`. | - **NO R4 controls shall be used to tune, calibrate, or adjust detection thresholds for any confirmatory hypothesis.** | - The 80 R4 Calibration Controls are designated solely for the exploratory, non-confirmatory domain drift diagnostic metric (F-D1).",
       "what_was_implemented": "R4 evaluation controls (N=80) produced 4 BLS and 4 TLS false alarms across 5 TICs=[199667467, 274280254, 325901255, 343661464, 455693517] (see r4_eval_control_fa_tics_v2m.csv). TIC 325901255 had flux_rms_ppm=94501.3 and triggered 1 BLS and 1 TLS FA.",
@@ -16242,7 +16240,7 @@ window.VIZ_DATA = {
     },
     {
       "id": "DEV-23",
-      "category": "execution_deviation",
+      "category": "protocol_design_limitation",
       "location": "protocols/R4_Protocol.md:L150-L152; reports/phase1_1_b2_control_accounting.md; reports/b2_acquisition_report.md",
       "verbatim_quote": "- **Remediated B2 Cohort Isolation:** | - Calibration Cohort: Exactly 539 controls (500 original + 39 reclassified Sector 15 controls). | - Evaluation Cohort: Exactly 500 untouched controls (461 original + 39 newly acquired replacements).",
       "what_was_implemented": "B2 control stars were selected from Sector 15 with known TOI exclusion only and subsequently partitioned into 539 calibration and 500 evaluation controls.",
@@ -16250,6 +16248,30 @@ window.VIZ_DATA = {
       "date_type": "event",
       "date_source": "reports/b2_control_cohort_manifest_remediated.json \"remediation_timestamp_utc\": \"2026-11-10T20:03:37.138203+00:00\"; reports/phase_b2_control_cohort_remediation_report.md:L5 (**Date:** 2026-11-11); reports/b2_acquisition_report.md:L5 (**Date:** 2026-11-10); reports/phase1_1_b2_control_accounting.md:L5 (**Date:** 2026-11-08)",
       "impact_on_confirmatory_results": "539 calibration / 500 evaluation control split used for post hoc matched-FAR calibration.",
+      "disclosed_in_readme": "Y"
+    },
+    {
+      "id": "DEV-24",
+      "category": "exploratory_analysis",
+      "location": "protocols/R4_Protocol.md:L142-L144; scripts/r4_evaluation/r4_detrending_sweep_v2o.py; reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_recovery_v2o.csv",
+      "verbatim_quote": "- **Algorithm:** Robust moving biweight filter via `wotan`. | - **Window Length:** Unmasked $0.5$-day window ($12.0$ hours).",
+      "what_was_implemented": "Post hoc exploratory biweight detrending sweep across W in {0.3, 0.5, 1.0, 2.0} d unmasked plus oracle-masked (half-width 0.6*T14) at W=0.5 d and W=1.0 d over 478 R4 injections, 1,039 B2 controls, and 160 R4 controls across BLS, TLS, and ML-A v2 (2fca85a5...).",
+      "date_utc": "2026-11-29T08:53:55Z",
+      "date_type": "file_mtime",
+      "date_source": "reports/r4_evaluation/exploratory_detrending/v2o_cache_manifest.csv file mtime=2026-11-29T08:53:55Z",
+      "impact_on_confirmatory_results": "Labeled EXPLORATORY, post hoc, and oracle-masked at W=0.5/1.0 d; primary R4 confirmatory outcomes unchanged.",
+      "disclosed_in_readme": "Y"
+    },
+    {
+      "id": "DEV-25",
+      "category": "exploratory_analysis",
+      "location": "protocols/R4_Protocol.md:L109; protocols/exploratory/ML_B_Preregistration_v2p.md; scripts/train_ml_b_v2p.py; scripts/r4_evaluation/evaluate_ml_b_r4_v2p.py; reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv",
+      "verbatim_quote": "- Architecture: Dual-branch 1D convolutional neural network (Global View: 201 bins; Local View: 61 bins).",
+      "what_was_implemented": "Exploratory post hoc ML-B ablation pre-registered in protocols/exploratory/ML_B_Preregistration_v2p.md (commit d4efd88, sha256 04a4f226a4ce...) prior to R4 access. Only the pre-registration was committed before the R4 run; the ML-B training and evaluation scripts were committed afterwards (a38949c), tied to the pre-registration by its SHA-256 in stage1_summary_v2p.json and by the assertion in the evaluation script. ML-B1 (TransitCNN + 8 TRAIN-standardized BLS features, R3-val selected seed 303) and ML-B0 (L2 LogisticRegression on 8 BLS features only, selected seed 42) trained on R3 train/val (no R3-test/R4) and evaluated once on R4 (N=478): matched-5% FAR (protocol_round, B2 N=539) recovered ML-B1 163/478 (34.10%), ML-B0 171/478 (35.77%), vs frozen BLS 173/478, TLS 162/478, ML-A v2 44/478 (raw Top-1: ML-B1 248, ML-B0 265). Matched-5% contrasts: ML-B1 vs ML-A v2 +24.90 pp (McNemar p=2.417e-29); ML-B1 vs BLS -2.09 pp (p=0.2529); ML-B1 vs ML-B0 -1.67 pp (p=0.3891).",
+      "date_utc": "2026-11-29T20:47:35Z",
+      "date_type": "file_mtime",
+      "date_source": "reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv file mtime=2026-11-29T20:47:35Z; prereg commit d4efd88956a73a5dd67f494494a16ceb481b9bfc (2026-11-30T00:43:46+05:30); r4_eval_run_metadata_v2p.json eval_utc=2026-11-29T20:36:58.554799+00:00",
+      "impact_on_confirmatory_results": "Labeled EXPLORATORY (post hoc ablation); primary Phase R4 confirmatory outcomes (F-H1..F-H8) and frozen artifacts/ml_a/* unchanged.",
       "disclosed_in_readme": "Y"
     }
   ],
@@ -19076,7 +19098,7 @@ window.VIZ_DATA = {
       "category": "exploratory_analysis",
       "location": "protocols/R4_Protocol.md:L109; protocols/exploratory/ML_B_Preregistration_v2p.md; scripts/train_ml_b_v2p.py; scripts/r4_evaluation/evaluate_ml_b_r4_v2p.py; reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv",
       "verbatim_quote": "- Architecture: Dual-branch 1D convolutional neural network (Global View: 201 bins; Local View: 61 bins).",
-      "what_was_implemented": "Exploratory post hoc ML-B ablation pre-registered in protocols/exploratory/ML_B_Preregistration_v2p.md (commit d4efd88, sha256 04a4f226a4ce...) prior to R4 access. ML-B1 (TransitCNN + 8 TRAIN-standardized BLS features, R3-val selected seed 303) and ML-B0 (L2 LogisticRegression on 8 BLS features only, selected seed 42) trained on R3 train/val (no R3-test/R4) and evaluated once on R4 (N=478): matched-5% FAR (protocol_round, B2 N=539) recovered ML-B1 163/478 (34.10%), ML-B0 171/478 (35.77%), vs frozen BLS 173/478, TLS 162/478, ML-A v2 44/478 (raw Top-1: ML-B1 248, ML-B0 265). Matched-5% contrasts: ML-B1 vs ML-A v2 +24.90 pp (McNemar p=2.417e-29); ML-B1 vs BLS -2.09 pp (p=0.2529); ML-B1 vs ML-B0 -1.67 pp (p=0.3891).",
+      "what_was_implemented": "Exploratory post hoc ML-B ablation pre-registered in protocols/exploratory/ML_B_Preregistration_v2p.md (commit d4efd88, sha256 04a4f226a4ce...) prior to R4 access. Only the pre-registration was committed before the R4 run; the ML-B training and evaluation scripts were committed afterwards (a38949c), tied to the pre-registration by its SHA-256 in stage1_summary_v2p.json and by the assertion in the evaluation script. ML-B1 (TransitCNN + 8 TRAIN-standardized BLS features, R3-val selected seed 303) and ML-B0 (L2 LogisticRegression on 8 BLS features only, selected seed 42) trained on R3 train/val (no R3-test/R4) and evaluated once on R4 (N=478): matched-5% FAR (protocol_round, B2 N=539) recovered ML-B1 163/478 (34.10%), ML-B0 171/478 (35.77%), vs frozen BLS 173/478, TLS 162/478, ML-A v2 44/478 (raw Top-1: ML-B1 248, ML-B0 265). Matched-5% contrasts: ML-B1 vs ML-A v2 +24.90 pp (McNemar p=2.417e-29); ML-B1 vs BLS -2.09 pp (p=0.2529); ML-B1 vs ML-B0 -1.67 pp (p=0.3891).",
       "date_utc": "2026-11-29T20:47:35Z",
       "date_type": "file_mtime",
       "date_source": "reports/paper_inputs/tables_v2/ml_b_r4_matched_far_v2p.csv file mtime=2026-11-29T20:47:35Z; prereg commit d4efd88956a73a5dd67f494494a16ceb481b9bfc (2026-11-30T00:43:46+05:30); r4_eval_run_metadata_v2p.json eval_utc=2026-11-29T20:36:58.554799+00:00",
