@@ -3,7 +3,7 @@ viz/tests/test_viz_data.py
 =========================
 Asserts exact equality between viz/data.js (`window.VIZ_DATA`) and the
 git-tracked source ledgers, verifies zero external URLs or local absolute paths
-across viz/ HTML/CSS/JS assets, and checks all 12 views' provenance & limitations.
+across viz/ HTML/CSS/JS assets, and checks all 14 views' provenance & limitations.
 """
 
 import csv
@@ -84,14 +84,11 @@ def test_other_key_tables_exact_equality():
         "detrending_detector_contrasts_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_detector_contrasts_v2o.csv",
         "detrending_t14_bins_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_t14_bins_v2o.csv",
         "detrending_control_far_v2o": "reports/r4_evaluation/exploratory_detrending/r4_detrending_control_far_v2o.csv",
-        "deviation_ledger_v2o": "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv",
     }
     for key, rel in mapping.items():
         with open(REPO_ROOT / rel, encoding="utf-8") as f:
             disk_rows = list(csv.DictReader(f))
         assert data[key] == disk_rows, f"Mismatch for {key} vs {rel}"
-    assert len(data["deviation_ledger_v2o"]) == 22
-    assert any(r["id"] == "DEV-24" for r in data["deviation_ledger_v2o"])
 
 
 def test_ml_b_v2p_and_ledger_v2q():

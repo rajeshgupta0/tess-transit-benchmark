@@ -108,7 +108,7 @@
   }
 
   // =========================================================================
-  // VIEWS V1 - V12
+  // VIEWS V1 - V14
   // =========================================================================
   const VIEWS = [
     {
@@ -994,7 +994,6 @@
         "reports/r4_evaluation/exploratory_detrending/r4_detrending_sweep_raw_v2o.csv",
         "reports/r4_evaluation/exploratory_detrending/r4_detrending_detector_contrasts_v2o.csv",
         "reports/r4_evaluation/exploratory_detrending/r4_detrending_baseline_parity_v2o.csv",
-        "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2o.csv",
       ],
       caption: () => {
         const w05u = D.detrending_sweep_recovery_v2o.filter((r) => r.setting === "W05_unmasked" && Number(r.target_far) === 0.05);

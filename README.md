@@ -106,6 +106,7 @@ transit-benchmark/
 │   ├── m3_candidate_aligned_v1/ # Historical ML-A v1 checkpoint (sealed read-only)
 │   └── weights-9bb8d30a/      # Historic R3 weights
 ├── tests/                     # Automated verification and regression test suite (41 tests; plus 8 tests in viz/tests/)
+├── viz/                       # Zero-network presentation dashboard (14 views: V1-V14)
 ├── LICENSE                    # MIT License
 └── CITATION.cff               # Citation metadata
 ```
