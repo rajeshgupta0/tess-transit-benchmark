@@ -357,3 +357,167 @@ changed_line_numbers=[3, 152, 169, 185, 201, 225, 235, 246, 259, 274, 287, 300, 
 OVERALL RESULT: ALL GATES PASSED
 =========================================================================
 ```
+---
+
+## 6. Prompt 13-FINAL Close-Out Audit (Steps 1-11) — PASS
+
+### Step 1: Report Export vs Working-Tree SHA Match
+- Under `core.autocrlf=true`, `git checkout` materializes LF blobs as CRLF on disk, whereas writing with `newline="\n"` (LF) keeps working-tree `sha256sum` identical to `git cat-file -p HEAD:reports/audit/pre_push_verification_v2q.md | sha256sum`. Below is the base `d80b6c5` LF check before appending Section 6; the post-commit `HEAD` match is verified after committing Section 6.
+```text
+core.autocrlf=true
+100644 5e3692b74bc62aba302136a3b5ba1c19be7b9ad3 0	reports/audit/pre_push_verification_v2q.md
+git_cat_file_d80b6c5_sha256=089d220e051563448664c466fa814fbacd9f209cabf831123975591f6f5b4098
+wt_sha256_before_append=089d220e051563448664c466fa814fbacd9f209cabf831123975591f6f5b4098
+```
+
+### Step 2: Commit-Count Reconciliation (`31` / `61` / `58`)
+- Prior counts (`31` on `release/clean-v2g` at `2c1e4c7`, plus earlier `--all` counts `58`/`61` from prior branch states) grew sequentially as recent close-out commits (`135477c`, `2c1e4c7`, `d77467f`, `d80b6c5`, plus the Section 6 commit) landed across the 5 local branches (`git rev-list --count --all` counts unique commits across all refs, whereas `git rev-list --count HEAD` counts only the current branch history). Live counts measured directly from git on `d80b6c5`:
+```text
+HEAD=d80b6c5
+git rev-list --count HEAD: 33
+git rev-list --count master..HEAD: 30
+git rev-list --count --all: 63
+git log --oneline | wc -l: 33
+git log --oneline --all | wc -l: 63
+at 135477c^ (2f76d22): branch_count=29 master..c=26
+at 135477c (135477c): branch_count=30 master..c=27
+at 2c1e4c7 (2c1e4c7): branch_count=31 master..c=28
+at d77467f (d77467f): branch_count=32 master..c=29
+at HEAD (d80b6c5): branch_count=33 master..c=30
+branch draft/manuscript-unaudited   -> 6
+branch master                       -> 3
+branch paper/final-claims           -> 33
+branch release/clean-v2g            -> 33
+branch release/paper-v2d            -> 18
+     63 rajeshgupta070799@gmail.com | rajeshgupta070799@gmail.com
+```
+
+### Step 3: Consistent Line-Count Method & CRLF Counts (`command_log.md`)
+Each original/sanitized pair preserves exact original line endings (`r3_phase_b` uses CRLF in both original and sanitized; `r3_phase_a` and `independent_r2_audit` use pure LF in both) and has identical GNU `wc -l` (`\n`) counts before and after sanitization. For `r3_phase_b`, Python `str.splitlines()` counts `7467` vs `wc -l` `7465` identically in both original and sanitized copies due to two embedded non-`\n` control breaks (`\x0b` and `\x0c`).
+```text
+reports/r3_phase_b/command_log.md: bytes=606069 lines_splitlines=7467 wc_l_newlines=7465 crlf_count=7465 lf_only=0 trailing_nl=True
+reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md: bytes=591803 lines_splitlines=7467 wc_l_newlines=7465 crlf_count=7465 lf_only=0 trailing_nl=True
+reports/r3_phase_a/command_log.md: bytes=50524 lines_splitlines=811 wc_l_newlines=811 crlf_count=0 lf_only=811 trailing_nl=True
+reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md: bytes=48054 lines_splitlines=811 wc_l_newlines=811 crlf_count=0 lf_only=811 trailing_nl=True
+reports/independent_r2_audit/command_log.md: bytes=58156 lines_splitlines=956 wc_l_newlines=956 crlf_count=0 lf_only=956 trailing_nl=True
+reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md: bytes=55976 lines_splitlines=956 wc_l_newlines=956 crlf_count=0 lf_only=956 trailing_nl=True
+
+--- GNU wc -l -c ---
+   7465  606069 reports/r3_phase_b/command_log.md
+   7465  591803 reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md
+    811   50524 reports/r3_phase_a/command_log.md
+    811   48054 reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md
+    956   58156 reports/independent_r2_audit/command_log.md
+    956   55976 reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md
+  18464 1410582 total
+```
+
+### Step 4: Manifest, `viz_offline_v2q.zip`, `CITATION.cff`, & README SHA Currency
+- `zenodo_bundle_manifest_v2p.csv` regenerated (`sha256=aa1c80ba65e918bac5ab5e2a7c458247034b0419af0af8fdc4a35986c3a4a224`, `rows=4471`): stale=`0`, missing=`0`, unlisted_zips=`0`, `sanitized` counts=`{'EXCLUDE_RAW_FITS:not_bundled': 2706, 'EXCLUDE_ZIP_DUPLICATE:not_bundled': 22, 'TIER_1:no': 804, 'TIER_1:yes': 3, 'TIER_2:no': 936}`.
+- `viz_offline_v2q.zip`: `sha256=4e56211db818431c26225494c81fa97c5faa70cc63745811186cbfde96fd9463` (`112743` bytes).
+- `CITATION.cff`: `sha256_tokens=0`, `local_path_or_user_hits=0`.
+```text
+reports/r3_phase_b/command_log.md: in_README=True sha256=e74a50901d225a9fe97d90e92bf179dc7d8e116441b2aaf6dd79779a9d2e7095
+reports/zenodo_staging_v2p/reports/r3_phase_b/command_log.md: in_README=True sha256=db2a8060a3e06c961fdcabebb64dc50250c0a2b6a33fc4b6486236d3559c4678
+reports/r3_phase_a/command_log.md: in_README=True sha256=d4c482441cc02a27cbfeadf9d1d79f6eea40c47bf6159c7cebeda89c80c2c43a
+reports/zenodo_staging_v2p/reports/r3_phase_a/command_log.md: in_README=True sha256=4fbb9b49cdb53c136607f864cac801c06f85cad7119c06dc724836ca3590ffb8
+reports/independent_r2_audit/command_log.md: in_README=True sha256=692d85e9f3502ffac5275ae5d359317bc6dc8714629eeb995f34ec4f92d167a1
+reports/zenodo_staging_v2p/reports/independent_r2_audit/command_log.md: in_README=True sha256=c31cbada1777dcd9fa5945df188b52954f1e35e4dde1e7c53fc52c6435539f80
+viz_offline_v2q.zip: in_manifest_match=True sha256=4e56211db818431c26225494c81fa97c5faa70cc63745811186cbfde96fd9463
+```
+
+### Step 5: Working-Tree Status Breakdown & Tracked Exclusions
+```text
+status_total_lines=196
+grouped_by_code_and_top_dir={'??:<root>': 15, '??:independent_review_R2_export': 1, '??:reports': 126, '??:results': 1, '??:scripts': 51, '??:submission': 1, 'M:reports': 1}
+modified_M_files=['reports/audit/pre_push_verification_v2q.md']
+tracked_scratch=[]
+tracked_docs=[]
+tracked_fits=[]
+tracked_zip=[]
+```
+
+### Item 6: `docs/` Audit & Untracking Decision
+- Grepped tracked and untracked files across `tests/`, `scripts/`, CSV ledgers, `README.md`, `CITATION.cff`, and provenance/hash tables: **0 references** to any `docs/` file exist in `tests/`, `scripts/`, CSV ledgers, `README.md`, `CITATION.cff`, or provenance/hash tables (only historical untracked `reports/independent_r2_audit/` and `reports/r3_phase_a/` logs/audits mention `docs/*.md`).
+- Executed `git rm -r --cached docs/`, added `docs/` and `docs/**` to `.gitignore`, and kept all `5` formerly tracked files plus `1` preexisting untracked doc (`6` files total) intact on disk (`['docs/.gitkeep', 'docs/DETRENDING_METHOD_AUDIT.md', 'docs/FINAL_MANUSCRIPT_EVIDENCE_MASTER.md', 'docs/PILOT_RUNBOOK.md', 'docs/R2_IMPLEMENTATION_AUDIT.md', 'docs/R2_SCIENTIFIC_PROTOCOL.md']`).
+
+### Item 7: Script Local-Path Audit (`generate_draft_paper_inputs_v2.py` vs `r4_evaluate_detectors.py`)
+- **`scripts/r4_evaluate_detectors.py`** (`sha256=6e86d84fcfad297b0be261562d47a603d392bb9982798c84db101a4f141c9261`): **HASHED** in `reports/paper_inputs/tables_v2/provenance_hashes_v2.csv`, `provenance_hashes_v2c.csv`, `provenance_hashes_v2d.csv`, and `draft_paper_inputs_v2{d,f,g}.md` -> **left unchanged** (`1` historical `C:/ByteRanger/...` comment retained to preserve hash).
+- **`scripts/paper_inputs/generate_draft_paper_inputs_v2.py`**: SHA-256 not present in any provenance/hash table or test -> sanitized all local path strings (`c:\ByteRanger\...` and `file:///c:/ByteRanger/...`) to `<WORKDIR>` / repo-relative paths; new `sha256=3c0595713a61313453295bd65bcf2c240cc8ccf3238b29f510b34a039924dd1a`, remaining local-path matches=`0`.
+
+### Item 8: `README.md` Known Deviations Item 8
+```markdown
+8. **Sealed Protocol Headers:** Sealed protocol headers (`protocols/*`, including `protocols/archive_v*`) contain a local `"Workspace:"` path and are left unchanged to preserve the sealed SHA-256s.
+```
+
+### Item 9: Git Email History Policy
+- Kept all historical and release commits unmodified (no history rewrite).
+
+### Item 10: Verification Suites & Fresh `--no-hardlinks` Clone Check (on clean `d80b6c5`, prior to final Section 6 commit)
+```text
+--- pytest -q tests (exit=0) ---
+.........................................                                [100%]
+41 passed in 244.90s (0:04:04)
+
+--- pytest -q viz/tests (exit=0) ---
+........                                                                 [100%]
+8 passed in 1.11s
+
+--- verify_paper_inputs_v2l.py (exit=0) ---
+=========================================================================
+      EXOAI-TESS PAPER INPUTS VERSION 2l VERIFICATION AUDIT
+=========================================================================
+
+[PASS] Gate 1: Git Staged Diff
+       computed=0 bytes | expected=0 bytes | tol=0 bytes
+
+[PASS] Gate 2: Sealed Protocol Hashes
+       computed=5/5 match (mismatches=[]) | expected=5/5 | tol=0
+
+[PASS] Gate 3: Sample Size & Raw Top-1
+       computed: N=478, M=160, Raw BLS/TLS/ML-A=261/232/191 | expected: N=478, M=160, 261/232/191 | tol=0
+
+[PASS] Gate 4A: Matched-5% (protocol_round) Recovery
+       computed table=173/162/44, direct=173/162/44 | expected=173/162/44 | tol=0
+
+[PASS] Gate 4B: Nominal Frozen Operating Point Gated Recovery
+       computed BLS/TLS/ML-A=173/188/0 | expected=173/188/0 | tol=0
+
+[PASS] Gate 5: R4 Re-ranking vs Frontend
+       computed frontend=262, cnn=191, promo=23, demo=94, net=-71 | expected=262/191/23/94/-71 | tol=0
+
+[PASS] Gate 6: F-D1 Descriptive Domain Drift (No p-values)
+       computed protocol_round delta_tau={'BLS': 0.320882, 'TLS': 1.11589, 'ML-A v2': 0.1007}, max_err=1.39e-17, has_p_col=False | expected: no p-values, max_err < 1e-9
+
+[PASS] Gate 7: Quantile Rule Delta (protocol_round vs v2h_floor)
+       computed: BLS 173 vs 165 (diff=8, 1.67 pp), TLS 162 vs 162 (diff=0, 0.00 pp), ML-A 44 vs 43 (diff=1, 0.21 pp) | expected: 8(1.67pp), 0(0pp), 1(0.21pp) | tol=0 inj, 0.01 pp
+
+[PASS] Gate 8: Pairwise Logit, Firth PLR, Holm Family
+       computed: conv=True, firth_min_p=1.077e-05, holm_n=27, events=217/201/208/194/301 | expected: True, >0, 27, 217/201/208/194/301 | tol=0
+
+[PASS] Gate 9: Documentation & Lock Sync
+       computed: pythonpath_dot=True, sec7_lim=True, sec8_dev=True, lock_wotan==2.0=True | expected: all True | tol=exact
+
+[PASS] Gate 10: v2l Source Provenance Audit
+       computed: 364/364 refs match SHA-256, errors=0 ([]) | expected: errors=0 | tol=0
+
+-------------------------------------------------------------------------
+OVERALL RESULT: ALL GATES PASSED
+=========================================================================
+
+--- Fresh git clone --no-hardlinks seal check ---
+clone_head=d80b6c58b794aa73b816a03055ed25224404d1fa target_cdc0463=cdc046322eeba260c09403cc15439eef70873960
+seal protocols/R4_Protocol.md: 1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467 [MATCH]
+seal protocols/Metrics_Definitions.md: 62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c [MATCH]
+seal protocols/Statistical_Analysis_Plan.md: 61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23 [MATCH]
+seal artifacts/ml_a/weights-v2-selected/artifact.bin: 2fca85a584166d47e0e91a8b084a4080f00870ce6e792ed1b555adf99b0f12d2 [MATCH]
+seal artifacts/ml_a/m3_candidate_aligned_v1/artifact.bin: efd76a355b00054a9c1393b9d03e0bbbfaa6ae617731d58dbb06c673b600290c [MATCH]
+seal_summary=5/5 MATCH
+```
+
+### Item 11: Exact Push & Archive Tag Commands (DO NOT RUN)
+```bash
+git tag -a protocol-v2.3.0-archived cdc046322eeba260c09403cc15439eef70873960 -m "Protocol v2.3.0 sealed state; seal time per protocols/Protocol_Hash.txt:L6 (**Freeze Date:** 2026-11-12T18:45:00+05:30); archived post hoc"
+git push origin release/clean-v2g:main
+git push origin protocol-v2.3.0-archived
+```
