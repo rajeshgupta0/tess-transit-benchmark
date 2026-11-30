@@ -65,4 +65,4 @@ pytest -q viz/tests/test_viz_data.py
 | `protocols/R4_Protocol.md` | `1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467` | `1dc2caae8031` |
 | `protocols/Metrics_Definitions.md` | `62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c` | `62a8dc4eb3f7` |
 | `protocols/Statistical_Analysis_Plan.md` | `61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23` | `61ad844505cd` |
-| `README.md` | `57017bb6e390bbed18e7e1ad774f60ef1c9d8d6002fb98923056d86a236e4fc8` | `57017bb6e390` |
+| `README.md` | `1e07170c52ea260e580ca6e541423d5b5e75e6d28af55fc6cc895fec68bc7052` | `1e07170c52ea` |

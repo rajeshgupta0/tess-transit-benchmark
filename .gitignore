@@ -45,3 +45,7 @@ reports/ml_a_phase_p3_sector15_raw_metadata.csv
 !artifacts/ml_a/**/artifact.bin
 !artifacts/ml_a/**/meta.json
 !artifacts/ml_a/**/training_history.json
+
+# Historical unaudited R2 docs (untracked on disk; excluded from git)
+docs/
+docs/**

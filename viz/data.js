@@ -2,7 +2,7 @@
 window.VIZ_DATA = {
   "metadata": {
     "title": "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves",
-    "generated_at_utc": "2026-11-30T20:50:16Z",
+    "generated_at_utc": "2026-11-30T21:01:48Z",
     "source_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e",
       "reports/r4_evaluation/r4_detector_comparison.csv": "d5abe3b2f08db17657ad25a7a827593851f82dc338730015aecbc89f2fdf67f2",
@@ -44,7 +44,7 @@ window.VIZ_DATA = {
       "protocols/R4_Protocol.md": "1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23",
-      "README.md": "57017bb6e390bbed18e7e1ad774f60ef1c9d8d6002fb98923056d86a236e4fc8"
+      "README.md": "1e07170c52ea260e580ca6e541423d5b5e75e6d28af55fc6cc895fec68bc7052"
     },
     "source_short_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259dd",
@@ -87,7 +87,7 @@ window.VIZ_DATA = {
       "protocols/R4_Protocol.md": "1dc2caae8031",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f7",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd",
-      "README.md": "57017bb6e390"
+      "README.md": "1e07170c52ea"
     }
   },
   "limitations": [

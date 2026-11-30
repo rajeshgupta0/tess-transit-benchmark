@@ -112,15 +112,15 @@ def build_draft_v2():
     parts.append("# EXOAI-TESS Benchmark — Canonical Paper Inputs Package (Version 2)\n")
     parts.append(f"**Document Version:** 2.0.0 (Hardened Canonical Extraction)  \n"
                  f"**Extraction Date:** {now_str}  \n"
-                 f"**Benchmark Workspace:** `c:\\ByteRanger\\Codes\\WorkSpace\\transit-benchmark`  \n"
+                 f"**Benchmark Workspace:** `<WORKDIR>`  \n"
                  f"**Git HEAD Commit:** `f80f121e42a9ba9ad74e99a8cb7199c0892976d9` (Clean tree verification)  \n"
                  f"**Governance Protocol:** Read-Only Audit Pass; Append-Only Log; Zero Stage/Commit/Push (`git diff --cached` = 0 bytes)  \n"
-                 f"**Associated Changelog:** [CHANGELOG.md](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/CHANGELOG.md)\n")
+                 f"**Associated Changelog:** [CHANGELOG.md](reports/paper_inputs/CHANGELOG.md)\n")
     parts.append("---\n")
 
     parts.append("## 0. Provenance and integrity\n")
     parts.append("### 0.1 Repository & Execution Context\n"
-                 "- **Workspace Path:** `c:\\ByteRanger\\Codes\\WorkSpace\\transit-benchmark`\n"
+                 "- **Workspace Path:** `<WORKDIR>`\n"
                  "- **Git Commit Hash:** `f80f121e42a9ba9ad74e99a8cb7199c0892976d9`\n"
                  "- **Execution Date:** 2026-11-15\n"
                  "- **Command Log State:** Latest command before pass: **Command 368**; Current command logged: **Command 369** in `reports/r3_phase_b/command_log.md`.\n"
@@ -302,13 +302,13 @@ def build_draft_v2():
 
     parts.append("## 9. Figures index summary\n"
                  "All publication-quality figures are generated at 300 dpi with companion CSVs under `reports/paper_inputs/figures_v2/`:\n"
-                 "1. **Figure 1:** [fig1_sensitivity_vs_far.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig1_sensitivity_vs_far.png) — Sensitivity vs. Empirical False Alarm Rate (with bootstrap CI bands).\n"
-                 "2. **Figure 2:** [fig2_candidate_attrition_waterfall.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig2_candidate_attrition_waterfall.png) — Candidate Attrition Waterfall on R4 Confirmatory Injections.\n"
-                 "3. **Figure 3:** [fig3_promotion_demotion.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig3_promotion_demotion.png) — ML-A TransitCNN Candidate Promotion and Demotion Dynamics.\n"
-                 "4. **Figure 4:** [fig4_score_distributions_v2.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig4_score_distributions_v2.png) — Cross-Cohort Score Distributions and Threshold Mismatch.\n"
-                 "5. **Figure 5:** [fig5_recovery_vs_snr_period.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig5_recovery_vs_snr_period.png) — Strict Top-1 Recovery vs. Injected SNR and Orbital Period.\n"
-                 "6. **Figure 6:** [fig6_detector_partitions.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig6_detector_partitions.png) — Three-Detector Overlap and Complementarity Partitions (Raw vs. Gated).\n"
-                 "7. **Figure 7:** [fig7_detrending_b1.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig7_detrending_b1.png) — Detrending Window Attenuation (Alpha) and Recovery Trade-offs.\n")
+                 "1. **Figure 1:** [fig1_sensitivity_vs_far.png](reports/paper_inputs/figures_v2/fig1_sensitivity_vs_far.png) — Sensitivity vs. Empirical False Alarm Rate (with bootstrap CI bands).\n"
+                 "2. **Figure 2:** [fig2_candidate_attrition_waterfall.png](reports/paper_inputs/figures_v2/fig2_candidate_attrition_waterfall.png) — Candidate Attrition Waterfall on R4 Confirmatory Injections.\n"
+                 "3. **Figure 3:** [fig3_promotion_demotion.png](reports/paper_inputs/figures_v2/fig3_promotion_demotion.png) — ML-A TransitCNN Candidate Promotion and Demotion Dynamics.\n"
+                 "4. **Figure 4:** [fig4_score_distributions_v2.png](reports/paper_inputs/figures_v2/fig4_score_distributions_v2.png) — Cross-Cohort Score Distributions and Threshold Mismatch.\n"
+                 "5. **Figure 5:** [fig5_recovery_vs_snr_period.png](reports/paper_inputs/figures_v2/fig5_recovery_vs_snr_period.png) — Strict Top-1 Recovery vs. Injected SNR and Orbital Period.\n"
+                 "6. **Figure 6:** [fig6_detector_partitions.png](reports/paper_inputs/figures_v2/fig6_detector_partitions.png) — Three-Detector Overlap and Complementarity Partitions (Raw vs. Gated).\n"
+                 "7. **Figure 7:** [fig7_detrending_b1.png](reports/paper_inputs/figures_v2/fig7_detrending_b1.png) — Detrending Window Attenuation (Alpha) and Recovery Trade-offs.\n")
 
     parts.append("## 10. Runtime and environment\n"
                  "- **CPU:** Intel Core i7-12650H (10 cores, 16 threads, up to 4.7 GHz)\n"
