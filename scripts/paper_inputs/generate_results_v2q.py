@@ -67,6 +67,10 @@ def main() -> None:
         fieldnames = list(reader.fieldnames or [])
         rows = [r for r in reader if r["id"] != "DEV-25"]
 
+    for r in rows:
+        if r["id"] == "DEV-24":
+            r["disclosed_in_readme"] = "Y"
+
     what_impl = (
         f"Exploratory post hoc ML-B ablation pre-registered in protocols/exploratory/ML_B_Preregistration_v2p.md "
         f"(commit {meta['prereg_commit'][:7]}, sha256 {meta['prereg_sha256'][:12]}...) prior to R4 access. "

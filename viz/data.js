@@ -2,7 +2,7 @@
 window.VIZ_DATA = {
   "metadata": {
     "title": "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate Re-ranker on TESS Light Curves",
-    "generated_at_utc": "2026-11-29T20:57:02Z",
+    "generated_at_utc": "2026-11-30T05:43:50Z",
     "source_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259ddd5dcb671c6f18786c4fd3f3dff2da4c85390a56aa6e1dff57c2e",
       "reports/r4_evaluation/r4_detector_comparison.csv": "d5abe3b2f08db17657ad25a7a827593851f82dc338730015aecbc89f2fdf67f2",
@@ -42,11 +42,11 @@ window.VIZ_DATA = {
       "reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv": "24809808c2017d6202e49227141bb3dae38b9dd8a1ed6d4ed2f914da47414ab0",
       "reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv": "0a5adbaaa8505210038f7af480057e777f657249579f4f2af9f0f74426604991",
       "reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv": "bf6690779f1f93121cfa21465e824929c4aac2ddff64f73330d92eedb37b7d1d",
-      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "94a22ec18c64369e400a30dae64d7d262f86ae03ced592c027135f401cb8bb28",
+      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "635ba9ba004f7b5c300c23f4c02ab378b94aecced50a9b54bb3dc2a0908b8c2f",
       "protocols/R4_Protocol.md": "1dc2caae803156ede3d938539f3d8f0316c2afc849f4b7640bedbb38c2da4467",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f730ee45571c06db7c1bfe28996f06f882a11a3eb387076cbde79c",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd416452902432f5fd0d19ef5d3ff90167c3c5d679424a2beeae23",
-      "README.md": "fa3c2ef632aceda2017c4eebded5ed83b279691c66b7bcac594bf23587408f63"
+      "README.md": "75d8e9211b5f3e9c3ceb463b55105a69394af546da1a1070e94e3e806aefa522"
     },
     "source_short_hashes": {
       "reports/r4_evaluation/r4_unified_injection_eval.csv": "95f9cbf259dd",
@@ -87,11 +87,11 @@ window.VIZ_DATA = {
       "reports/paper_inputs/tables_v2/ml_b_reranking_vs_frontend_v2p.csv": "24809808c201",
       "reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv": "0a5adbaaa850",
       "reports/paper_inputs/tables_v2/ml_b_r4_control_far_v2p.csv": "bf6690779f1f",
-      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "94a22ec18c64",
+      "reports/paper_inputs/tables_v2/protocol_deviation_ledger_v2q.csv": "635ba9ba004f",
       "protocols/R4_Protocol.md": "1dc2caae8031",
       "protocols/Metrics_Definitions.md": "62a8dc4eb3f7",
       "protocols/Statistical_Analysis_Plan.md": "61ad844505cd",
-      "README.md": "fa3c2ef632ac"
+      "README.md": "75d8e9211b5f"
     }
   },
   "limitations": [
@@ -99,7 +99,7 @@ window.VIZ_DATA = {
     "2. **Control Cohort Exclusions (TOI-Only):** Quiet control target acquisition excluded only known TESS Objects of Interest (TOIs), without cross-matching against broader non-TOI catalogs (e.g., SIMBAD, ground-based eclipsing binaries, or general variable star catalogs). Residual low-amplitude astrophysical variability may exist in control cohorts.",
     "3. **Limb Darkening Mismatch:** Synthetic transit injections were synthesized with quadratic limb-darkening parameters $(u_1 = 0.40, u_2 = 0.25)$ using `batman` across both cohorts \u2014 Sector 14 R3 (`configs/pilot/pilot_r2.yaml:L26`, `configs/pilot/pilot_real.yaml:L26`, `pilot_out/R3/r3_injection_grid.csv`, `pilot_out/R3/validation_injection_grid.csv`) and Sector 16 R4 (`configs/r4/r4_injection.yaml:L33`, `reports/r4_injection/r4_accepted_injections.csv`) \u2014 whereas the default TLS detector (`src/tb/detectors/tls.py`, `transitleastsquares.tls_constants.DEFAULT_U`) evaluated quadratic stellar templates with solar limb darkening $(u_1 = 0.4804, u_2 = 0.1867)$.",
     "4. **Control False Alarms:** Both BLS and TLS yielded 4 false alarms each on the 80 un-injected R4 evaluation controls at nominal FAR 0.05 (empirical FAR 5.0%, Clopper-Pearson 95% CI $[1.38\\%, 12.31\\%]$). These false alarms occurred across 5 TICs (`199667467`, `274280254`, `325901255`, `343661464`, `455693517`; see `reports/paper_inputs/tables_v2/r4_eval_control_fa_tics_v2m.csv`), with light-curve flux RMS spanning $2,077.4$ to $94,501.3$ ppm; specific instrumental or astrophysical causes were not inspected.",
-    "5. **No BLS Power/Rank Feature Input to ML-A (Exploratory ML-B Ablation Performed Post Hoc):** The confirmatory ML-A v2 TransitCNN receives only normalized phase-folded flux representations (global and local views) without access to the frontend BLS periodogram power, SDE, transit depth, or proposal rank (observed R4 raw Top-1: 23 promotions, 94 demotions vs BLS frontend). An exploratory post hoc ablation (`ML_B_Preregistration_v2p.md`, `DEV-25`) fusing 8 `TRAIN`-standardized BLS scalar features with TransitCNN (`ML-B1`, R3-val selected seed `303`) raised matched-5% FAR R4 recovery from `ML-A v2` `44/478` (`9.21%`) to `163/478` (`34.10%`, McNemar `p=2.42e-29`), whereas the features-only linear control (`ML-B0`, seed `42`) reached `171/478` (`35.77%`) vs `BLS` `173/478` (`36.19%`; `ML-B1` vs `BLS`: `-2.09` pp, `p=0.2529`; `ML-B1` vs `ML-B0`: `-1.67` pp, `p=0.3891`)."
+    "5. **No BLS Power/Rank Feature Input to ML-A (Exploratory ML-B Ablation Performed Post Hoc):** The confirmatory ML-A v2 TransitCNN receives only normalized phase-folded flux representations (global and local views) without access to the frontend BLS periodogram power, SDE, transit depth, or proposal rank (observed R4 raw Top-1: 23 promotions, 94 demotions vs BLS frontend). An exploratory post hoc ablation (`ML_B_Preregistration_v2p.md`, `DEV-25` \u2014 **post hoc design** finalized after ML-A v2's confirmatory R4 results were known) fusing 8 `TRAIN`-standardized BLS scalar features with TransitCNN (`ML-B1`, R3-val selected seed `303`) raised matched-5% FAR R4 recovery from `ML-A v2` `44/478` (`9.21%`) to `163/478` (`34.10%`, McNemar `p=2.42e-29`), whereas the features-only linear control (`ML-B0`, seed `42`) reached `171/478` (`35.77%`) vs `BLS` `173/478` (`36.19%`; `ML-B1` vs `BLS`: `-2.09` pp, `p=0.2529`; `ML-B1` vs `ML-B0`: `-1.67` pp, `p=0.3891`). Under raw Top-1 re-ranking vs the 4-duration BLS frontend (`262/478`), `ML-B1` achieved `248/478` with `14` promotions and `28` demotions (`net=-14`, `-2.93` pp, exact McNemar `p=0.0436`, uncorrected). In `reports/paper_inputs/tables_v2/ml_b_per_seed_variability_v2p.csv`, `ML-B0` is a deterministic L2 logistic regression, so its 5 seeds are identical (`141/238` R3 val, `265/478` R4 raw Top-1, `171/478` R4 matched-5%) and carry no variance information."
   ],
   "glossary": [
     {
@@ -19069,7 +19069,7 @@ window.VIZ_DATA = {
       "date_type": "file_mtime",
       "date_source": "reports/r4_evaluation/exploratory_detrending/v2o_cache_manifest.csv file mtime=2026-11-29T08:53:55Z",
       "impact_on_confirmatory_results": "Labeled EXPLORATORY, post hoc, and oracle-masked at W=0.5/1.0 d; primary R4 confirmatory outcomes unchanged.",
-      "disclosed_in_readme": "N"
+      "disclosed_in_readme": "Y"
     },
     {
       "id": "DEV-25",

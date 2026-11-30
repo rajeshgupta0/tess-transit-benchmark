@@ -1255,11 +1255,13 @@
             <tbody>${contrastHtml}</tbody>
           </table></div>
           <h3>Raw Top-1 Re-Ranking vs 4-Duration BLS Frontend (Strict &le;1%)</h3>
+          <p class="view-caption">Post hoc design finalized after ML-A v2's confirmatory R4 results were known. ML-B1 raw Top-1 vs frontend: 14 promotions / 28 demotions (net -14, p=0.0436 uncorrected).</p>
           <div class="table-wrap"><table class="data-table">
             <thead><tr><th>Re-ranker</th><th>Frontend Top-1</th><th>Re-ranker Top-1</th><th>Promotions / Demotions</th><th>Paired Delta (95% CI)</th><th>McNemar p</th></tr></thead>
             <tbody>${rerankHtml}</tbody>
           </table></div>
           <h3>Exploratory 5-Seed Variability Log (R3 Val Selection &amp; R4 Exploratory Evaluation)</h3>
+          <p class="view-caption">Note: ML-B0 is a deterministic L2 logistic regression, so its 5 seeds are identical and carry no variance information.</p>
           <div class="table-wrap"><table class="data-table">
             <thead><tr><th>Model</th><th>Seed</th><th>R3 Val Strict &le;1%</th><th>R3 Val AUC</th><th>B2 Cal 5% Tau (Eval FAR)</th><th>R4 Raw Top-1</th><th>R4 Matched 5%</th></tr></thead>
             <tbody>${seedHtml}</tbody>

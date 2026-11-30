@@ -52,6 +52,8 @@ def main() -> None:
         rid = r["id"]
         if rid in reclassify:
             r["category"] = reclassify[rid]
+        if rid == "DEV-24":
+            r["disclosed_in_readme"] = "Y"
         if rid == "DEV-01":
             r["date_source"] = (
                 'artifacts/ml_a/weights-v2-selected/meta.json "created_utc": "2026-11-12T11:38:01.217557+00:00"; '

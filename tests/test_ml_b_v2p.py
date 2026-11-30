@@ -158,6 +158,8 @@ def test_r4_ml_b_tables_parity_and_ledger_v2q() -> None:
 
     assert len(rows_v2q) == len(rows_v2p) + 1 == 23
     assert rows_v2q[:-1] == rows_v2p
+    assert any(r["id"] == "DEV-24" and r["disclosed_in_readme"] == "Y" for r in rows_v2p)
+    assert any(r["id"] == "DEV-24" and r["disclosed_in_readme"] == "Y" for r in rows_v2q)
     dev25 = rows_v2q[-1]
     assert dev25["id"] == "DEV-25"
     assert dev25["category"] == "exploratory_analysis"
