@@ -120,7 +120,8 @@ def collect_entries() -> tuple[list[dict], list[dict]]:
         orig_path = REPO_ROOT / rel
         if not orig_path.is_file():
             continue
-        orig_text = orig_path.read_text(encoding="utf-8")
+        with open(orig_path, "r", encoding="utf-8", newline="") as f_orig:
+            orig_text = f_orig.read()
         orig_counts = count_tokens_text(orig_text)
         orig_sha = sha256_file(orig_path)
 
@@ -131,7 +132,8 @@ def collect_entries() -> tuple[list[dict], list[dict]]:
 
         staged_path = STAGING_ROOT / rel
         staged_path.parent.mkdir(parents=True, exist_ok=True)
-        staged_path.write_text(san_text, encoding="utf-8")
+        with open(staged_path, "w", encoding="utf-8", newline="") as f_san:
+            f_san.write(san_text)
         san_sha = sha256_file(staged_path)
 
         sanitized_logs.append(
