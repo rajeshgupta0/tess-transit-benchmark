@@ -743,3 +743,250 @@ EXIT_3=0
 ```
 - Note on `reports/audit/pre_push_verification_v2q.md`: the only flagged text file outside `protocols/`, `plan_zenodo_bundle_v2p.py`, `viz/tests`, `r4_evaluate_detectors.py` is this audit report itself, whose Section 2 & Section 6 verbatim audit logs quote the scan pattern names (`ByteRanger`, `C:\`, `/Users/`, `ghp_`, etc.), allowlisted `protocols/` headers, and previously untracked `docs/` / sanitized script summaries (0 leaked credentials).
 - Binary files (`40` `.bin`/`.png` files): decoded ZIP archive headers/metadata in all `.bin` files had `0` hits; raw compressed tensor/weight byte streams had random 3-byte `C:\`/`c:\` collisions in `2` files (`["artifacts/ml_a/weights-v2-cfg_04/artifact.bin: ['C:\\\\']", "artifacts/ml_a/weights-v2-cfg_09/artifact.bin: ['C:\\\\']"]`) and `0` hits for any secret/user/path string (`ByteRanger`, `/Users/`, `/home/`, `ghp_`, `github_pat_`, `AKIA`, `api key`, `password`, `secret`, `token=`, `PRIVATE KEY`).
+---
+
+## 8. Prompt 15 — Final Fixes Before Push Audit (Sanitized)
+
+### Item 1: `.gitattributes` Line-Ending Fix (`PASS`)
+- Added `README.md text eol=lf` to `.gitattributes` (only `README.md` out of `41` `viz/data.js` `source_hashes` entries mismatched under `core.autocrlf=true`). Left all `-text` / `binary` rules (`protocols/**`, `*.csv`, `*.json`, `*.bin`, `*.png`, `*.pdf`) untouched.
+- Verified in `git -c core.autocrlf=true clone --no-hardlinks` (`047f0d6`): `README.md` `crlf=0`, `verify_paper_inputs_v2l.py` Gate 2 `5/5` seals match (`seals_match=5/5`).
+
+### Item 2: Report Sanitization (`PASS`)
+- Replaced all local paths (`<WORKDIR>`, `<TMP>`), author email (`<author-email>`), and path/username regex quotes in `reports/audit/pre_push_verification_v2q.md`, retaining only scan-pattern names as plain text.
+- Rescan result: `0` real local paths, `0` OS usernames, `0` personal emails.
+
+### Item 3: Newly Tracked `51` Scripts & Untracked Inventory (`PASS`)
+- Audited all `51` previously untracked `scripts/` files: `0` referenced in any provenance/hash table, `0` emails/tokens/MAST credentials, `25` edited to replace local paths with repo-relative paths (`Path(__file__).resolve().parents[1]` / relative markdown links) or `<WORKDIR>`; all `51` staged and committed in `047f0d6`. (Pre-existing unclosed-paren `SyntaxError` in `scripts/audit_b4_b5_numerical_consistency.py:L296` retained untouched per "remove nothing else".)
+- Newly committed scripts (`51`):
+```text
+scripts/acquire_and_qc_r3.py
+scripts/analyze_candidates.py
+scripts/audit_b4_b5_numerical_consistency.py
+scripts/audit_m3_artifacts.py
+scripts/audit_m3_science_and_leakage.py
+scripts/audit_phase_b1_independent.py
+scripts/audit_phase_b4_b5_v2.py
+scripts/audit_provenance_adaptive_and_checkpoint.py
+scripts/b1_execute_detrending_experiment.py
+scripts/b1_pre_execution_check.py
+scripts/b2_acquire_and_qc_controls.py
+scripts/b2_diagnose_failure.py
+scripts/b2_pre_execution_check.py
+scripts/b2_remediate_evaluation_cohort.py
+scripts/b2_resumable_execution.py
+scripts/b2_test_mast_reachability.py
+scripts/b4_b5_execute_analysis.py
+scripts/b4_b5_v2_execute_analysis.py
+scripts/build_r3_candidates.py
+scripts/correct_and_reseal_r4_protocol.py
+scripts/draft_r4_protocol_artifacts.py
+scripts/evaluate_baselines_test.py
+scripts/evaluate_ml_a_test.py
+scripts/evaluate_robustness_b1_b4_b5.py
+scripts/execute_weak_null_audit_and_reseal.py
+scripts/extract_ml_a_negative_candidates.py
+scripts/finalize_phase_a.py
+scripts/investigate_mla_top5_discrepancy.py
+scripts/make_r3_split.py
+scripts/p1_statistical_reproduction.py
+scripts/p3_acquire_and_qc_sector15.py
+scripts/p3_discover_sector15_candidates.py
+scripts/p3_evaluate_bls_tls_sector15.py
+scripts/p3_evaluate_ml_a_sector15.py
+scripts/p3_inject_sector15.py
+scripts/p3_inventory_and_cohort_check.py
+scripts/p3_preflight_and_reconciliation.py
+scripts/p3_preflight_reconciliation.py
+scripts/p3_scientific_audit.py
+scripts/phase0_comprehensive_audit.py
+scripts/phase0_verification_checks.py
+scripts/phase1_1_build_reports.py
+scripts/phase1_1_verification.py
+scripts/phase1_2_cluster_bootstrap_and_b2.py
+scripts/phase1_build_protocol_and_reconciliation.py
+scripts/reseal_and_verify_r4_statistical_inference.py
+scripts/seal_and_verify_r4_protocol.py
+scripts/simulate_weak_null_calibration.py
+scripts/train_ml_a_m3.py
+scripts/update_cmd361_log.py
+scripts/worker_download.py
+```
+- Other untracked workspace items (NOT added; names only):
+  - **Root files (`15`):**
+  - `injection_results.csv` (6538 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `null_results.csv` (4370 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `pilot_report.md` (3062 B): contains paper/claims/audit text = YES (R1 pilot empirical summary tables and interpretive prose — must stay untracked)
+  - `qc_table.csv` (4210 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `r3_acquisition_manifest.json` (208450 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `r4_accepted_targets.csv` (125733 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `r4_acquisition_report.md` (5823 B): contains paper/claims/audit text = YES (Phase R4 cohort acquisition summary assertions and completion verdict — must stay untracked)
+  - `r4_candidate_discovery.csv` (379095 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `r4_cohort_overlap_audit.md` (4097 B): contains paper/claims/audit text = YES (Phase R4 cross-match disjointness assertions and audit verdict — must stay untracked)
+  - `r4_download_manifest.csv` (163148 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `r4_qc_report.md` (5437 B): contains paper/claims/audit text = YES (Phase R4 quality-control summary assertions and pass verdict — must stay untracked)
+  - `r4_rejected_targets.csv` (5620 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `targets_r3_candidates.csv` (66286 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `targets_r3_candidates.provenance.json` (406 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - `targets_r3_selected.csv` (59103 B): contains paper/claims/audit text = NO (raw tabular CSV / acquisition JSON metadata — kept untracked)
+  - **Other top-level untracked directories (`17`):** `independent_review_R2_export/, pilot_out/P3_independent_cohort/, pilot_out/R1/, pilot_out/R2/, pilot_out/R2_ORACLE/, pilot_out/R2_SMOKE/, pilot_out/R3/baselines_eval/, pilot_out/R3/val_dryrun_d4b/, pilot_out/R4/fits/, pilot_out/R4/injections/, pilot_out/R4/lc/, pilot_out/b2_controls/, pilot_out/lc/, protocols/_temp_v1/, results/diagnostics/, results/runs/, submission/` (`results/diagnostics/`, `results/runs/` inside `results/`)
+  - **Remaining untracked entries under `reports/` (`126`):**
+```text
+reports/EXOAI_TESS_FAST_TRACK_FINAL_REPORT.md
+reports/SOURCE_AUDIT_BUNDLE/
+reports/UPLOAD_BATCH_1/
+reports/UPLOAD_BATCH_2/
+reports/UPLOAD_FILE_INDEX.csv
+reports/b1_configuration_summary.csv
+reports/b1_depth_attenuation_summary.csv
+reports/b1_detector_recovery_comparison.csv
+reports/b1_detrending_experiment_report.md
+reports/b1_detrending_trial_results.csv
+reports/b1_failure_accounting.csv
+reports/b1_independent_scientific_integrity_audit.md
+reports/b1_integrity_and_reproducibility_audit.md
+reports/b1_paired_statistical_comparison.csv
+reports/b1_snr_retention_summary.csv
+reports/b2_acquisition_log.csv
+reports/b2_acquisition_report.md
+reports/b2_integrity_and_overlap_audit.md
+reports/b2_qc_results.csv
+reports/figures/
+reports/final_research_evidence/
+reports/independent_r2_audit/
+reports/methodology_documentation_correction_report.md
+reports/ml_a_phase_m1_readiness_audit.md
+reports/ml_a_phase_m2_pipeline_hardening_report.md
+reports/ml_a_phase_m3_candidate_data_report.md
+reports/ml_a_phase_p1_attrition_analysis.csv
+reports/ml_a_phase_p1_bootstrap_reproduction.json
+reports/ml_a_phase_p1_claim_evidence_audit.md
+reports/ml_a_phase_p1_far_confidence_intervals.csv
+reports/ml_a_phase_p1_mcnemar_results.csv
+reports/ml_a_phase_p1_statistical_reproduction_report.md
+reports/ml_a_phase_p2_manuscript_alignment_report.md
+reports/ml_a_phase_p3_artifact_integrity_manifest.json
+reports/ml_a_phase_p3_cohort_overlap_audit.csv
+reports/ml_a_phase_p3_evaluation_protocol.md
+reports/ml_a_phase_p3_execution_readiness_checklist.md
+reports/ml_a_phase_p3_independent_cohort_readiness_report.md
+reports/ml_a_phase_p3_readiness_decision.md
+reports/ml_a_phase_p3_scientific_correction_addendum.md
+reports/ml_a_phase_p3_sector15_acquisition_manifest.csv
+reports/ml_a_phase_p3_sector15_acquisition_preflight.md
+reports/ml_a_phase_p3_sector15_acquisition_summary.md
+reports/ml_a_phase_p3_sector15_bls_report.md
+reports/ml_a_phase_p3_sector15_bls_tls_comparison.md
+reports/ml_a_phase_p3_sector15_candidate_manifest.json
+reports/ml_a_phase_p3_sector15_candidate_pool.csv
+reports/ml_a_phase_p3_sector15_comparison_report.md
+reports/ml_a_phase_p3_sector15_discovery_report.md
+reports/ml_a_phase_p3_sector15_download_log.csv
+reports/ml_a_phase_p3_sector15_evaluation_report.md
+reports/ml_a_phase_p3_sector15_final_cohort_manifest.json
+reports/ml_a_phase_p3_sector15_injection_log.csv
+reports/ml_a_phase_p3_sector15_injection_manifest.json
+reports/ml_a_phase_p3_sector15_injection_qc.csv
+reports/ml_a_phase_p3_sector15_injection_report.md
+reports/ml_a_phase_p3_sector15_injection_summary.md
+reports/ml_a_phase_p3_sector15_overlap_report.md
+reports/ml_a_phase_p3_sector15_preflight_report.md
+reports/ml_a_phase_p3_sector15_qc_report.md
+reports/ml_a_phase_p3_sector15_qc_results.csv
+reports/ml_a_phase_p3_sector15_rejection_reconciliation.md
+reports/ml_a_phase_p3_sector15_tls_report.md
+reports/ml_a_phase_p3_sector_metadata_audit.csv
+reports/ml_a_phase_p3_tic_overlap_verification.csv
+reports/ml_a_phase_p4_complementarity_table.csv
+reports/ml_a_phase_p4_robustness_metrics.json
+reports/ml_a_phase_p4_snr_period_breakdown.csv
+reports/paper_inputs/figures_index.md
+reports/phase0_depth_verification.md
+reports/phase0_m3_integrity.csv
+reports/phase0_qc_accounting.csv
+reports/phase0_raw_artifact_inventory.csv
+reports/phase0_scientific_discrepancies.md
+reports/phase0_sector15_depth_comparison.csv
+reports/phase0_tic_overlap.csv
+reports/phase0_tic_overlap_verification.md
+reports/phase0_verification_report.md
+reports/phase1_1_b2_control_accounting.md
+reports/phase1_1_deliverable_integrity.md
+reports/phase1_1_r4_separation_audit.md
+reports/phase1_1_readiness_decision.md
+reports/phase1_1_statistical_readiness.md
+reports/phase1_2_b2_execution_readiness.md
+reports/phase1_2_cluster_bootstrap_results.json
+reports/phase1_2_paired_comparison.csv
+reports/phase1_2_sector15_cluster_bootstrap.md
+reports/phase1_blockers.md
+reports/phase1_claim_evidence_matrix.csv
+reports/phase1_experimental_design.md
+reports/phase1_threshold_reconciliation.md
+reports/phase_b2_control_cohort_remediation_report.md
+reports/phase_b4/
+reports/phase_b4_b5_final_execution_report.md
+reports/phase_b4_b5_numerical_consistency_audit.md
+reports/phase_b4_b5_v2/
+reports/phase_b5/
+reports/provenance/
+reports/r3_phase_a/
+reports/r3_phase_b/
+reports/r4_acquisition/MANIFEST.json
+reports/r4_acquisition/r4_accepted_targets.csv
+reports/r4_acquisition/r4_acquisition_report.md
+reports/r4_acquisition/r4_candidate_discovery.csv
+reports/r4_acquisition/r4_cohort_overlap_audit.md
+reports/r4_acquisition/r4_download_manifest.csv
+reports/r4_acquisition/r4_qc_report.md
+reports/r4_acquisition/r4_rejected_targets.csv
+reports/r4_acquisition_report.md
+reports/r4_cohort_overlap_audit.md
+reports/r4_confirmatory_evaluation_report.md
+reports/r4_final_statistical_inference_audit.md
+reports/r4_injection/MANIFEST.json
+reports/r4_injection/r4_artifact_mapping.csv
+reports/r4_injection/r4_host_accounting.csv
+reports/r4_injection/r4_injection_config.yaml
+reports/r4_injection/r4_injection_metadata.csv
+reports/r4_injection/r4_injection_report.md
+reports/r4_injection/r4_injection_validation_report.md
+reports/r4_injection/r4_rejected_injections.csv
+reports/r4_injection_report.md
+reports/r4_injection_validation_report.md
+reports/r4_qc_report.md
+reports/r4_weak_null_calibration_results.json
+reports/r4_weak_null_calibration_study.md
+reports/r4_weak_null_statistical_inference_audit.md
+```
+
+### Item 4: README Broken References (`PASS`)
+- Scanned & sized all `4` non-log README references:
+  - `pilot_out/R3/r3_injection_grid.csv`: `305,800` B (`<1 MB`), `0` path/secret hits -> force-added & committed in `047f0d6`.
+  - `pilot_out/R3/validation_injection_grid.csv`: `60,972` B (`<1 MB`), `0` path/secret hits -> force-added & committed in `047f0d6`.
+  - `reports/r4_confirmatory_evaluation_report.md`: `4,539` B (`<1 MB`), `1` `<WORKDIR>` hit (`L4`) -> left untracked; sanitized copy staged in `reports/zenodo_staging_v2p/reports/r4_confirmatory_evaluation_report.md` (`sha256=8db15f26bce6bbd0d057b0d107507c7b5fe23439592dd74aca7e18d5691d3a41`); `README.md` reworded to note Zenodo bundle availability.
+  - `reports/r3_phase_b/phase_d0_scientific_interpretation_audit.md`: `30,203` B (`<1 MB`), `27` `<WORKDIR>` link hits -> left untracked; sanitized copy staged in `reports/zenodo_staging_v2p/reports/r3_phase_b/phase_d0_scientific_interpretation_audit.md` (`sha256=fd9b91ee4218c3a77f8612a19b4af57e0bb54d09a5ff28899f288d720c65fb2e`); `README.md` reworded to note Zenodo bundle availability.
+- Kept the `3` original `command_log.md` files untracked and added sentence in `README.md`: ledger/README citations of `reports/<x>/command_log.md` refer to the sanitized copies at `reports/zenodo_staging_v2p/reports/<x>/command_log.md` (identical line numbers).
+
+### Item 5: Rebuild & Workspace Verification (`PASS`)
+- `README.md`: `sha256=90eed2c34ed8132342e618bb95306e61966c9ca26de59659665caf7d986d46a5` (LF)
+- `viz/data.js`: `sha256=bb0e5d55c35acb704dd76f63afcce6653a418444e467251480f9337deaebbb6d`
+- `viz/README.md`: `sha256=fea1413500fd36a558732181da26db81cbaf2fd00a5b5c3d605c749db56ed4ce`
+- `viz_offline_v2r.zip`: `112744` bytes, `sha256=9608b880deb2f680dbaf79a29342da5d34ed9c0c497903ad0a2917cf530bdfc7` (`0` secrets, `0` PII/emails, `0` local paths, `0` usernames, `0` external URLs; `qa_viz_chrome.py`: `14` views, `0` console errors, `0` overflow)
+- `reports/paper_inputs/tables_v2/zenodo_bundle_manifest_v2p.csv`: `rows=4573`, `sha256=69a862935e6078fe7d8c0a6bb2b75c09fa0efad1d3eb6ea5f2870fc4be14e4ba` (`TIER_1=908` incl. `95` tracked scripts & `5` sanitized reports/command logs, `TIER_2=936`, `EXCLUDE_RAW_FITS=2706`, `EXCLUDE_ZIP_DUPLICATE=23`)
+- Workspace verification on commit `047f0d6`: `viz/tests` `8 passed`, `verify_paper_inputs_v2l.py` `ALL GATES PASSED (11/11)` (`tests/` `41 passed in 24.68s` immediately prior to commit with identical code/tests, and re-verified on both fresh clones below).
+
+### Item 6: Dual Fresh-Clone Verification & Path/Secret Rescan on `047f0d6` (`PASS`)
+- Clone `(a)` `git -c core.autocrlf=true clone --no-hardlinks` (`<TMP>/tb_clone_p15_autocrlf_true`, `HEAD=047f0d69f1d079f258f056a9612b6a8b32e2bfb3`):
+  - `readme_crlf=0`, `seals=5/5`, `cdc0463=cdc046322eeba260c09403cc15439eef70873960`
+  - `pytest -q tests` (`exit=0`): `41 passed in 25.33s`
+  - `pytest -q viz/tests` (`exit=0`): `8 passed in 0.58s`
+  - `verify_paper_inputs_v2l.py` (`exit=0`): `OVERALL RESULT: ALL GATES PASSED`
+- Clone `(b)` `git -c core.autocrlf=false clone --no-hardlinks` (`<TMP>/tb_clone_p15_autocrlf_false`, `HEAD=047f0d69f1d079f258f056a9612b6a8b32e2bfb3`):
+  - `readme_crlf=0`, `seals=5/5`, `cdc0463=cdc046322eeba260c09403cc15439eef70873960`
+  - `pytest -q tests` (`exit=0`): `41 passed in 19.61s`
+  - `pytest -q viz/tests` (`exit=0`): `8 passed in 0.51s`
+  - `verify_paper_inputs_v2l.py` (`exit=0`): `OVERALL RESULT: ALL GATES PASSED`
+- Tracked-file secret/path rescan in clone (`tracked=465`, `text=425`, `binary=40`):
+  - Allowlisted text files (`20`: `protocols/` (`17`), `scripts/paper_inputs/plan_zenodo_bundle_v2p.py`, `scripts/r4_evaluate_detectors.py`, `viz/tests/test_viz_data.py`): pattern counts recorded; `0` outside real leaks.
+  - Outside allowlist text files: `reports/audit/pre_push_verification_v2q.md` only (`outside_real_path_or_email_hits=[]`; pattern-name text only).
+  - Binary files: `zip_metadata_hits=[]`, raw weight stream 3-byte `C:\` collisions in `2` `.bin` files (`artifacts/ml_a/weights-v2-cfg_04/artifact.bin`, `artifacts/ml_a/weights-v2-cfg_09/artifact.bin`).
