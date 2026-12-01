@@ -521,3 +521,225 @@ git tag -a protocol-v2.3.0-archived cdc046322eeba260c09403cc15439eef70873960 -m 
 git push origin release/clean-v2g:main
 git push origin protocol-v2.3.0-archived
 ```
+---
+
+## 7. Prompt 14 — Fresh-Clone Reproducibility Audit
+
+### Item 1: Fresh `--no-hardlinks` Clone Outside Workspace (`PASS`)
+- Cloned `c:\ByteRanger\Codes\WorkSpace\transit-benchmark` (`HEAD=78059fddd3667afa202323cee6782c0b02807af2`) with `git clone --no-hardlinks` into `C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14`.
+- `git ls-files` count in clone: `410`; untracked files in clone prior to `.venv` creation: `0`; `git status --short` (`.venv` ignored): `''`.
+
+### Item 2: Fresh Venv Install & Verbatim README Command Runs (`FAIL` on `viz/tests`; `PASS` on `tests/` and `verify_paper_inputs_v2l.py`)
+- Created fresh Python 3.12.3 `.venv` at `C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14\.venv` and installed pinned `requirements.txt` (`PIP_EXIT=0`; `requirements-lock-build.txt` header specifies `full build machine freeze; not for fresh installs`).
+- Summary:
+  - `pytest -q tests`: **PASS** (`41 passed`, `EXIT_1=0`)
+  - `pytest -q viz/tests`: **FAIL** (`1 failed, 7 passed`, `EXIT_2=1` — `test_source_hashes_match_disk` failed on `README.md`)
+  - `python scripts/paper_inputs/verify_paper_inputs_v2l.py`: **PASS** (`ALL GATES PASSED`, `11/11`, `EXIT_3=0`)
+- Root cause of `viz/tests` failure (`total_hashes=41`, `mismatches=1`):
+  - `HEAD:README.md` (`git cat-file -p`) and workspace disk `README.md` have `crlf=0` (`ws_crlf=0`, `sha256=1e07170c52ea260e580ca6e541423d5b5e75e6d28af55fc6cc895fec68bc7052`), which matches `viz/data.js` `source_hashes["README.md"]`.
+  - Fresh `git clone` on Windows (`core.autocrlf=true`) materialized `README.md` with `crlf=193` (`sha256=8f8f793e1e07aafdc32f6c457ba254ef619462933a4d00b7a23366815c9e2c50`), failing the byte-exact disk hash check. All other `40` `source_hashes` entries matched in the fresh clone.
+
+Verbatim command output log (`scratch/prompt14_clone_runs.txt`):
+```text
+CLONE_DIR=C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14
+CLONE_HEAD=78059fddd3667afa202323cee6782c0b02807af2
+CLONE_GIT_STATUS=
+WHICH_PYTHON=C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14\.venv\Scripts\python.exe
+WHICH_PYTEST=C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14\.venv\Scripts\pytest.exe
+=== CMD 1: pytest -q tests ===
+.........................................                                [100%]
+41 passed in 62.70s (0:01:02)
+
+EXIT_1=0
+=== CMD 2: pytest -q viz/tests ===
+F.......                                                                 [100%]
+================================== FAILURES ===================================
+________________________ test_source_hashes_match_disk ________________________
+
+    def test_source_hashes_match_disk():
+        data = load_viz_data()
+        hashes = data["metadata"]["source_hashes"]
+        assert len(hashes) >= 25
+        for rel, expected_sha in hashes.items():
+            fp = REPO_ROOT / rel
+            assert fp.is_file(), f"Missing tracked source file: {rel}"
+            actual_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+>           assert actual_sha == expected_sha, f"SHA-256 mismatch for {rel}: {actual_sha} != {expected_sha}"
+E           AssertionError: SHA-256 mismatch for README.md: 8f8f793e1e07aafdc32f6c457ba254ef619462933a4d00b7a23366815c9e2c50 != 1e07170c52ea260e580ca6e541423d5b5e75e6d28af55fc6cc895fec68bc7052
+E           assert '8f8f793e1e07...366815c9e2c50' == '1e07170c52ea...95fec68bc7052'
+E             
+E             - 1e07170c52ea260e580ca6e541423d5b5e75e6d28af55fc6cc895fec68bc7052
+E             + 8f8f793e1e07aafdc32f6c457ba254ef619462933a4d00b7a23366815c9e2c50
+
+viz\tests\test_viz_data.py:37: AssertionError
+=========================== short test summary info ===========================
+FAILED viz/tests/test_viz_data.py::test_source_hashes_match_disk - AssertionE...
+1 failed, 7 passed in 0.34s
+
+EXIT_2=1
+=== CMD 3: python scripts/paper_inputs/verify_paper_inputs_v2l.py ===
+
+=========================================================================
+      EXOAI-TESS PAPER INPUTS VERSION 2l VERIFICATION AUDIT
+=========================================================================
+
+[PASS] Gate 1: Git Staged Diff
+       computed=0 bytes | expected=0 bytes | tol=0 bytes
+
+[PASS] Gate 2: Sealed Protocol Hashes
+       computed=5/5 match (mismatches=[]) | expected=5/5 | tol=0
+
+[PASS] Gate 3: Sample Size & Raw Top-1
+       computed: N=478, M=160, Raw BLS/TLS/ML-A=261/232/191 | expected: N=478, M=160, 261/232/191 | tol=0
+
+[PASS] Gate 4A: Matched-5% (protocol_round) Recovery
+       computed table=173/162/44, direct=173/162/44 | expected=173/162/44 | tol=0
+
+[PASS] Gate 4B: Nominal Frozen Operating Point Gated Recovery
+       computed BLS/TLS/ML-A=173/188/0 | expected=173/188/0 | tol=0
+
+[PASS] Gate 5: R4 Re-ranking vs Frontend
+       computed frontend=262, cnn=191, promo=23, demo=94, net=-71 | expected=262/191/23/94/-71 | tol=0
+
+[PASS] Gate 6: F-D1 Descriptive Domain Drift (No p-values)
+       computed protocol_round delta_tau={'BLS': 0.320882, 'TLS': 1.11589, 'ML-A v2': 0.1007}, max_err=1.39e-17, has_p_col=False | expected: no p-values, max_err < 1e-9
+
+[PASS] Gate 7: Quantile Rule Delta (protocol_round vs v2h_floor)
+       computed: BLS 173 vs 165 (diff=8, 1.67 pp), TLS 162 vs 162 (diff=0, 0.00 pp), ML-A 44 vs 43 (diff=1, 0.21 pp) | expected: 8(1.67pp), 0(0pp), 1(0.21pp) | tol=0 inj, 0.01 pp
+
+[PASS] Gate 8: Pairwise Logit, Firth PLR, Holm Family
+       computed: conv=True, firth_min_p=1.077e-05, holm_n=27, events=217/201/208/194/301 | expected: True, >0, 27, 217/201/208/194/301 | tol=0
+
+[PASS] Gate 9: Documentation & Lock Sync
+       computed: pythonpath_dot=True, sec7_lim=True, sec8_dev=True, lock_wotan==2.0=True | expected: all True | tol=exact
+
+[PASS] Gate 10: v2l Source Provenance Audit
+       computed: 364/364 refs match SHA-256, errors=0 ([]) | expected: errors=0 | tol=0
+
+-------------------------------------------------------------------------
+OVERALL RESULT: ALL GATES PASSED
+=========================================================================
+
+
+EXIT_3=0
+```
+
+### Item 3: Referenced Paths vs Fresh Clone (`PASS` — 7 untracked workspace refs in `README.md` identified; 0 in `tests/`, `viz/tests/`, or `verify*.py`)
+- Scanned `14` files (`README.md`, `6` files in `tests/`, `1` file in `viz/tests/`, `6` `verify*.py` files in `scripts/paper_inputs/`): `266` tracked path/file references exist in clone `git ls-files`.
+- Referenced paths that exist UNTRACKED in workspace and are MISSING in clone (`7`, all in `README.md`):
+- `[README.md]` `<BARE>:phase_d0_scientific_interpretation_audit.md` -> workspace path(s): `reports/r3_phase_b/phase_d0_scientific_interpretation_audit.md`
+- `[README.md]` `pilot_out/R3/r3_injection_grid.csv` -> workspace path(s): `pilot_out/R3/r3_injection_grid.csv`
+- `[README.md]` `pilot_out/R3/validation_injection_grid.csv` -> workspace path(s): `pilot_out/R3/validation_injection_grid.csv`
+- `[README.md]` `reports/independent_r2_audit/command_log.md` -> workspace path(s): `reports/independent_r2_audit/command_log.md`
+- `[README.md]` `reports/r3_phase_a/command_log.md` -> workspace path(s): `reports/r3_phase_a/command_log.md`
+- `[README.md]` `reports/r3_phase_b/command_log.md` -> workspace path(s): `reports/r3_phase_b/command_log.md`
+- `[README.md]` `reports/r4_confirmatory_evaluation_report.md` -> workspace path(s): `reports/r4_confirmatory_evaluation_report.md`
+- Other non-tracked patterns/test-fixture paths (`14`: `README.md` directory wildcards `artifacts/ml_a/*`, `protocols/archive_v*`, and `12` synthetic `tmp_path` test fixture names in `tests/test_ml_a.py`):
+- `[README.md]` `artifacts/ml_a/*` (NOT_ON_DISK_EITHER)
+- `[README.md]` `protocols/archive_v*` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:TIC1001.npz` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:TIC1002.npz` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:TIC2001.npz` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:legacy_raw.bin` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:mock_cands.csv` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:mock_split.csv` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:mock_train_inj.csv` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:mock_val_inj.csv` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:packaged.bin` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `<BARE>:validation_scores.json` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `artifacts/ml_a/weights-mocktest/artifact.bin` (NOT_ON_DISK_EITHER)
+- `[tests/test_ml_a.py]` `artifacts/ml_a/weights-mocktest/training_history.json` (NOT_ON_DISK_EITHER)
+
+### Item 4: Untracked Workspace `scripts/` Files Grouped by Prefix (`PASS` — names only, nothing staged/added)
+- Total untracked workspace files under `scripts/`: `51` across `25` prefixes (`git ls-files --others --exclude-standard scripts/`):
+```text
+[acquire] (1):
+  scripts/acquire_and_qc_r3.py
+[analyze] (1):
+  scripts/analyze_candidates.py
+[audit] (6):
+  scripts/audit_b4_b5_numerical_consistency.py
+  scripts/audit_m3_artifacts.py
+  scripts/audit_m3_science_and_leakage.py
+  scripts/audit_phase_b1_independent.py
+  scripts/audit_phase_b4_b5_v2.py
+  scripts/audit_provenance_adaptive_and_checkpoint.py
+[b1] (2):
+  scripts/b1_execute_detrending_experiment.py
+  scripts/b1_pre_execution_check.py
+[b2] (6):
+  scripts/b2_acquire_and_qc_controls.py
+  scripts/b2_diagnose_failure.py
+  scripts/b2_pre_execution_check.py
+  scripts/b2_remediate_evaluation_cohort.py
+  scripts/b2_resumable_execution.py
+  scripts/b2_test_mast_reachability.py
+[b4] (2):
+  scripts/b4_b5_execute_analysis.py
+  scripts/b4_b5_v2_execute_analysis.py
+[build] (1):
+  scripts/build_r3_candidates.py
+[correct] (1):
+  scripts/correct_and_reseal_r4_protocol.py
+[draft] (1):
+  scripts/draft_r4_protocol_artifacts.py
+[evaluate] (3):
+  scripts/evaluate_baselines_test.py
+  scripts/evaluate_ml_a_test.py
+  scripts/evaluate_robustness_b1_b4_b5.py
+[execute] (1):
+  scripts/execute_weak_null_audit_and_reseal.py
+[extract] (1):
+  scripts/extract_ml_a_negative_candidates.py
+[finalize] (1):
+  scripts/finalize_phase_a.py
+[investigate] (1):
+  scripts/investigate_mla_top5_discrepancy.py
+[make] (1):
+  scripts/make_r3_split.py
+[p1] (1):
+  scripts/p1_statistical_reproduction.py
+[p3] (9):
+  scripts/p3_acquire_and_qc_sector15.py
+  scripts/p3_discover_sector15_candidates.py
+  scripts/p3_evaluate_bls_tls_sector15.py
+  scripts/p3_evaluate_ml_a_sector15.py
+  scripts/p3_inject_sector15.py
+  scripts/p3_inventory_and_cohort_check.py
+  scripts/p3_preflight_and_reconciliation.py
+  scripts/p3_preflight_reconciliation.py
+  scripts/p3_scientific_audit.py
+[phase0] (2):
+  scripts/phase0_comprehensive_audit.py
+  scripts/phase0_verification_checks.py
+[phase1] (4):
+  scripts/phase1_1_build_reports.py
+  scripts/phase1_1_verification.py
+  scripts/phase1_2_cluster_bootstrap_and_b2.py
+  scripts/phase1_build_protocol_and_reconciliation.py
+[reseal] (1):
+  scripts/reseal_and_verify_r4_statistical_inference.py
+[seal] (1):
+  scripts/seal_and_verify_r4_protocol.py
+[simulate] (1):
+  scripts/simulate_weak_null_calibration.py
+[train] (1):
+  scripts/train_ml_a_m3.py
+[update] (1):
+  scripts/update_cmd361_log.py
+[worker] (1):
+  scripts/worker_download.py
+```
+
+### Item 5: Path & Secret Scan Across All Tracked Files in Fresh Clone (`PASS` as audit — 1 flagged text doc `pre_push_verification_v2q.md` audit log + 2 `.bin` byte-stream `C:\` random byte collisions)
+- Scanned all `410` tracked files (`text=370`, `binary=40`) in `C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14` for `ByteRanger`, `C:\` (`C:\` / `C:/` case-insensitive), `/Users/`, `/home/`, `ghp_`, `github_pat_`, `AKIA`, `api key`, `password`, `secret`, `token=`, `PRIVATE KEY`.
+- Grouped text-file hits (`21` files total; `20` allowlisted, `1` flagged outside allowlist):
+```text
+  [ALLOWLISTED] protocols/ (17 files): protocols/Metrics_Definitions.md={'ByteRanger': 1, 'C:\\': 1}, protocols/Protocol_Hash.txt={'ByteRanger': 1, 'C:\\': 1}, protocols/R4_Protocol.md={'ByteRanger': 1, 'C:\\': 1}, protocols/Statistical_Analysis_Plan.md={'ByteRanger': 1, 'C:\\': 1}, ... (+13 archive/protocol files, each {'ByteRanger': 1, 'C:\\': 1})
+  [ALLOWLISTED] scripts/paper_inputs/plan_zenodo_bundle_v2p.py: {'ByteRanger': 2, 'C:\\': 2}
+  [ALLOWLISTED] scripts/r4_evaluate_detectors.py: {'ByteRanger': 1, 'C:\\': 1}
+  [ALLOWLISTED] viz/tests/test_viz_data.py: {'ByteRanger': 1, 'C:\\': 1, '/Users/': 1}
+  [FLAGGED_OUTSIDE] reports/audit/pre_push_verification_v2q.md: counts={'ByteRanger': 58, 'C:\\': 57, '/Users/': 5, '/home/': 1, 'ghp_': 2, 'github_pat_': 2, 'AKIA': 2, 'password': 2, 'secret': 3, 'token=': 2, 'PRIVATE KEY': 2}, hit_lines=70 (L90..L446)
+```
+- Note on `reports/audit/pre_push_verification_v2q.md`: the only flagged text file outside `protocols/`, `plan_zenodo_bundle_v2p.py`, `viz/tests`, `r4_evaluate_detectors.py` is this audit report itself, whose Section 2 & Section 6 verbatim audit logs quote the scan pattern names (`ByteRanger`, `C:\`, `/Users/`, `ghp_`, etc.), allowlisted `protocols/` headers, and previously untracked `docs/` / sanitized script summaries (0 leaked credentials).
+- Binary files (`40` `.bin`/`.png` files): decoded ZIP archive headers/metadata in all `.bin` files had `0` hits; raw compressed tensor/weight byte streams had random 3-byte `C:\`/`c:\` collisions in `2` files (`["artifacts/ml_a/weights-v2-cfg_04/artifact.bin: ['C:\\\\']", "artifacts/ml_a/weights-v2-cfg_09/artifact.bin: ['C:\\\\']"]`) and `0` hits for any secret/user/path string (`ByteRanger`, `/Users/`, `/home/`, `ghp_`, `github_pat_`, `AKIA`, `api key`, `password`, `secret`, `token=`, `PRIVATE KEY`).
