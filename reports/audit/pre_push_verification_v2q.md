@@ -990,3 +990,40 @@ reports/r4_weak_null_statistical_inference_audit.md
   - Allowlisted text files (`20`: `protocols/` (`17`), `scripts/paper_inputs/plan_zenodo_bundle_v2p.py`, `scripts/r4_evaluate_detectors.py`, `viz/tests/test_viz_data.py`): pattern counts recorded; `0` outside real leaks.
   - Outside allowlist text files: `reports/audit/pre_push_verification_v2q.md` only (`outside_real_path_or_email_hits=[]`; pattern-name text only).
   - Binary files: `zip_metadata_hits=[]`, raw weight stream 3-byte `C:\` collisions in `2` `.bin` files (`artifacts/ml_a/weights-v2-cfg_04/artifact.bin`, `artifacts/ml_a/weights-v2-cfg_09/artifact.bin`).
+---
+
+## 9. Prompt 16 — Final Pre-Push Verification (Last Check)
+
+### Item 1: Committed Manifest Export (`HEAD` vs Working Tree) (`PASS`)
+- Exported `HEAD:reports/paper_inputs/tables_v2/zenodo_bundle_manifest_v2p.csv` to `scratch/manifest_head_export.csv` (`rows=4573`).
+- `HEAD` raw: `bytes=1130665`, `crlf=4574`, `sha256=69a862935e6078fe7d8c0a6bb2b75c09fa0efad1d3eb6ea5f2870fc4be14e4ba`
+- `HEAD` LF-normalized: `bytes=1126091`, `sha256=5fb7bb00b5882b58b21fa8d734e598ed5a6140ed226978d7e3d1a04474d715a2`
+- Working tree raw: `bytes=1130665`, `crlf=4574`, `sha256=69a862935e6078fe7d8c0a6bb2b75c09fa0efad1d3eb6ea5f2870fc4be14e4ba`
+- Working tree LF-normalized: `bytes=1126091`, `sha256=5fb7bb00b5882b58b21fa8d734e598ed5a6140ed226978d7e3d1a04474d715a2`
+- Byte-for-byte identity: `raw_identical=True`, `lf_identical=True`
+- `tier_counts`: `{'EXCLUDE_RAW_FITS': 2706, 'EXCLUDE_ZIP_DUPLICATE': 23, 'TIER_1': 908, 'TIER_2': 936}`
+- `sanitized_counts`: `{'EXCLUDE_RAW_FITS:not_bundled': 2706, 'EXCLUDE_ZIP_DUPLICATE:not_bundled': 23, 'TIER_1:no': 903, 'TIER_1:yes': 5, 'TIER_2:no': 936}`
+
+### Item 2: Historical Script `py_compile` Record (`PASS`)
+- `scripts/audit_b4_b5_numerical_consistency.py` is retained unchanged as a historical audit helper with a pre-existing `SyntaxError` at L296 and is not part of the reproducing commands.
+- `README.md` was not modified (`viz/` hashes unchanged).
+```text
+--- python -m py_compile scripts/audit_b4_b5_numerical_consistency.py (exit=1) ---
+File "scripts/audit_b4_b5_numerical_consistency.py", line 296
+    audit_lines.extend([
+                      ^
+SyntaxError: '(' was never closed
+```
+
+### Item 3: Tracked Status, Dry-Run Push & Remote Tags (`PASS`)
+```text
+pre_section9_tracked_status=''
+base_HEAD=2d5585c17f62794b716974877526b001b9ff1257
+
+--- git push --dry-run origin release/clean-v2g:main (exit=0) ---
+To https://github.com/rajeshgupta0/tess-transit-benchmark.git
+ * [new branch]      release/clean-v2g -> main
+
+--- git ls-remote --tags origin (exit=0) ---
+<empty: 0 remote tags>
+```
