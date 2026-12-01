@@ -4,3 +4,4 @@ protocols/** -text
 *.bin binary
 *.png binary
 *.pdf binary
+README.md text eol=lf

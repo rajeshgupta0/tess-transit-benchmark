@@ -90,62 +90,62 @@ README.md:L138: pytest -q viz/tests/
 ### 3(b) Token / Path / Secret Scan Over Tracked Files + 3 Sanitized Logs
 ```text
 PATTERN 'ByteRanger': hits=34
-  docs/R2_IMPLEMENTATION_AUDIT.md:4: **Repository:** `transit-benchmark` (`c:\ByteRanger\Codes\WorkSpace\transit-benchmark`)
-  docs/R2_IMPLEMENTATION_AUDIT.md:76: - Documented findings in [`docs/DETRENDING_METHOD_AUDIT.md`](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/docs/DETRENDING_METHOD_AUDIT.md).
-  docs/R2_IMPLEMENTATION_AUDIT.md:86: - Formulated and frozen protocol in [`docs/R2_SCIENTIFIC_PROTOCOL.md`](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/docs/R2_SCIENTIFIC_PROTOCOL.md).
-  protocols/Metrics_Definitions.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/Protocol_Hash.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/R4_Protocol.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/Statistical_Analysis_Plan.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v1/Metrics_Definitions.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v1/Protocol_Hash.v1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/archive_v1/R4_Protocol.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v1/Statistical_Analysis_Plan.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.1/Metrics_Definitions.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.1/Protocol_Hash.v2.1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/archive_v2.1/R4_Protocol.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.1/Statistical_Analysis_Plan.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.2/Metrics_Definitions.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.2/Protocol_Hash.v2.2.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/archive_v2.2/R4_Protocol.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.2/Statistical_Analysis_Plan.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/sector15_r4_experimental_protocol.md:7: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:115: f"**Benchmark Workspace:** `c:\\ByteRanger\\Codes\\WorkSpace\\transit-benchmark`  \n"
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:118: f"**Associated Changelog:** [CHANGELOG.md](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/CHANGELOG.md)\n")
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:123: "- **Workspace Path:** `c:\\ByteRanger\\Codes\\WorkSpace\\transit-benchmark`\n"
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:305: "1. **Figure 1:** [fig1_sensitivity_vs_far.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig1_sensitivity_vs_far.
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:306: "2. **Figure 2:** [fig2_candidate_attrition_waterfall.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig2_candidat
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:307: "3. **Figure 3:** [fig3_promotion_demotion.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig3_promotion_demotion.
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:308: "4. **Figure 4:** [fig4_score_distributions_v2.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig4_score_distribut
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:309: "5. **Figure 5:** [fig5_recovery_vs_snr_period.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig5_recovery_vs_snr
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:310: "6. **Figure 6:** [fig6_detector_partitions.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig6_detector_partition
-  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:311: "7. **Figure 7:** [fig7_detrending_b1.png](file:///c:/ByteRanger/Codes/WorkSpace/transit-benchmark/reports/paper_inputs/figures_v2/fig7_detrending_b1.png) — Det
+  docs/R2_IMPLEMENTATION_AUDIT.md:4: **Repository:** `transit-benchmark` (`<WORKDIR>`)
+  docs/R2_IMPLEMENTATION_AUDIT.md:76: - Documented findings in [`docs/DETRENDING_METHOD_AUDIT.md`](<WORKDIR>/docs/DETRENDING_METHOD_AUDIT.md).
+  docs/R2_IMPLEMENTATION_AUDIT.md:86: - Formulated and frozen protocol in [`docs/R2_SCIENTIFIC_PROTOCOL.md`](<WORKDIR>/docs/R2_SCIENTIFIC_PROTOCOL.md).
+  protocols/Metrics_Definitions.md:9: **Workspace:** `<WORKDIR>`
+  protocols/Protocol_Hash.txt:8: **Workspace:** <WORKDIR>
+  protocols/R4_Protocol.md:9: **Workspace:** `<WORKDIR>`
+  protocols/Statistical_Analysis_Plan.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v1/Metrics_Definitions.v1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v1/Protocol_Hash.v1.txt:8: **Workspace:** <WORKDIR>
+  protocols/archive_v1/R4_Protocol.v1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v1/Statistical_Analysis_Plan.v1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.1/Metrics_Definitions.v2.1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.1/Protocol_Hash.v2.1.txt:8: **Workspace:** <WORKDIR>
+  protocols/archive_v2.1/R4_Protocol.v2.1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.1/Statistical_Analysis_Plan.v2.1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.2/Metrics_Definitions.v2.2.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.2/Protocol_Hash.v2.2.txt:8: **Workspace:** <WORKDIR>
+  protocols/archive_v2.2/R4_Protocol.v2.2.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.2/Statistical_Analysis_Plan.v2.2.md:9: **Workspace:** `<WORKDIR>`
+  protocols/sector15_r4_experimental_protocol.md:7: **Workspace:** `<WORKDIR>`
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:115: f"**Benchmark Workspace:** `<WORKDIR>`  \n"
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:118: f"**Associated Changelog:** [CHANGELOG.md](<WORKDIR>/reports/paper_inputs/CHANGELOG.md)\n")
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:123: "- **Workspace Path:** `<WORKDIR>`\n"
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:305: "1. **Figure 1:** [fig1_sensitivity_vs_far.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig1_sensitivity_vs_far.
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:306: "2. **Figure 2:** [fig2_candidate_attrition_waterfall.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig2_candidat
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:307: "3. **Figure 3:** [fig3_promotion_demotion.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig3_promotion_demotion.
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:308: "4. **Figure 4:** [fig4_score_distributions_v2.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig4_score_distribut
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:309: "5. **Figure 5:** [fig5_recovery_vs_snr_period.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig5_recovery_vs_snr
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:310: "6. **Figure 6:** [fig6_detector_partitions.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig6_detector_partition
+  scripts/paper_inputs/generate_draft_paper_inputs_v2.py:311: "7. **Figure 7:** [fig7_detrending_b1.png](<WORKDIR>/reports/paper_inputs/figures_v2/fig7_detrending_b1.png) — Det
   scripts/paper_inputs/plan_zenodo_bundle_v2p.py:26: AUDIT_TOKENS: tuple[str, ...] = ("ByteRanger", "C:\\", "c:\\", "Users", "@gmail")
-  scripts/paper_inputs/plan_zenodo_bundle_v2p.py:29: r"(?i)c:(?:\\\\|\\|/)ByteRanger(?:\\\\|\\|/)Codes(?:\\\\|\\|/)WorkSpace(?:\\\\|\\|/)transit-benchmark"
-  scripts/r4_evaluate_detectors.py:1513: **Workspace:** `C:/ByteRanger/Codes/WorkSpace/transit-benchmark`
-  viz/tests/test_viz_data.py:135: assert not re.search(r"C:\\\\|C:/|/Users/|ByteRanger|rajesh", cleaned, re.I), (
+  scripts/paper_inputs/plan_zenodo_bundle_v2p.py:29: r"<WORKDIR-regex>"
+  scripts/r4_evaluate_detectors.py:1513: **Workspace:** `<WORKDIR>`
+  viz/tests/test_viz_data.py:135: assert not re.search(r"<sanitizer-path-and-user-regex>", cleaned, re.I), (
 PATTERN 'C:\': hits=19
-  protocols/Metrics_Definitions.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/Protocol_Hash.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/R4_Protocol.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/Statistical_Analysis_Plan.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v1/Metrics_Definitions.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v1/Protocol_Hash.v1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/archive_v1/R4_Protocol.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v1/Statistical_Analysis_Plan.v1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.1/Metrics_Definitions.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.1/Protocol_Hash.v2.1.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/archive_v2.1/R4_Protocol.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.1/Statistical_Analysis_Plan.v2.1.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.2/Metrics_Definitions.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.2/Protocol_Hash.v2.2.txt:8: **Workspace:** C:\ByteRanger\Codes\WorkSpace\transit-benchmark
-  protocols/archive_v2.2/R4_Protocol.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/archive_v2.2/Statistical_Analysis_Plan.v2.2.md:9: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
-  protocols/sector15_r4_experimental_protocol.md:7: **Workspace:** `C:\ByteRanger\Codes\WorkSpace\transit-benchmark`
+  protocols/Metrics_Definitions.md:9: **Workspace:** `<WORKDIR>`
+  protocols/Protocol_Hash.txt:8: **Workspace:** <WORKDIR>
+  protocols/R4_Protocol.md:9: **Workspace:** `<WORKDIR>`
+  protocols/Statistical_Analysis_Plan.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v1/Metrics_Definitions.v1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v1/Protocol_Hash.v1.txt:8: **Workspace:** <WORKDIR>
+  protocols/archive_v1/R4_Protocol.v1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v1/Statistical_Analysis_Plan.v1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.1/Metrics_Definitions.v2.1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.1/Protocol_Hash.v2.1.txt:8: **Workspace:** <WORKDIR>
+  protocols/archive_v2.1/R4_Protocol.v2.1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.1/Statistical_Analysis_Plan.v2.1.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.2/Metrics_Definitions.v2.2.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.2/Protocol_Hash.v2.2.txt:8: **Workspace:** <WORKDIR>
+  protocols/archive_v2.2/R4_Protocol.v2.2.md:9: **Workspace:** `<WORKDIR>`
+  protocols/archive_v2.2/Statistical_Analysis_Plan.v2.2.md:9: **Workspace:** `<WORKDIR>`
+  protocols/sector15_r4_experimental_protocol.md:7: **Workspace:** `<WORKDIR>`
   scripts/paper_inputs/plan_zenodo_bundle_v2p.py:26: AUDIT_TOKENS: tuple[str, ...] = ("ByteRanger", "C:\\", "c:\\", "Users", "@gmail")
-  viz/tests/test_viz_data.py:135: assert not re.search(r"C:\\\\|C:/|/Users/|ByteRanger|rajesh", cleaned, re.I), (
+  viz/tests/test_viz_data.py:135: assert not re.search(r"<sanitizer-path-and-user-regex>", cleaned, re.I), (
 PATTERN '/Users/': hits=1
-  viz/tests/test_viz_data.py:135: assert not re.search(r"C:\\\\|C:/|/Users/|ByteRanger|rajesh", cleaned, re.I), (
+  viz/tests/test_viz_data.py:135: assert not re.search(r"<sanitizer-path-and-user-regex>", cleaned, re.I), (
 PATTERN '/home/': hits=0
 PATTERN 'ghp_': hits=0
 PATTERN 'github_pat_': hits=0
@@ -389,7 +389,7 @@ branch master                       -> 3
 branch paper/final-claims           -> 33
 branch release/clean-v2g            -> 33
 branch release/paper-v2d            -> 18
-     63 rajeshgupta070799@gmail.com | rajeshgupta070799@gmail.com
+     63 <author-email> | <author-email>
 ```
 
 ### Step 3: Consistent Line-Count Method & CRLF Counts (`command_log.md`)
@@ -442,8 +442,8 @@ tracked_zip=[]
 - Executed `git rm -r --cached docs/`, added `docs/` and `docs/**` to `.gitignore`, and kept all `5` formerly tracked files plus `1` preexisting untracked doc (`6` files total) intact on disk (`['docs/.gitkeep', 'docs/DETRENDING_METHOD_AUDIT.md', 'docs/FINAL_MANUSCRIPT_EVIDENCE_MASTER.md', 'docs/PILOT_RUNBOOK.md', 'docs/R2_IMPLEMENTATION_AUDIT.md', 'docs/R2_SCIENTIFIC_PROTOCOL.md']`).
 
 ### Item 7: Script Local-Path Audit (`generate_draft_paper_inputs_v2.py` vs `r4_evaluate_detectors.py`)
-- **`scripts/r4_evaluate_detectors.py`** (`sha256=6e86d84fcfad297b0be261562d47a603d392bb9982798c84db101a4f141c9261`): **HASHED** in `reports/paper_inputs/tables_v2/provenance_hashes_v2.csv`, `provenance_hashes_v2c.csv`, `provenance_hashes_v2d.csv`, and `draft_paper_inputs_v2{d,f,g}.md` -> **left unchanged** (`1` historical `C:/ByteRanger/...` comment retained to preserve hash).
-- **`scripts/paper_inputs/generate_draft_paper_inputs_v2.py`**: SHA-256 not present in any provenance/hash table or test -> sanitized all local path strings (`c:\ByteRanger\...` and `file:///c:/ByteRanger/...`) to `<WORKDIR>` / repo-relative paths; new `sha256=3c0595713a61313453295bd65bcf2c240cc8ccf3238b29f510b34a039924dd1a`, remaining local-path matches=`0`.
+- **`scripts/r4_evaluate_detectors.py`** (`sha256=6e86d84fcfad297b0be261562d47a603d392bb9982798c84db101a4f141c9261`): **HASHED** in `reports/paper_inputs/tables_v2/provenance_hashes_v2.csv`, `provenance_hashes_v2c.csv`, `provenance_hashes_v2d.csv`, and `draft_paper_inputs_v2{d,f,g}.md` -> **left unchanged** (`1` historical `<WORKDIR>` comment retained to preserve hash).
+- **`scripts/paper_inputs/generate_draft_paper_inputs_v2.py`**: SHA-256 not present in any provenance/hash table or test -> sanitized all local path strings (Windows drive paths and `file://` URIs) to `<WORKDIR>` / repo-relative paths; new `sha256=3c0595713a61313453295bd65bcf2c240cc8ccf3238b29f510b34a039924dd1a`, remaining local-path matches=`0`.
 
 ### Item 8: `README.md` Known Deviations Item 8
 ```markdown
@@ -526,11 +526,11 @@ git push origin protocol-v2.3.0-archived
 ## 7. Prompt 14 — Fresh-Clone Reproducibility Audit
 
 ### Item 1: Fresh `--no-hardlinks` Clone Outside Workspace (`PASS`)
-- Cloned `c:\ByteRanger\Codes\WorkSpace\transit-benchmark` (`HEAD=78059fddd3667afa202323cee6782c0b02807af2`) with `git clone --no-hardlinks` into `C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14`.
+- Cloned `<WORKDIR>` (`HEAD=78059fddd3667afa202323cee6782c0b02807af2`) with `git clone --no-hardlinks` into `<TMP>\tb_fresh_clone_p14`.
 - `git ls-files` count in clone: `410`; untracked files in clone prior to `.venv` creation: `0`; `git status --short` (`.venv` ignored): `''`.
 
 ### Item 2: Fresh Venv Install & Verbatim README Command Runs (`FAIL` on `viz/tests`; `PASS` on `tests/` and `verify_paper_inputs_v2l.py`)
-- Created fresh Python 3.12.3 `.venv` at `C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14\.venv` and installed pinned `requirements.txt` (`PIP_EXIT=0`; `requirements-lock-build.txt` header specifies `full build machine freeze; not for fresh installs`).
+- Created fresh Python 3.12.3 `.venv` at `<TMP>\tb_fresh_clone_p14\.venv` and installed pinned `requirements.txt` (`PIP_EXIT=0`; `requirements-lock-build.txt` header specifies `full build machine freeze; not for fresh installs`).
 - Summary:
   - `pytest -q tests`: **PASS** (`41 passed`, `EXIT_1=0`)
   - `pytest -q viz/tests`: **FAIL** (`1 failed, 7 passed`, `EXIT_2=1` — `test_source_hashes_match_disk` failed on `README.md`)
@@ -541,11 +541,11 @@ git push origin protocol-v2.3.0-archived
 
 Verbatim command output log (`scratch/prompt14_clone_runs.txt`):
 ```text
-CLONE_DIR=C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14
+CLONE_DIR=<TMP>\tb_fresh_clone_p14
 CLONE_HEAD=78059fddd3667afa202323cee6782c0b02807af2
 CLONE_GIT_STATUS=
-WHICH_PYTHON=C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14\.venv\Scripts\python.exe
-WHICH_PYTEST=C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14\.venv\Scripts\pytest.exe
+WHICH_PYTHON=<TMP>\tb_fresh_clone_p14\.venv\Scripts\python.exe
+WHICH_PYTEST=<TMP>\tb_fresh_clone_p14\.venv\Scripts\pytest.exe
 === CMD 1: pytest -q tests ===
 .........................................                                [100%]
 41 passed in 62.70s (0:01:02)
@@ -732,7 +732,7 @@ EXIT_3=0
 ```
 
 ### Item 5: Path & Secret Scan Across All Tracked Files in Fresh Clone (`PASS` as audit — 1 flagged text doc `pre_push_verification_v2q.md` audit log + 2 `.bin` byte-stream `C:\` random byte collisions)
-- Scanned all `410` tracked files (`text=370`, `binary=40`) in `C:\Users\rajes\AppData\Local\Temp\tb_fresh_clone_p14` for `ByteRanger`, `C:\` (`C:\` / `C:/` case-insensitive), `/Users/`, `/home/`, `ghp_`, `github_pat_`, `AKIA`, `api key`, `password`, `secret`, `token=`, `PRIVATE KEY`.
+- Scanned all `410` tracked files (`text=370`, `binary=40`) in `<TMP>\tb_fresh_clone_p14` for `ByteRanger`, `C:\` (`C:\` / `C:/` case-insensitive), `/Users/`, `/home/`, `ghp_`, `github_pat_`, `AKIA`, `api key`, `password`, `secret`, `token=`, `PRIVATE KEY`.
 - Grouped text-file hits (`21` files total; `20` allowlisted, `1` flagged outside allowlist):
 ```text
   [ALLOWLISTED] protocols/ (17 files): protocols/Metrics_Definitions.md={'ByteRanger': 1, 'C:\\': 1}, protocols/Protocol_Hash.txt={'ByteRanger': 1, 'C:\\': 1}, protocols/R4_Protocol.md={'ByteRanger': 1, 'C:\\': 1}, protocols/Statistical_Analysis_Plan.md={'ByteRanger': 1, 'C:\\': 1}, ... (+13 archive/protocol files, each {'ByteRanger': 1, 'C:\\': 1})

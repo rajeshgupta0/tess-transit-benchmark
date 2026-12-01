@@ -104,6 +104,8 @@ def collect_entries() -> tuple[list[dict], list[dict]]:
         ("r4_candidates", "pilot_out/R4/r4_mla_candidates.csv", "Top-5 BLS candidate pool + ML-A v2 scores for R4"),
         ("r4_accepted_injections", "reports/r4_injection/r4_accepted_injections.csv", "478 accepted R4 physical injections"),
         ("r3_thresholds", "pilot_out/R3/ml_a_thresholds.json", "Frozen R3 Sector 14 validation thresholds"),
+        ("r3_injection_grids", "pilot_out/R3/r3_injection_grid.csv", "R3 training/dev injection grid ledger"),
+        ("r3_injection_grids", "pilot_out/R3/validation_injection_grid.csv", "R3 validation injection grid ledger"),
         ("r3_test_results", "pilot_out/R3/ml_a_test_null_results.csv", "R3 quarantined test null evaluation scores"),
         ("r3_test_results", "pilot_out/R3/ml_a_test_injection_results.csv", "R3 quarantined test injection evaluation scores"),
         ("r3_test_results", "pilot_out/R3/ml_a_test_benchmark_metrics.json", "R3 test ML-A summary metrics JSON"),
@@ -111,10 +113,22 @@ def collect_entries() -> tuple[list[dict], list[dict]]:
     for grp, rel, rat in tier1_clean_singles:
         add_path("TIER_1", grp, REPO_ROOT / rel, rat, sanitized="no")
 
+    # Tracked reproducibility scripts under scripts/
+    import subprocess
+    tracked_scripts = sorted(
+        p.decode("utf-8")
+        for p in subprocess.check_output(["git", "ls-files", "-z", "scripts/"], cwd=str(REPO_ROOT)).split(b"\x00")
+        if p
+    )
+    for rel in tracked_scripts:
+        add_path("TIER_1", "tracked_scripts", REPO_ROOT / rel, "Git-tracked benchmark/audit script", sanitized="no")
+
     command_logs = [
         ("command_logs", "reports/r3_phase_b/command_log.md", "Primary Phase R3/R4 execution command log"),
         ("command_logs", "reports/r3_phase_a/command_log.md", "Phase R3-A execution command log"),
         ("command_logs", "reports/independent_r2_audit/command_log.md", "Independent R2 audit command log"),
+        ("audit_reports", "reports/r4_confirmatory_evaluation_report.md", "Phase R4 confirmatory evaluation report (sanitized for Zenodo)"),
+        ("audit_reports", "reports/r3_phase_b/phase_d0_scientific_interpretation_audit.md", "Phase D0 scientific interpretation audit (sanitized for Zenodo)"),
     ]
     for grp, rel, rat in command_logs:
         orig_path = REPO_ROOT / rel
@@ -215,6 +229,8 @@ def main() -> None:
     npz_decoded_totals = {tok: 0 for tok in AUDIT_TOKENS}
     npz_raw_totals = {tok: 0 for tok in AUDIT_TOKENS}
     clean_text_totals = {tok: 0 for tok in AUDIT_TOKENS}
+    allow_scripts = {"scripts/paper_inputs/plan_zenodo_bundle_v2p.py", "scripts/r4_evaluate_detectors.py"}
+    clean_text_files = 0
     for e in tier1_entries:
         p = REPO_ROOT / e["rel_path"]
         if e["rel_path"].endswith(".npz"):
@@ -223,7 +239,8 @@ def main() -> None:
             for tok in AUDIT_TOKENS:
                 npz_decoded_totals[tok] += dec[tok]
                 npz_raw_totals[tok] += raw_b.count(tok.encode("ascii"))
-        elif e["bundle_group"] != "command_logs":
+        elif e["bundle_group"] not in ("command_logs", "audit_reports") and e["rel_path"] not in allow_scripts:
+            clean_text_files += 1
             c = count_tokens_text(p.read_text(encoding="utf-8", errors="replace"))
             for tok in AUDIT_TOKENS:
                 clean_text_totals[tok] += c[tok]
@@ -235,7 +252,7 @@ def main() -> None:
         print(f"    staged_path={s['staged_rel_path']} | san_counts={s['san_counts']} | san_sha256={s['san_sha256']}")
 
     print("\n=== OTHER TIER_1 FILES TOKEN AUDIT ===")
-    print(f"  6 clean CSV/JSON TIER_1 text files: {clean_text_totals}")
+    print(f"  {clean_text_files} clean CSV/JSON/script TIER_1 text files: {clean_text_totals}")
     print(f"  798 TIER_1 .npz files (decoded meta string scan): {npz_decoded_totals}")
     print(f"  798 TIER_1 .npz files (raw deflate-stream bytes): {npz_raw_totals}")
 
