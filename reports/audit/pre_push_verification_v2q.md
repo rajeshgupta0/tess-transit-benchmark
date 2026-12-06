@@ -1027,3 +1027,49 @@ To https://github.com/rajeshgupta0/tess-transit-benchmark.git
 --- git ls-remote --tags origin (exit=0) ---
 <empty: 0 remote tags>
 ```
+---
+
+## 10. Prompt 21 — Zenodo DOI Metadata & Post-DOI Verification
+
+### Item 1 & Item 2: DOI Metadata (`README.md`, `CITATION.cff`) (`PASS`)
+- Target Zenodo DOI: `10.5281/zenodo.24898155` (`https://doi.org/10.5281/zenodo.24898155`), corresponding to the Zenodo replication bundle built from repository commit `4a2841e48c408b35123b90cd55c15c4878c2efa8` (`4a2841e`).
+- `README.md` (Section 5 Data Availability): added one bullet sentence referencing the Zenodo DOI link and commit `4a2841e`; all other lines unchanged (`sha256=67a7db0f442be727f85e8bc969b57e29260074093d46fd8b5cfc94838bf23d1f`, `bytes=22217`, `crlf=0`).
+- `CITATION.cff`: added `identifiers:` DOI entry (`type: doi`, `value: "10.5281/zenodo.24898155"`, `description: "Zenodo replication bundle (protocol v2.3.0)"`), preserving `cff-version` and all existing fields with no invented paper DOI (`HEAD` blob / LF `sha256=d7b30334dc51850a14330338fcc63992153b87511ad2a8d74c551ab2080d105a`, `bytes=1527`, `crlf=0`).
+- Prior published bundle files in `<TMP>/zenodo_upload_v2q` verified untouched (`zenodo_published_untouched=True`).
+
+### Item 3: Rebuild `viz/`, Offline Archive & Manifest (`PASS`)
+- `viz/data.js`:
+  - `HEAD` git blob / LF (`bytes=834648`, `crlf=0`): `sha256=b4b0e80c2c8e71d72d357924aa717b3884d3091b375a77e63c81bfcaa8f1a6d9`
+  - Working tree / offline zip copy (`bytes=853588`, `crlf=18940`): `sha256=6af1016bc2bf062acc8d29f9e706ffa196200131b967d19fdb482a99c16322a5`
+- `viz/README.md` (`41` hashed entries):
+  - `HEAD` git blob / LF (`bytes=7199`, `crlf=0`): `sha256=687a9b7efcb7b707ce34cf7ab7de0beac72b6299b35e67f05f019d41e74cbf60`
+  - Working tree / offline zip copy (`bytes=7267`, `crlf=68`): `sha256=2fa226c0fb1253095b4c4a3125d7bfbd5473a477afa7b2a56225cf92aaf7484e`
+- `viz_offline_v2s.zip` (untracked archive, `bytes=112744`): `sha256=083579a8080ac4c50ba6a2f33f54a524b14ad20bc453d6a8110032dab25172c9`; offline content security scan `0` hits; Chrome QA (`qa_viz_chrome.py`): `views=14`, `glossary_items=8`, `overflow_issues=0`, `console_errors=0`, `network_fails=0`, `non_file_reqs=0`.
+- `reports/paper_inputs/tables_v2/zenodo_bundle_manifest_v2p.csv` (`rows=4574`):
+  - `HEAD` / working tree raw (`bytes=1130847`, `crlf=4575`): `sha256=d710ef59ef712a0880250a44754c71d85c37cfb90f845e9f02a0d4b14fd53cee`
+  - LF-normalized: `sha256=9090f5f5b893b5f3d5a0f94a0ef46046d1a77da27ebeb91ed6621174a59dffc4`
+  - `tier_counts`: `TIER_1=908`, `TIER_2=936`, `EXCLUDE_RAW_FITS=2706`, `EXCLUDE_ZIP_DUPLICATE=24`
+  - `sanitized_counts`: `TIER_1:no=903`, `TIER_1:yes=5`, `TIER_2:no=936`, `EXCLUDE_RAW_FITS:not_bundled=2706`, `EXCLUDE_ZIP_DUPLICATE:not_bundled=24`
+- Historical audit sections (`1`-`9`) remain labeled under their historical commits (`047f0d6`, `2d5585c`); no non-historical file carries stale `README.md`, `CITATION.cff`, or `viz/` hashes.
+
+### Item 4: Workspace, Dual Fresh-Clone & Path/Secret Verification on `696746f7bf0a769d258be72741161b53378dbfc3` (`PASS`)
+- Workspace verification (`<WORKDIR>`, `seals=5/5`):
+  - `pytest -q tests` (`exit=0`): `41 passed in 75.38s (0:01:15)`
+  - `pytest -q viz/tests` (`exit=0`): `8 passed in 0.12s`
+  - `python scripts/paper_inputs/verify_paper_inputs_v2l.py` (`exit=0`): `OVERALL RESULT: ALL GATES PASSED` (`11/11` gates)
+- Fresh clone `(a)` `git -c core.autocrlf=true clone --no-hardlinks` (`<TMP>/tb_clone_p21_autocrlf_true`):
+  - `clone_head=696746f7bf0a769d258be72741161b53378dbfc3`, `protocol-v2.3.0-archived^{commit}=cdc046322eeba260c09403cc15439eef70873960`, `seals=5/5`
+  - `readme_crlf=0` (`sha256=67a7db0f442be727f85e8bc969b57e29260074093d46fd8b5cfc94838bf23d1f`), `citation_crlf=34` (`sha256=9f30fb702ca2f47c91e3b296fdd4663c74a5a4e16fc29d6d994befac6c4f156b` on checkout; LF git blob `sha256=d7b30334dc51850a14330338fcc63992153b87511ad2a8d74c551ab2080d105a`)
+  - `pytest -q tests` (`exit=0`): `41 passed in 44.05s`
+  - `pytest -q viz/tests` (`exit=0`): `8 passed in 0.75s`
+  - `python scripts/paper_inputs/verify_paper_inputs_v2l.py` (`exit=0`): `OVERALL RESULT: ALL GATES PASSED`
+- Fresh clone `(b)` `git -c core.autocrlf=false clone --no-hardlinks` (`<TMP>/tb_clone_p21_autocrlf_false`):
+  - `clone_head=696746f7bf0a769d258be72741161b53378dbfc3`, `protocol-v2.3.0-archived^{commit}=cdc046322eeba260c09403cc15439eef70873960`, `seals=5/5`
+  - `readme_crlf=0` (`sha256=67a7db0f442be727f85e8bc969b57e29260074093d46fd8b5cfc94838bf23d1f`), `citation_crlf=0` (`sha256=d7b30334dc51850a14330338fcc63992153b87511ad2a8d74c551ab2080d105a`)
+  - `pytest -q tests` (`exit=0`): `41 passed in 39.21s`
+  - `pytest -q viz/tests` (`exit=0`): `8 passed in 0.73s`
+  - `python scripts/paper_inputs/verify_paper_inputs_v2l.py` (`exit=0`): `OVERALL RESULT: ALL GATES PASSED`
+- Tracked-file secret/path rescan across `465` tracked files (`425` text, `40` binary, `20` allowlisted):
+  - `outside_real_hits=[]`, `zip_meta_hits=[]`
+  - Only outside text file matched by pattern words: `reports/audit/pre_push_verification_v2q.md` (sanitized pattern-name mentions only).
+  - Binary raw weight-stream 3-byte drive-prefix pattern collisions unchanged (`2` files: `artifacts/ml_a/weights-v2-cfg_04/artifact.bin`, `artifacts/ml_a/weights-v2-cfg_09/artifact.bin`).
