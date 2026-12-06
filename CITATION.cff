@@ -4,6 +4,10 @@ title: "Controlled Injection-Recovery Benchmark of BLS, TLS and an ML Candidate 
 version: 2.3.0
 date-released: 2026-11-15
 url: "https://github.com/rajeshgupta0/tess-transit-benchmark"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24898155"
+    description: "Zenodo replication bundle (protocol v2.3.0)"
 authors:
   - family-names: "Gupta"
     given-names: "Rajesh"
